@@ -1,0 +1,5 @@
+# regenerated bit for bit by scripts/phase7_study.py sim (test A2)
+sim/*.jsonl.gz
+# unpacked from real/raw.tar.gz (the committed copy of the real measurements)
+real/rtx3070ti/
+real/a2000/

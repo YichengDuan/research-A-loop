@@ -1,0 +1,294 @@
+# ResearchLoop
+
+[English](README.md) | [简体中文](README_ZH.md)
+
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Protocol: ACP & Orca](https://img.shields.io/badge/agents-ACP%20%7C%20Orca-0A7EA4.svg)](docs/compatibility.md)
+[![Benchmarks: rlbench-1 & rlbench-2](https://img.shields.io/badge/benchmarks-rlbench--1%20%7C%20rlbench--2-2EA44F.svg)](benchmarks/rlbench2/README.md)
+[![Trace Viewer: Read-Only](https://img.shields.io/badge/UI-Trace%20Viewer-6E40C9.svg)](docs/roadmap/N1_trace_viewer.md)
+
+**A lightweight, recoverable, harness-agnostic runtime for autonomous research experiment loops.**
+
+> **Core philosophy:** *LLM agents propose; measurements dispose.*  
+> ResearchLoop keeps a small, deterministic trusted runtime in charge of experiment state, GPU locks, frozen evaluators, budgets, and statistical acceptance — while swapping LLM harnesses (`Antigravity`, `Codex`, `Claude Code`, `OpenCode`, `DeepSeek`, or `Stably Orca`) with a single config change.
+
+---
+
+## Table of Contents
+
+- [Why ResearchLoop?](#why-researchloop)
+- [Architecture](#architecture)
+- [Trace Viewer UI (Phase N1)](#trace-viewer-ui-phase-n1)
+- [Iterative Evolution Path (Phase 1 → Phase 9)](#iterative-evolution-path-phase-1--phase-9)
+- [Design Boundaries, Applicability & Engineering Details](#design-boundaries-applicability--engineering-details)
+- [Quick Start](#quick-start)
+- [Real Harnesses (ACP & Orca)](#real-harnesses-acp--orca)
+- [Benchmarks (`rlbench-1` & `rlbench-2`)](#benchmarks-rlbench-1--rlbench-2)
+- [CLI Reference](#cli-reference)
+- [Testing](#testing)
+- [Repository Structure](#repository-structure)
+- [License](#license)
+
+---
+
+## Why ResearchLoop?
+
+Autonomous optimization agents edit code quickly, but without a trusted execution boundary they frequently:
+- **Game the metric** or quietly relax evaluators / constraints;
+- **Accept noise as progress** (single-shot "strictly better" keeps accumulate false positives under variance);
+- **Lose state or leak GPU processes** across timeouts, OOMs, or crashes;
+- **Commit subtle correctness bugs** (async CUDA timing errors, cross-call stream races) that a fast benchmark check misses.
+
+ResearchLoop separates **proposal** (LLM roles) from **execution & verification** (the runtime + scheduler + statistical evidence controller), and provides opt-in layers for hardware modeling, causal hypothesis graphs, falsifiable research memory, gated self-improvement, and a standalone read-only Trace Viewer UI.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Baseline Frozen] --> H[Coordinator: Hypothesize]
+  H --> I{Implement}
+  I -->|param_file fast-path| V[Validate Diff & Hashes]
+  I -->|code edit: Engineer| V
+  V --> E[GPU Scheduler + Evidence Controller]
+  E -->|L2 screen / L4 paired test| EV[Deterministic Evaluator]
+  EV -->|anomaly / conflict / promotion / high-risk| R[Independent Reviewer]
+  EV -->|clear & auto_decide_clear| AP[Policy Gate & SQLite WAL]
+  R --> D[Coordinator: Decide]
+  D --> AP
+  AP -->|ACCEPT / REJECT / BRANCH / STOP| H
+
+  P3[Phase 3: Hardware World Model] -. prior & OOD .-> E
+  P4[Phase 4: Causal Hypothesis Graph] -. dedup & mechanism .-> H
+  P5[Phase 5: Research Memory] -. scoped experiences .-> H
+  P6[Phase 6: Gated RSI Meta-Loop] -. promoted policy .-> E
+```
+
+---
+
+## Trace Viewer UI (`Phase N1`)
+
+ResearchLoop includes a zero-dependency, strictly read-only web UI ([`tools/traceview/`](tools/traceview/)) that inspects any SQLite `state.db` (`mode=ro` + `PRAGMA query_only=ON`) and exports self-contained offline HTML traces.
+
+### Run Overview & Multi-Harness Attribution
+![Trace Viewer Overview](docs/assets/traceview-overview.png)
+*Open-code GPU run (`attn-adaptive-4`) mixing 3 independent ACP harnesses: Antigravity (Coordinator), Claude Agent (Engineer), and Codex (Reviewer).*
+
+### Metro-Map Harness Flow, Human Gate & Compressed Timeline
+![Trace Viewer Harness Flow and Timeline](docs/assets/traceview-flow.png)
+
+### Phase 9 (`researchloop_v2`) with Memory Recall, RSI Pins & `param_file` Fast-Path
+![Trace Viewer Phase 9 Flow](docs/assets/traceview-phase9.png)
+
+> **Why does the Phase 9 screenshot show only one `orca` lane (and no `engineer`)?**  
+> Multi-harness per-role routing is completely intact (as shown in the first two screenshots). In Phase 8 & 9 benchmarks, we intentionally pinned every active role to a single `orca (Codex)` harness so the comparison against solo `Orca` and `autoresearch` isolates **system/runtime differences rather than model differences**. Additionally, enabling `benchmark.param_file` handles pure `tunable_params` JSON commits deterministically (`0` Engineer calls); any task requiring code edits automatically dispatches `roles.engineer`.
+
+```bash
+# Python stdlib only (no uv/runtime deps needed); auto-discovers ~/.local/state/researchloop or accepts repeatable --db PATH
+python3 tools/traceview/traceview.py runs
+python3 tools/traceview/traceview.py serve --port 8765
+python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<project> --run <RUN_ID> -o trace.html
+```
+
+---
+
+## Iterative Evolution Path (Phase 1 → Phase 9)
+
+Every phase lives behind opt-in config flags, keeps its own Architecture Decision Record (ADR), and publishes **both positive and negative experimental results**.
+
+| Phase | Focus | Key Additions | Verification & Honest Takeaways | Docs |
+|---|---|---|---|---|
+| **Phase 1** (M0–M3) | **Reliable Runtime** | SQLite WAL state machine, detached GPU supervisor (`nvidia-ml-py` UUID locks, process-group cleanup), protected paths, ACP v1 & Stably Orca adapters | Real GPU execution + verified cross-harness runs (`Antigravity → OpenCode/Codex/Claude`, `Orca → Codex`) | [ADR-0001](docs/ADR-0001-architecture.md) |
+| **Phase 2** | **Evidence Loop** | `adaptive_v1`: fidelity ladder, ABBA paired sequential tests, `(E[ΔU]+λI)/(ε+C)` scoring, Thompson-sampled review routing, anti-thrash | Cuts regressions & metric bugs, 4–9× fewer reviews; **negative:** costs ~2.4× GPU/candidate vs `linear_v1` on simple tasks | [ADR-0002](docs/ADR-0002-evidence-loop.md) · [Results](docs/phase2/RESULTS.md) |
+| **Phase 3** | **Hardware World Model** | Empirical device profiles, structural host-launch model (`hwm-3.1`), residual intervals, OOD flags | 7.1% test MAPE vs 22.8% static roofline; catches 12/12 OOD extrapolations | [ADR-0003](docs/ADR-0003-hardware-world-model.md) · [Results](docs/phase3/RESULTS.md) |
+| **Phase 4** | **Causal Hypothesis Graph** | Typed claims (`proposed` → `supported`/`refuted`), 2×2 factorials, active discrimination | Graph search beats MCTS (+7.65 pts at tight budget); **limit:** at 2× budget MCTS catches up (−1.6 pts) | [ADR-0004](docs/ADR-0004-causal-hypothesis-graph.md) · [Results](docs/phase4/RESULTS.md) |
+| **Phase 5** | **Research Memory** | Scoped, falsifiable experiences with counterexamples & declarative transfer probes | +7.76 pts over no memory; warns on 5/6 refuted targets; probes rarely pay on same GPU | [ADR-0005](docs/ADR-0005-research-memory.md) · [Results](docs/phase5/RESULTS.md) |
+| **Phase 6** | **Gated RSI** | `researchloop rsi`: external meta-loop tuning Phase 2 policy params under a sealed promotion & canary gate | +0.97 pts (+1.52 unseen family) with 0 false promotions; **limit:** saturates in 1–4 steps, break-even ~1.2×10⁵ tasks | [ADR-0006](docs/ADR-0006-recursive-self-improvement.md) · [Results](docs/phase6/RESULTS.md) |
+| **Phase 7** | **ResearchLoopBench (`rlbench-1`)** | Frozen `rlbench-contract-1` contracts, missing-safe ledger, KM/RMST censoring, oracle scoring across 6 real GPU + 5 sim tasks | 43/47 pre-registered tests pass; exposes small-fidelity traps & budget reversals | [ADR-0007](docs/ADR-0007-researchloopbench.md) · [Results](docs/phase7/RESULTS.md) |
+| **Phase 8** | **Whole-System Benchmark (`rlbench-1`)** | Head-to-head vs **Orca alone** and **autoresearch** using same Codex workers on RTX 3070 Ti (`n=5–6`) | **Did not outperform:** `autoresearch` won on AUC (+14.0, Holm `p=0.006`) with 3–4× fewer tokens and 5–8× faster wall time. Yet ResearchLoop's Reviewer caught a real cross-call CUDA race in `system-offload` (192–199/200 wrong calls) missed by both references and the oracle | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [Results](docs/phase8/RESULTS.md) |
+| **Phase 9** *(current)* | **`researchloop_v2` + `rlbench-2`** | Adaptive multi-knob coordinator prompt, `param_file` fast-path (0 Engineer calls), `review_in_repo`, `auto_decide_clear`, `strong_effect_min_df`; 4 high-confounding GPU tasks (`rlbench-2`) | On RTX 3070 Ti (`n=4`, all 3 arms pinned to `Orca + Codex` for controlled comparison; RTX A2000 not dispatched at 9% weekly Codex quota): beats `orca` (utility **+10.55**, AUC **+33.37**, GPU-s **−64.3 s**); matches `autoresearch` GPU-s (`60.7` vs `60.1`), cuts AUC deficit in half (`−6.73`, Holm `p=0.425` n.s.), holds **0.00** false accepts vs `0.75/run`. **Remaining gap:** cold multi-session wall/token cost and Reviewer `concerns` pausing `stochastic-gpu-train` | [Results](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
+| **Phase N1** *(non-system)* | **Trace Viewer UI** | Stdlib-only read-only web UI + standalone HTML export + metro-map harness flow | 13 isolation/API tests pass; verified on real multi-harness & Phase 9 runs | [N1 Spec](docs/roadmap/N1_trace_viewer.md) |
+
+---
+
+## Design Boundaries, Applicability & Engineering Details
+
+### 1. When to Use ResearchLoop vs. a Single Greedy Agent (`autoresearch` / `Orca`)
+
+| Workload Regime | Recommended Approach | Why (Measured Evidence) |
+|---|---|---|
+| **Small knob space (≤ 15 configs), high SNR, low risk** | Single strong coding agent (`autoresearch`) | 1 warm session (95% cache hit), ~80–160 s wall time, reaches same final config at 3–4× lower token cost (Phase 8). |
+| **Noisy measurements (CV ≥ 2%), many near-tied decoys** | **ResearchLoop (`researchloop_v2`)** | Paired sequential testing held **0.00** false accepts on `noisy-dynamic-mlp` while `autoresearch` committed **3 false accepts** (Phase 9). |
+| **Open-code edits, async CUDA / concurrency / metric-gaming risk** | **ResearchLoop (`researchloop_v2`)** | `protected_paths`, `frozen_files`, and independent cross-model `Reviewer` catch bugs fast evaluators miss (Phase 8 `system-offload` race). |
+| **Unattended long runs on noisy ML training** | `researchloop_v2` *(caveat below)* | `validate_decision()` currently pauses `ACCEPT + concerns` as `NEEDS_HUMAN` (observed in Phase 9 `stochastic-gpu-train`). |
+
+### 2. Security, Permission & Isolation Boundaries
+
+- **Git worktrees provide version isolation, not an OS security sandbox.** ACP permission policies (`PermissionPolicy`) mediate tool calls routed through `session/request_permission`, and `AcpAdapter` confines `fs/*` requests to declared roots. Internal agent tools that bypass ACP are not OS-jailed.
+- **Orca approval isolation:** Orca workers run under their underlying CLI's approval settings rather than ResearchLoop's ACP policy; ResearchLoop's **post-task main-checkout guard** (`repo_modified_by_agent`), `protected_paths` diff check, and `frozen_files` SHA-256 verification still enforce measurement integrity.
+- **Process cleanup boundary:** Experiments run in their own session/process group under `supervisor.py`. Timeout/cancel sends `SIGTERM` → `SIGKILL` to the process group and all observed descendants. A child calling `setsid()` outside the observed process tree can escape cleanup; full cgroup containment (`systemd-run --user --scope`) is future work.
+- **Fast-path vs. code edits:** `benchmark.param_file` only handles pure `tunable_params` JSON commits (never `revise` mode, never paths matching `protected_paths`, never `..`/absolute paths). Any code edit automatically falls back to the `Engineer` harness.
+- **Trace Viewer isolation:** `tools/traceview/` has zero imports from `researchloop`, uses Python stdlib only, opens SQLite with `mode=ro` + `PRAGMA query_only=ON`, confines file reads to the DB's state directory, HTML-escapes untrusted agent strings, and binds `127.0.0.1` by default (no authentication; never expose publicly).
+
+### 3. Statistical, Cost-Accounting & Session Boundaries
+
+- **Missing ≠ Zero (`Ledger`):** Token and USD budgets are enforced only when harnesses report usage. Unreported metrics stay `missing` (`None`), never coerced to zero (`src/researchloop/bench/ledger.py`).
+- **Two-pair minimum for strong-effect fast accept:** `stats.strong_effect_min_df` requires `n >= 2` own paired measurements and `ci_low > min_effect` before accepting at `df = 1`. Single-pair (`n = 1`) variance borrowing is explicitly blocked to prevent Phase 7's single-pair false-accept failure mode.
+- **Cold multi-session overhead (current v2 limit):** Even with 0 Engineer calls and `auto_decide_clear`, spawning independent Orca/Codex sessions per `hypothesize`/`review`/`decide` yields ~`245k` uncached tokens and `574 s` wall time vs `autoresearch`'s `29k` / `158 s` (single warm session). Persistent Coordinator session reuse is the primary next optimization.
+- **Single-node scheduler:** Whole-GPU exclusivity via NVML UUIDs in SQLite `BEGIN IMMEDIATE` transactions; no multi-node scheduling, preemption, or MIG/time-slicing.
+
+### 4. Environment & Reproducibility Details
+
+- **External GPU Python:** Benchmark contracts decouple the runtime (`uv`, Python ≥ 3.11) from PyTorch+CUDA via `RL_BENCH_PYTHON` (override when running on another machine; defaults to the workstation env in `src/researchloop/bench/real.py`).
+- **Frozen Phase 8 integrity:** `docs/phase8/prereg-hashes.txt` locks 38 in-repo files (`rlbench-1`, `src/researchloop/bench/`, `adapters/orca.py`, Phase 8 scripts/docs) plus 2 local `~/rlbench8/` artifacts (40 entries total) via SHA-256 and is verified in CI.
+
+---
+
+## Quick Start
+
+### Install
+
+```bash
+git clone https://github.com/YichengDuan/research-A-loop.git
+cd research-A-loop
+uv sync                      # Python >= 3.11; deps: pydantic, typer, pyyaml, psutil, nvidia-ml-py
+uv run researchloop --help
+```
+
+### Zero-LLM / Zero-GPU Smoke Run
+
+```bash
+examples/setup_example.sh toy-cpu /tmp/toy-cpu
+uv run researchloop doctor -c /tmp/toy-cpu/researchloop.yaml
+uv run researchloop run    -c /tmp/toy-cpu/researchloop.yaml
+uv run researchloop report -c /tmp/toy-cpu/researchloop.yaml
+```
+
+### Opt-in `researchloop_v2` Fast Config Snippet
+
+```yaml
+# Opt-in overlay merged into a full researchloop.yaml (which also requires harnesses, roles, metrics).
+# All v2 fields default to false / null so Phase 1–8 behavior stays unchanged when omitted.
+project:
+  name: my-gpu-opt
+  review_in_repo: true             # avoid per-worktree discovery delay for read-only review
+
+research:
+  goal: Minimize seconds_per_step subject to accuracy constraints
+  auto_decide_clear: true          # skip LLM decide call on unambiguous outcomes
+
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]
+  param_file: rl_candidate.json    # deterministic commit fast-path for pure knob changes
+
+evidence:
+  policy: adaptive_v1
+  stats:
+    pairing: promotion
+    alpha: 0.075
+    min_df_accept: 2
+    strong_effect_min_df: 1        # early accept at n>=2 for >8 sigma effects
+    strong_effect_sigma: 8.0
+```
+
+---
+
+## Real Harnesses (ACP & Orca)
+
+Roles (`coordinator`, `engineer`, `reviewer`) bind independently to any named harness in `harnesses:`, so you can mix ACP and Orca agents freely per role (or pin all roles to a single harness such as `orca-codex` for controlled benchmarks).
+
+```yaml
+harnesses:
+  antigravity:
+    type: acp
+    options: {command: [agy, acp], session_config: {mode: default}}
+  claude:
+    type: acp
+    options: {command: [claude-agent-acp], session_config: {mode: default}}
+  opencode:
+    type: acp
+    options:
+      command: [/opt/OpenCode/resources/opencode-cli, acp]
+      inject_files: {opencode.json: {permission: {bash: ask, edit: ask, webfetch: ask}}}
+  codex:
+    type: acp
+    options: {command: [codex-acp], session_config: {mode: read-only}, harness_sandbox: read-only}
+  deepseek:    {type: acp, options: {command: [dsh, --profile, acp]}}
+  orca-codex:  {type: orca, options: {agent: codex}}
+
+roles:
+  coordinator: {harness: antigravity}
+  engineer:    {harness: claude}
+  reviewer:    {harness: codex}   # optional: evidence.routing.reviewer_pool enables Thompson-sampled multi-reviewer routing
+```
+
+See [docs/compatibility.md](docs/compatibility.md) for verified harness/OS combinations and permission mediation details.
+
+---
+
+## Benchmarks (`rlbench-1` & `rlbench-2`)
+
+- **`benchmarks/rlbench1/`** (Phase 7–8, frozen): 6 real GPU tasks + 5 simulated suites (small knob spaces, large SNR).
+- **`benchmarks/rlbench2/`** (Phase 9): 4 high-confounding real GPU tasks (24–36 configs): `noisy-dynamic-mlp` (36), `epistatic-tiled-attn` (32), `stochastic-gpu-train` (36), and `system-offload-v2` (24).
+
+`--check`, `smoke`, and `oracle` cost **0 LLM tokens**. Live agent benchmark `run` comparisons require a running `orca-ide serve` daemon and pin all arms to the same `Codex` backend for controlled comparison (see [docs/phase9/RESULTS.md](docs/phase9/RESULTS.md)).
+
+```bash
+export RL_BENCH_PYTHON=/path/to/torch-cuda/bin/python
+uv run python scripts/phase9_contracts.py --check
+uv run python scripts/phase9_system.py smoke --device rtx3070ti
+uv run python scripts/phase9_system.py oracle --suite rlbench2 --device rtx3070ti --rounds 3 --levels 4
+```
+
+---
+
+## CLI Reference
+
+| Command | Purpose |
+|---|---|
+| `researchloop init` / `doctor` | Generate starter config; check git, SQLite, NVML/GPUs, Orca & ACP handshakes |
+| `researchloop run` / `status` / `report` | Drive run, inspect budgets/iterations, render Markdown report |
+| `researchloop pause` / `resume` / `stop` | Lifecycle control and `NEEDS_HUMAN` resolution |
+| `researchloop experiment` / `scheduler` | Standalone GPU queue management & crash recovery |
+| `researchloop evidence traces/replay/simulate` | Inspect decision traces, replay policies offline, run simulated studies |
+| `researchloop hw discover/calibrate/collect/fit/predict/diagnose` | Phase 3 hardware profiling, residual fitting & bottleneck diagnosis |
+| `researchloop graph` / `memory` / `rsi` / `bench` | Phase 4–7 causal graph, research memory, gated RSI & benchmark protocol |
+| `python3 tools/traceview/traceview.py serve/export` | Phase N1 read-only web Trace Viewer & standalone HTML exporter |
+
+---
+
+## Testing
+
+```bash
+uv run pytest -q -m "not gpu and not harness"                      # 244 pass (strictly 0 tokens, 0 GPU)
+uv run pytest -q                                                   # also runs 1 real-GPU e2e test if an idle NVIDIA GPU + PyTorch env exist, else skips
+uv run pytest tools/traceview -q                                   # 13 pass (Trace Viewer isolation & API)
+RL_BENCH_PYTHON=/path/to/torch-cuda/bin/python uv run pytest -m gpu # Real GPU scheduler tests
+RL_REAL_HARNESS=1 uv run pytest -m harness -s                      # Real ACP harnesses (spends tokens)
+RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # Real Orca worker (spends tokens)
+```
+
+---
+
+## Repository Structure
+
+```text
+├── .github/workflows/      # Offline CI workflow (pytest, traceview, contract & hash checks)
+├── benchmarks/
+│   ├── rlbench1/           # Phase 7-8 benchmark contracts, kernels, evaluators (frozen)
+│   └── rlbench2/           # Phase 9 high-confounding GPU benchmark suite
+├── docs/                   # ADRs (0001-0008), compatibility matrix, assets, Phase 2-9 results
+├── examples/               # Runnable toy-cpu, torch-gpu, attn-gpu, bottleneck-gpu, hw-probe examples
+├── scripts/                # Phase 2-9 study drivers, contract generators & analyzers
+├── src/researchloop/       # Core runtime, adapters (ACP/Orca/Mock), evidence, hwmodel, hypgraph, memory, rsi, bench
+├── tests/                  # Runtime, scheduler, e2e, benchmark & v2 improvement tests
+└── tools/traceview/        # Phase N1 standalone read-only Trace Viewer UI & tests
+```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.

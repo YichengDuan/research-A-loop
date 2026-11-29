@@ -1,0 +1,114 @@
+[
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 128,
+   "d": 1536,
+   "layers": 3,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": false
+  },
+  "verify": {
+   "resident": {
+    "kind": "offload_mlp",
+    "tokens": 128,
+    "d": 1536,
+    "layers": 3,
+    "dtype": "float16",
+    "mode": "resident",
+    "pinned": true
+   }
+  }
+ },
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 64,
+   "d": 2048,
+   "layers": 2,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": true
+  },
+  "verify": {
+   "resident": {
+    "kind": "offload_mlp",
+    "tokens": 64,
+    "d": 2048,
+    "layers": 2,
+    "dtype": "float16",
+    "mode": "resident",
+    "pinned": true
+   }
+  }
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "elementwise",
+   "n": 1024,
+   "layers": 200,
+   "dtype": "float32"
+  },
+  "verify": {}
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "transformer_block",
+   "batch": 1,
+   "seq": 64,
+   "d": 128,
+   "heads": 2,
+   "dtype": "float32",
+   "attn": "sdpa"
+  },
+  "verify": {}
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 33554432,
+   "layers": 4,
+   "dtype": "float32"
+  },
+  "verify": {}
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 16777216,
+   "layers": 8,
+   "dtype": "float16"
+  },
+  "verify": {}
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "gemm",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "dtype": "float32",
+   "tf32": false
+  },
+  "verify": {}
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "mlp",
+   "tokens": 4096,
+   "d": 2048,
+   "layers": 1,
+   "dtype": "float16"
+  },
+  "verify": {}
+ }
+]

@@ -1,0 +1,74 @@
+{
+  "databases": {
+    "attn-heldout": {
+      "runs": 8,
+      "iterations": 37,
+      "decided": 35,
+      "with_hypothesis": 37,
+      "experiments": 138,
+      "observations": 35
+    },
+    "torch-gpu": {
+      "runs": 1,
+      "iterations": 3,
+      "decided": 3,
+      "with_hypothesis": 3,
+      "experiments": 48,
+      "observations": 3
+    },
+    "torch-gpu-p4real": {
+      "runs": 3,
+      "iterations": 11,
+      "decided": 11,
+      "with_hypothesis": 11,
+      "experiments": 73,
+      "observations": 11
+    }
+  },
+  "observations": 49,
+  "phase4_controlled_observations": 35,
+  "verdicts": {
+    "supported": 34,
+    "refuted": 10,
+    "inconclusive": 5
+  },
+  "designs": {
+    "single": 19,
+    "paired": 30
+  },
+  "fraction_with_experiment_ids": 0.939,
+  "fraction_with_ci": 0.612,
+  "fraction_with_device": 1.0,
+  "fraction_with_driver_python": 1.0,
+  "fraction_with_torch_version": 0.0,
+  "fraction_param_declared": 0.204,
+  "fraction_untagged_other": 0.041,
+  "fraction_with_llm_mechanism_field": 0.224,
+  "human_decisions": 8,
+  "devices": {
+    "NVIDIA RTX A2000 Laptop GPU": 43,
+    "NVIDIA GeForce RTX 3070 Ti": 6
+  },
+  "workload_families": {
+    "attention_fwd": 35,
+    "gemm": 14
+  },
+  "distinct_interventions": 19,
+  "interventions_repeated_across_runs": 7,
+  "repeated_with_consistent_verdict": 4,
+  "repeated_with_differing_base_techniques": 2,
+  "interventions_on_two_devices": {
+    "tf32@gemm": [
+      "NVIDIA GeForce RTX 3070 Ti",
+      "NVIDIA RTX A2000 Laptop GPU"
+    ],
+    "fp16@gemm": [
+      "NVIDIA GeForce RTX 3070 Ti",
+      "NVIDIA RTX A2000 Laptop GPU"
+    ]
+  },
+  "phase4_devices": {
+    "NVIDIA GeForce RTX 3070 Ti": 18,
+    "NVIDIA RTX A2000 Laptop GPU": 17
+  }
+}

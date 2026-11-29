@@ -1,0 +1,10 @@
+{
+  "arm": "linear",
+  "rep": 4,
+  "run_id": "attn-linear-4-20261127-022712-ad53",
+  "repo": "/home/duanjs7/rl-phase2-heldout/linear-4/repo",
+  "config": "/home/duanjs7/rl-phase2-heldout/linear-4/repo/researchloop.yaml",
+  "started": 1795764432.0546114,
+  "status": "stopped",
+  "finished": 1795766013.9099956
+}

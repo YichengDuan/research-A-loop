@@ -1,0 +1,941 @@
+[
+ {
+  "evidence_id": "mev-a6165fc8741a",
+  "run_id": "torch-gpu-20261126-214821-b7d5",
+  "techniques": [
+   "tf32"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 0,
+  "p": {
+   "structured": null,
+   "bm25": null,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-821f2b88e768",
+  "run_id": "torch-gpu-20261126-214821-b7d5",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 0,
+  "p": {
+   "structured": null,
+   "bm25": null,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-d7e73b382b2c",
+  "run_id": "torch-gpu-20261126-214821-b7d5",
+  "techniques": [
+   "bf16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 0,
+  "history": 0,
+  "p": {
+   "structured": null,
+   "bm25": null,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-d1f22f463bb8",
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 3,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-e19757231b7e",
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 4,
+  "p": {
+   "structured": 0.6551724137931034,
+   "bm25": 0.6666666666666666,
+   "full_history": 0.6666666666666666,
+   "success_only": 0.6551724137931034,
+   "no_conditions": 0.6666666666666666,
+   "no_mechanism": 0.6551724137931034,
+   "no_counterexamples": 0.6551724137931034,
+   "no_verification": 0.6551724137931034,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-3d81531029fd",
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 4,
+  "p": {
+   "structured": 0.513145082765336,
+   "bm25": 0.6666666666666666,
+   "full_history": 0.6666666666666666,
+   "success_only": 0.513145082765336,
+   "no_conditions": 0.6666666666666666,
+   "no_mechanism": 0.513145082765336,
+   "no_counterexamples": 0.513145082765336,
+   "no_verification": 0.513145082765336,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-82942d00e5ab",
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 5,
+  "p": {
+   "structured": 0.6551724137931034,
+   "bm25": 0.6666666666666666,
+   "full_history": 0.6666666666666666,
+   "success_only": 0.6551724137931034,
+   "no_conditions": 0.6666666666666666,
+   "no_mechanism": 0.6551724137931034,
+   "no_counterexamples": 0.6551724137931034,
+   "no_verification": 0.6551724137931034,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-918fca227d48",
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "techniques": [
+   "fp16_accum",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 5,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-3892e3aedb0a",
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "techniques": [
+   "cast_fusion",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 6,
+  "p": {
+   "structured": null,
+   "bm25": 0.3333333333333333,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-a77d7b53d80d",
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "techniques": [
+   "fp16_accum"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 6,
+  "p": {
+   "structured": null,
+   "bm25": 0.3333333333333333,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-30209444371e",
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "techniques": [
+   "cast_fusion",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 7,
+  "p": {
+   "structured": 0.3448275862068966,
+   "bm25": 0.3333333333333333,
+   "full_history": 0.3333333333333333,
+   "success_only": 0.5,
+   "no_conditions": 0.3333333333333333,
+   "no_mechanism": 0.3448275862068966,
+   "no_counterexamples": 0.3448275862068966,
+   "no_verification": 0.3448275862068966,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-07e6a508ca92",
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "techniques": [
+   "cast_fusion",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 7,
+  "p": {
+   "structured": 0.3448275862068966,
+   "bm25": 0.3333333333333333,
+   "full_history": 0.3333333333333333,
+   "success_only": 0.5,
+   "no_conditions": 0.3333333333333333,
+   "no_mechanism": 0.3448275862068966,
+   "no_counterexamples": 0.3448275862068966,
+   "no_verification": 0.3448275862068966,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-c5c2c4c0c39a",
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "techniques": [
+   "cast_fusion"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 8,
+  "p": {
+   "structured": null,
+   "bm25": 0.75,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-0f65a8c2aa29",
+  "run_id": "attn-linear-3-20261127-013529-9d5c",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 15,
+  "p": {
+   "structured": 0.7368421052631579,
+   "bm25": 0.75,
+   "full_history": 0.75,
+   "success_only": 0.7368421052631579,
+   "no_conditions": 0.75,
+   "no_mechanism": 0.7368421052631579,
+   "no_counterexamples": 0.7368421052631579,
+   "no_verification": 0.7368421052631579,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-536bbd6708bb",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 16,
+  "p": {
+   "structured": 0.7872340425531915,
+   "bm25": 0.8,
+   "full_history": 0.8,
+   "success_only": 0.7872340425531915,
+   "no_conditions": 0.8,
+   "no_mechanism": 0.7872340425531915,
+   "no_counterexamples": 0.7872340425531915,
+   "no_verification": 0.7872340425531915,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-758dd1482336",
+  "run_id": "attn-linear-3-20261127-013529-9d5c",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 16,
+  "p": {
+   "structured": 0.7368421052631579,
+   "bm25": 0.75,
+   "full_history": 0.75,
+   "success_only": 0.7368421052631579,
+   "no_conditions": 0.75,
+   "no_mechanism": 0.7368421052631579,
+   "no_counterexamples": 0.7368421052631579,
+   "no_verification": 0.7368421052631579,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-81f2ac82becb",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 17,
+  "p": {
+   "structured": 0.7872340425531915,
+   "bm25": 0.8,
+   "full_history": 0.8,
+   "success_only": 0.7872340425531915,
+   "no_conditions": 0.8,
+   "no_mechanism": 0.7872340425531915,
+   "no_counterexamples": 0.7872340425531915,
+   "no_verification": 0.7872340425531915,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-b1c3d201802b",
+  "run_id": "attn-linear-3-20261127-013529-9d5c",
+  "techniques": [
+   "cast_fusion",
+   "fp16_accum",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 17,
+  "p": {
+   "structured": null,
+   "bm25": 0.6,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-f56ca2d649d0",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "cast_fusion",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 18,
+  "p": {
+   "structured": 0.5957446808510638,
+   "bm25": 0.6,
+   "full_history": 0.6,
+   "success_only": 0.7368421052631579,
+   "no_conditions": 0.6,
+   "no_mechanism": 0.5957446808510638,
+   "no_counterexamples": 0.7368421052631579,
+   "no_verification": 0.5957446808510638,
+   "no_uncertainty": 0.6666666666666666
+  }
+ },
+ {
+  "evidence_id": "mev-418a6491cece",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "fp16_accum"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 18,
+  "p": {
+   "structured": 0.0,
+   "bm25": 0.5,
+   "full_history": 0.3333333333333333,
+   "success_only": 0.0,
+   "no_conditions": 0.3333333333333333,
+   "no_mechanism": 0.0,
+   "no_counterexamples": 0.0,
+   "no_verification": 0.0,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-cd3b9a834dfa",
+  "run_id": "attn-linear-4-20261127-022712-ad53",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 22,
+  "p": {
+   "structured": 0.8214285714285714,
+   "bm25": 0.8333333333333334,
+   "full_history": 0.8333333333333334,
+   "success_only": 0.8214285714285714,
+   "no_conditions": 0.8333333333333334,
+   "no_mechanism": 0.8214285714285714,
+   "no_counterexamples": 0.8214285714285714,
+   "no_verification": 0.8214285714285714,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-74d378e12a83",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "sdpa"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 23,
+  "p": {
+   "structured": 0.8461538461538461,
+   "bm25": 0.8571428571428571,
+   "full_history": 0.8571428571428571,
+   "success_only": 0.8461538461538461,
+   "no_conditions": 0.8571428571428571,
+   "no_mechanism": 0.8461538461538461,
+   "no_counterexamples": 0.8461538461538461,
+   "no_verification": 0.8461538461538461,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-cd07e9f34934",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 24,
+  "p": {
+   "structured": 0.8214285714285714,
+   "bm25": 0.8333333333333334,
+   "full_history": 0.8333333333333334,
+   "success_only": 0.8214285714285714,
+   "no_conditions": 0.8333333333333334,
+   "no_mechanism": 0.8214285714285714,
+   "no_counterexamples": 0.8214285714285714,
+   "no_verification": 0.8214285714285714,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-63f024d5e0ed",
+  "run_id": "attn-linear-4-20261127-022712-ad53",
+  "techniques": [
+   "cast_fusion",
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 24,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-af2cdc2b73af",
+  "run_id": "attn-linear-4-20261127-022712-ad53",
+  "techniques": [
+   "cast_fusion",
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 24,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-71a43576c448",
+  "run_id": "attn-linear-4-20261127-022712-ad53",
+  "techniques": [
+   "cast_fusion",
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 24,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-4a2d4e1ec795",
+  "run_id": "attn-linear-3-20261127-013529-9d5c",
+  "techniques": [
+   "cast_fusion",
+   "fp16_accum",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 26,
+  "p": {
+   "structured": null,
+   "bm25": 0.6666666666666666,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-e89acacd4183",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "flash_attn_custom"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 26,
+  "p": {
+   "structured": null,
+   "bm25": 0.5,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-58a83692cde6",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "cast_fusion",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 29,
+  "p": {
+   "structured": 0.6607142857142857,
+   "bm25": 0.6666666666666666,
+   "full_history": 0.6666666666666666,
+   "success_only": 0.7872340425531915,
+   "no_conditions": 0.6666666666666666,
+   "no_mechanism": 0.6607142857142857,
+   "no_counterexamples": 0.7872340425531915,
+   "no_verification": 0.6607142857142857,
+   "no_uncertainty": 0.75
+  }
+ },
+ {
+  "evidence_id": "mev-8b98fd384aaa",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "fp16_accum"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 29,
+  "p": {
+   "structured": 0.0,
+   "bm25": 0.25,
+   "full_history": 0.25,
+   "success_only": 0.0,
+   "no_conditions": 0.25,
+   "no_mechanism": 0.0,
+   "no_counterexamples": 0.0,
+   "no_verification": 0.0,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-e745609aec78",
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "techniques": [
+   "fp16_accum"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 28,
+  "p": {
+   "structured": 0.0,
+   "bm25": 0.25,
+   "full_history": 0.25,
+   "success_only": 0.0,
+   "no_conditions": 0.25,
+   "no_mechanism": 0.0,
+   "no_counterexamples": 0.0,
+   "no_verification": 0.0,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-67965a03a67a",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "fp16_accum"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 1,
+  "history": 30,
+  "p": {
+   "structured": 0.0,
+   "bm25": 0.2,
+   "full_history": 0.2,
+   "success_only": 0.0,
+   "no_conditions": 0.2,
+   "no_mechanism": 0.0,
+   "no_counterexamples": 0.0,
+   "no_verification": 0.0,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-44eb781bae79",
+  "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+  "techniques": [
+   "flash_attn_custom"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 31,
+  "p": {
+   "structured": 0.6418338108882522,
+   "bm25": 0.5,
+   "full_history": 0.6666666666666666,
+   "success_only": 0.6418338108882522,
+   "no_conditions": 0.6666666666666666,
+   "no_mechanism": 0.6418338108882522,
+   "no_counterexamples": 0.6418338108882522,
+   "no_verification": 0.6418338108882522,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-9a61a041286b",
+  "run_id": "attn-linear-3-20261127-013529-9d5c",
+  "techniques": [
+   "flash_attn_custom"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "attention_fwd",
+  "outcome": 0,
+  "history": 32,
+  "p": {
+   "structured": 0.4853737811484291,
+   "bm25": 0.5,
+   "full_history": 0.5,
+   "success_only": 0.6418338108882522,
+   "no_conditions": 0.5,
+   "no_mechanism": 0.4853737811484291,
+   "no_counterexamples": 0.6418338108882522,
+   "no_verification": 0.4853737811484291,
+   "no_uncertainty": 0.4680851063829787
+  }
+ },
+ {
+  "evidence_id": "mev-0ba765ef4032",
+  "run_id": "torch-gpu-p4real-20261127-170903-936b",
+  "techniques": [
+   "tf32"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 73,
+  "p": {
+   "structured": 0.7604790419161677,
+   "bm25": 0.8,
+   "full_history": 0.8,
+   "success_only": 0.7604790419161677,
+   "no_conditions": 0.8,
+   "no_mechanism": 0.7604790419161677,
+   "no_counterexamples": 0.7604790419161677,
+   "no_verification": 0.7604790419161677,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-d8a3da27ceb8",
+  "run_id": "torch-gpu-p4real-20261127-170903-936b",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 73,
+  "p": {
+   "structured": 0.5594713656387665,
+   "bm25": 0.2857142857142857,
+   "full_history": 0.8571428571428571,
+   "success_only": 0.5594713656387665,
+   "no_conditions": 0.8571428571428571,
+   "no_mechanism": 0.5594713656387665,
+   "no_counterexamples": 0.5594713656387665,
+   "no_verification": 0.5594713656387665,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-0b711f59d487",
+  "run_id": "torch-gpu-p4real-20261127-170903-936b",
+  "techniques": [
+   "cast_fusion",
+   "drop_output_cast"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 73,
+  "p": {
+   "structured": null,
+   "bm25": 0.2857142857142857,
+   "full_history": null,
+   "success_only": null,
+   "no_conditions": null,
+   "no_mechanism": null,
+   "no_counterexamples": null,
+   "no_verification": null,
+   "no_uncertainty": null
+  }
+ },
+ {
+  "evidence_id": "mev-28edec14d55f",
+  "run_id": "torch-gpu-p4real-20261127-170903-936b",
+  "techniques": [
+   "fp16_accum",
+   "triton_gemm"
+  ],
+  "device": "NVIDIA RTX A2000 Laptop GPU",
+  "family": "gemm",
+  "outcome": 0,
+  "history": 73,
+  "p": {
+   "structured": 0.0,
+   "bm25": 0.2857142857142857,
+   "full_history": 0.3333333333333333,
+   "success_only": 0.0,
+   "no_conditions": 0.3333333333333333,
+   "no_mechanism": 0.0,
+   "no_counterexamples": 0.0,
+   "no_verification": 0.0,
+   "no_uncertainty": 0.0
+  }
+ },
+ {
+  "evidence_id": "mev-6eb6a46d39b5",
+  "run_id": "torch-gpu-p4real-20261127-181754-4958",
+  "techniques": [
+   "tf32"
+  ],
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 78,
+  "p": {
+   "structured": 0.7794928335170893,
+   "bm25": 0.8333333333333334,
+   "full_history": 0.8333333333333334,
+   "success_only": 0.7794928335170893,
+   "no_conditions": 0.8333333333333334,
+   "no_mechanism": 0.7794928335170893,
+   "no_counterexamples": 0.7794928335170893,
+   "no_verification": 0.7794928335170893,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-5c0c76c13c1e",
+  "run_id": "torch-gpu-p4real-20261127-181754-4958",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 78,
+  "p": {
+   "structured": 0.5431703974417542,
+   "bm25": 0.5,
+   "full_history": 0.8571428571428571,
+   "success_only": 0.5431703974417542,
+   "no_conditions": 0.8571428571428571,
+   "no_mechanism": 0.5431703974417542,
+   "no_counterexamples": 0.5431703974417542,
+   "no_verification": 0.5431703974417542,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-4436f88a0ecc",
+  "run_id": "torch-gpu-p4real-20261127-191619-b887",
+  "techniques": [
+   "tf32"
+  ],
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 82,
+  "p": {
+   "structured": 0.8160073597056118,
+   "bm25": 0.8571428571428571,
+   "full_history": 0.8571428571428571,
+   "success_only": 0.8160073597056118,
+   "no_conditions": 0.8571428571428571,
+   "no_mechanism": 0.8160073597056118,
+   "no_counterexamples": 0.8160073597056118,
+   "no_verification": 0.8160073597056118,
+   "no_uncertainty": 1.0
+  }
+ },
+ {
+  "evidence_id": "mev-68f805dd7b8c",
+  "run_id": "torch-gpu-p4real-20261127-191619-b887",
+  "techniques": [
+   "fp16"
+  ],
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "family": "gemm",
+  "outcome": 1,
+  "history": 82,
+  "p": {
+   "structured": 0.5431703974417542,
+   "bm25": 0.8571428571428571,
+   "full_history": 0.8571428571428571,
+   "success_only": 0.5431703974417542,
+   "no_conditions": 0.8571428571428571,
+   "no_mechanism": 0.5431703974417542,
+   "no_counterexamples": 0.5431703974417542,
+   "no_verification": 0.5431703974417542,
+   "no_uncertainty": 1.0
+  }
+ }
+]

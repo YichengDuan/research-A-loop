@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 256,
+  "d": 1024,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 256,
+  "d": 1024,
+  "layers": 4,
+  "split": 2,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 2048,
+  "d": 1024,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 2048,
+  "d": 1024,
+  "layers": 4,
+  "split": 2,
+  "microbatches": 1,
+  "dtype": "float16"
+ }
+]

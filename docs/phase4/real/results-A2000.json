@@ -1,0 +1,1983 @@
+{
+ "started": 1795814762.9094658,
+ "discrimination": [
+  {
+   "gpu": "A2000",
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "case": "pcie",
+   "params": {
+    "warmup": 10,
+    "repeats": 30,
+    "seed": 0,
+    "xfer_mb": 256,
+    "n_small": 20,
+    "m": 512
+   },
+   "observations": {
+    "pin": -11.524416335331457,
+    "fuse": 0.2506034324219069,
+    "half": 4.193986266606018
+   },
+   "raw": [
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-pin-r0-base",
+     "value": 0.04463257598876953,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-pin-r0-opt",
+     "value": 0.04369392013549805,
+     "quality_ok": true,
+     "commit": "040a50195c4cbc119f62d5a749760ffcea329837"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-pin-r1-opt",
+     "value": 0.05617001724243164,
+     "quality_ok": true,
+     "commit": "040a50195c4cbc119f62d5a749760ffcea329837"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-pin-r1-base",
+     "value": 0.04488147163391114,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-fuse-r0-base",
+     "value": 0.04463158416748047,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-fuse-r0-opt",
+     "value": 0.04457822418212891,
+     "quality_ok": true,
+     "commit": "f51f35957fbd047a12940857ee19f572afabe56f"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-fuse-r1-opt",
+     "value": 0.04503705596923828,
+     "quality_ok": true,
+     "commit": "f51f35957fbd047a12940857ee19f572afabe56f"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-fuse-r1-base",
+     "value": 0.04520959854125976,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-half-r0-base",
+     "value": 0.05063327980041504,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-half-r0-opt",
+     "value": 0.04629396629333496,
+     "quality_ok": true,
+     "commit": "a53ecbd60fd5a3bb60458956b8e5e8edc6f54612"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-pcie-half-r1-opt",
+     "value": 0.04506624031066894,
+     "quality_ok": true,
+     "commit": "a53ecbd60fd5a3bb60458956b8e5e8edc6f54612"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-pcie-half-r1-base",
+     "value": 0.04498431968688965,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    }
+   ],
+   "strategies": {
+    "active": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "inconclusive",
+       "launch": "inconclusive",
+       "compute": "inconclusive",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 0.3558910656205625,
+       "launch": 0.2612395106508589,
+       "compute": 0.36944611038378283,
+       "other": 0.013423313344795847
+      },
+      "isolated_observations": 3,
+      "reason": "budget ended with leader compute at 0.369 < 0.9"
+     }
+    },
+    "round_robin": {
+     "measured": [
+      "pin",
+      "fuse",
+      "half"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "inconclusive",
+       "launch": "inconclusive",
+       "compute": "inconclusive",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 0.35589106562056244,
+       "launch": 0.2612395106508589,
+       "compute": 0.3694461103837829,
+       "other": 0.013423313344795847
+      },
+      "isolated_observations": 3,
+      "reason": "budget ended with leader compute at 0.369 < 0.9"
+     }
+    },
+    "predicted_gain": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "inconclusive",
+       "launch": "inconclusive",
+       "compute": "inconclusive",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 0.3558910656205625,
+       "launch": 0.2612395106508589,
+       "compute": 0.36944611038378283,
+       "other": 0.013423313344795847
+      },
+      "isolated_observations": 3,
+      "reason": "budget ended with leader compute at 0.369 < 0.9"
+     }
+    },
+    "random": {
+     "measured": [
+      "half",
+      "fuse",
+      "pin"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "inconclusive",
+       "launch": "inconclusive",
+       "compute": "inconclusive",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 0.35589106562056244,
+       "launch": 0.2612395106508589,
+       "compute": 0.36944611038378283,
+       "other": 0.013423313344795846
+      },
+      "isolated_observations": 3,
+      "reason": "budget ended with leader compute at 0.369 < 0.9"
+     }
+    },
+    "info_only": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "inconclusive",
+       "launch": "inconclusive",
+       "compute": "inconclusive",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 0.3558910656205625,
+       "launch": 0.2612395106508589,
+       "compute": 0.36944611038378283,
+       "other": 0.013423313344795847
+      },
+      "isolated_observations": 3,
+      "reason": "budget ended with leader compute at 0.369 < 0.9"
+     }
+    }
+   },
+   "graph": {
+    "conclusion": {
+     "status": {
+      "pcie": "inconclusive",
+      "launch": "inconclusive",
+      "compute": "inconclusive",
+      "other": "refuted"
+     },
+     "leader": "compute",
+     "posterior": {
+      "pcie": 0.3558910656205625,
+      "launch": 0.2612395106508589,
+      "compute": 0.36944611038378283,
+      "other": 0.013423313344795847
+     },
+     "isolated_observations": 3,
+     "reason": "budget ended with leader compute at 0.369 < 0.9"
+    },
+    "applied": {
+     "pcie": "inconclusive",
+     "launch": "inconclusive",
+     "compute": "inconclusive"
+    }
+   },
+   "facts": []
+  },
+  {
+   "gpu": "A2000",
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "case": "launch",
+   "params": {
+    "warmup": 10,
+    "repeats": 30,
+    "seed": 0,
+    "xfer_mb": 2,
+    "n_small": 4000,
+    "m": 512
+   },
+   "observations": {
+    "pin": 2.316745648163574,
+    "fuse": 98.88726580339275,
+    "half": -0.5705002653893687
+   },
+   "raw": [
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-pin-r0-base",
+     "value": 0.05717657470703125,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-pin-r0-opt",
+     "value": 0.056850511550903315,
+     "quality_ok": true,
+     "commit": "9031f27d874c360de3592c835f4f838a8d49f5e7"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-pin-r1-opt",
+     "value": 0.055179536819458,
+     "quality_ok": true,
+     "commit": "9031f27d874c360de3592c835f4f838a8d49f5e7"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-pin-r1-base",
+     "value": 0.057516559600830075,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-fuse-r0-base",
+     "value": 0.05476411247253418,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-fuse-r0-opt",
+     "value": 0.0006159200072288513,
+     "quality_ok": true,
+     "commit": "c0f74952d3ba3324647dce67d7a121ca639533bc"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-fuse-r1-opt",
+     "value": 0.0006425599753856659,
+     "quality_ok": true,
+     "commit": "c0f74952d3ba3324647dce67d7a121ca639533bc"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-fuse-r1-base",
+     "value": 0.05837260818481445,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-half-r0-base",
+     "value": 0.054476736068725586,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-half-r0-opt",
+     "value": 0.05592729759216308,
+     "quality_ok": true,
+     "commit": "116fee515642551eb43c2be3627c080c9f4741e6"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-launch-half-r1-opt",
+     "value": 0.05721548843383789,
+     "quality_ok": true,
+     "commit": "116fee515642551eb43c2be3627c080c9f4741e6"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-launch-half-r1-base",
+     "value": 0.05809959983825684,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    }
+   ],
+   "strategies": {
+    "active": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "supported",
+       "compute": "refuted",
+       "other": "refuted"
+      },
+      "leader": "launch",
+      "posterior": {
+       "pcie": 7.342512181614586e-34,
+       "launch": 0.9952973773519526,
+       "compute": 6.031466161661297e-34,
+       "other": 0.004702622648047323
+      },
+      "isolated_observations": 3,
+      "reason": "launch: posterior 0.995 >= 0.9"
+     }
+    },
+    "round_robin": {
+     "measured": [
+      "pin",
+      "fuse"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "supported",
+       "compute": "refuted",
+       "other": "refuted"
+      },
+      "leader": "launch",
+      "posterior": {
+       "pcie": 7.1535925974602665e-34,
+       "launch": 0.9696888169589527,
+       "compute": 9.100377968287468e-33,
+       "other": 0.030311183041047286
+      },
+      "isolated_observations": 2,
+      "reason": "launch: posterior 0.970 >= 0.9"
+     }
+    },
+    "predicted_gain": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "supported",
+       "compute": "refuted",
+       "other": "refuted"
+      },
+      "leader": "launch",
+      "posterior": {
+       "pcie": 7.342512181614586e-34,
+       "launch": 0.9952973773519526,
+       "compute": 6.031466161661297e-34,
+       "other": 0.004702622648047323
+      },
+      "isolated_observations": 3,
+      "reason": "launch: posterior 0.995 >= 0.9"
+     }
+    },
+    "random": {
+     "measured": [
+      "half",
+      "fuse"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "supported",
+       "compute": "refuted",
+       "other": "refuted"
+      },
+      "leader": "launch",
+      "posterior": {
+       "pcie": 9.113117297244392e-33,
+       "launch": 0.971337596426109,
+       "compute": 5.886270754556407e-34,
+       "other": 0.028662403573891035
+      },
+      "isolated_observations": 2,
+      "reason": "launch: posterior 0.971 >= 0.9"
+     }
+    },
+    "info_only": {
+     "measured": [
+      "half",
+      "pin",
+      "fuse"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "supported",
+       "compute": "refuted",
+       "other": "refuted"
+      },
+      "leader": "launch",
+      "posterior": {
+       "pcie": 7.342512181614586e-34,
+       "launch": 0.9952973773519526,
+       "compute": 6.031466161661297e-34,
+       "other": 0.004702622648047323
+      },
+      "isolated_observations": 3,
+      "reason": "launch: posterior 0.995 >= 0.9"
+     }
+    }
+   },
+   "graph": {
+    "conclusion": {
+     "status": {
+      "pcie": "refuted",
+      "launch": "supported",
+      "compute": "refuted",
+      "other": "refuted"
+     },
+     "leader": "launch",
+     "posterior": {
+      "pcie": 7.342512181614586e-34,
+      "launch": 0.9952973773519526,
+      "compute": 6.031466161661297e-34,
+      "other": 0.004702622648047323
+     },
+     "isolated_observations": 3,
+     "reason": "launch: posterior 0.995 >= 0.9"
+    },
+    "applied": {
+     "pcie": "refuted",
+     "launch": "supported",
+     "compute": "refuted"
+    }
+   },
+   "facts": [
+    {
+     "id": "hyp-fe11ec4ef1db",
+     "status": "refuted",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "b2ad25dd9d96b1db",
+      "extra": {}
+     },
+     "confidence": 7.342512181614586e-34,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-2d526ecd4473",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-fuse-r0-base",
+        "phase4-real-A2000-p4-launch-fuse-r0-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-base"
+       ],
+       "result": {
+        "y": 98.88726580339275,
+        "posterior": {
+         "pcie": 7.342512181614586e-34,
+         "launch": 0.9952973773519526,
+         "compute": 6.031466161661297e-34,
+         "other": 0.004702622648047323
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-6f252c1f319b",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-pin-r0-base",
+        "phase4-real-A2000-p4-launch-pin-r0-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-base"
+       ],
+       "result": {
+        "y": 2.316745648163574,
+        "posterior": {
+         "pcie": 0.06829832294207844,
+         "launch": 0.8685903202156581,
+         "compute": 0.05610328093902841,
+         "other": 0.007008075903235082
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-b8b35ad3176c",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-half-r0-base",
+        "phase4-real-A2000-p4-launch-half-r0-opt",
+        "phase4-real-A2000-p4-launch-half-r1-opt",
+        "phase4-real-A2000-p4-launch-half-r1-base"
+       ],
+       "result": {
+        "y": -0.5705002653893687,
+        "posterior": {
+         "pcie": 0.4728175845349029,
+         "launch": 0.4728175845349029,
+         "compute": 0.03053984963991805,
+         "other": 0.023824981290276142
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-fe11ec4ef1db",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "refuted",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-b8b35ad3176c",
+        "ev-dx-6f252c1f319b",
+        "ev-dx-2d526ecd4473"
+       ],
+       "reason": "launch: posterior 0.995 >= 0.9",
+       "ts": 1795814830.6874585
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "host-to-device transfer dominates the step"
+    },
+    {
+     "id": "hyp-1148b763e918",
+     "status": "supported",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "b2ad25dd9d96b1db",
+      "extra": {}
+     },
+     "confidence": 0.9952973773519526,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-2d526ecd4473",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-fuse-r0-base",
+        "phase4-real-A2000-p4-launch-fuse-r0-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-base"
+       ],
+       "result": {
+        "y": 98.88726580339275,
+        "posterior": {
+         "pcie": 7.342512181614586e-34,
+         "launch": 0.9952973773519526,
+         "compute": 6.031466161661297e-34,
+         "other": 0.004702622648047323
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-6f252c1f319b",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-pin-r0-base",
+        "phase4-real-A2000-p4-launch-pin-r0-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-base"
+       ],
+       "result": {
+        "y": 2.316745648163574,
+        "posterior": {
+         "pcie": 0.06829832294207844,
+         "launch": 0.8685903202156581,
+         "compute": 0.05610328093902841,
+         "other": 0.007008075903235082
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-b8b35ad3176c",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-half-r0-base",
+        "phase4-real-A2000-p4-launch-half-r0-opt",
+        "phase4-real-A2000-p4-launch-half-r1-opt",
+        "phase4-real-A2000-p4-launch-half-r1-base"
+       ],
+       "result": {
+        "y": -0.5705002653893687,
+        "posterior": {
+         "pcie": 0.4728175845349029,
+         "launch": 0.4728175845349029,
+         "compute": 0.03053984963991805,
+         "other": 0.023824981290276142
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-1148b763e918",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "supported",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-b8b35ad3176c",
+        "ev-dx-6f252c1f319b",
+        "ev-dx-2d526ecd4473"
+       ],
+       "reason": "launch: posterior 0.995 >= 0.9",
+       "ts": 1795814830.6875138
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "kernel launches of the elementwise chain dominate the step"
+    },
+    {
+     "id": "hyp-09a6bb7cb7e1",
+     "status": "refuted",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "b2ad25dd9d96b1db",
+      "extra": {}
+     },
+     "confidence": 6.031466161661297e-34,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-2d526ecd4473",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-fuse-r0-base",
+        "phase4-real-A2000-p4-launch-fuse-r0-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-opt",
+        "phase4-real-A2000-p4-launch-fuse-r1-base"
+       ],
+       "result": {
+        "y": 98.88726580339275,
+        "posterior": {
+         "pcie": 7.342512181614586e-34,
+         "launch": 0.9952973773519526,
+         "compute": 6.031466161661297e-34,
+         "other": 0.004702622648047323
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-6f252c1f319b",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-pin-r0-base",
+        "phase4-real-A2000-p4-launch-pin-r0-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-opt",
+        "phase4-real-A2000-p4-launch-pin-r1-base"
+       ],
+       "result": {
+        "y": 2.316745648163574,
+        "posterior": {
+         "pcie": 0.06829832294207844,
+         "launch": 0.8685903202156581,
+         "compute": 0.05610328093902841,
+         "other": 0.007008075903235082
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-b8b35ad3176c",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-launch-half-r0-base",
+        "phase4-real-A2000-p4-launch-half-r0-opt",
+        "phase4-real-A2000-p4-launch-half-r1-opt",
+        "phase4-real-A2000-p4-launch-half-r1-base"
+       ],
+       "result": {
+        "y": -0.5705002653893687,
+        "posterior": {
+         "pcie": 0.4728175845349029,
+         "launch": 0.4728175845349029,
+         "compute": 0.03053984963991805,
+         "other": 0.023824981290276142
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-09a6bb7cb7e1",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "refuted",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-b8b35ad3176c",
+        "ev-dx-6f252c1f319b",
+        "ev-dx-2d526ecd4473"
+       ],
+       "reason": "launch: posterior 0.995 >= 0.9",
+       "ts": 1795814830.687558
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "matmul compute dominates the step"
+    }
+   ]
+  },
+  {
+   "gpu": "A2000",
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "case": "compute",
+   "params": {
+    "warmup": 10,
+    "repeats": 30,
+    "seed": 0,
+    "xfer_mb": 2,
+    "n_small": 20,
+    "m": 6144
+   },
+   "observations": {
+    "pin": -0.19962440625542277,
+    "fuse": 5.056688705922942,
+    "half": 79.91973843689038
+   },
+   "raw": [
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-pin-r0-base",
+     "value": 0.11440795135498047,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "pin",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-pin-r0-opt",
+     "value": 0.11458814239501953,
+     "quality_ok": true,
+     "commit": "05bea325c1b3011cae83904822ebd0344b34520b"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-pin-r1-opt",
+     "value": 0.11547044754028321,
+     "quality_ok": true,
+     "commit": "05bea325c1b3011cae83904822ebd0344b34520b"
+    },
+    {
+     "option": "pin",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-pin-r1-base",
+     "value": 0.1151919708251953,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-fuse-r0-base",
+     "value": 0.1196599998474121,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "fuse",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-fuse-r0-opt",
+     "value": 0.10640316772460937,
+     "quality_ok": true,
+     "commit": "83127f632733471dc9a224b5dcae63b5aff56b3c"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-fuse-r1-opt",
+     "value": 0.10199486541748047,
+     "quality_ok": true,
+     "commit": "83127f632733471dc9a224b5dcae63b5aff56b3c"
+    },
+    {
+     "option": "fuse",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-fuse-r1-base",
+     "value": 0.10101964950561523,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-half-r0-base",
+     "value": 0.11791377258300781,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "option": "half",
+     "rep": 0,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-half-r0-opt",
+     "value": 0.02309539222717285,
+     "quality_ok": true,
+     "commit": "9ba345005b1124a77811ef80c26ee59173747e7a"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "opt",
+     "experiment_id": "phase4-real-A2000-p4-compute-half-r1-opt",
+     "value": 0.023869503974914552,
+     "quality_ok": true,
+     "commit": "9ba345005b1124a77811ef80c26ee59173747e7a"
+    },
+    {
+     "option": "half",
+     "rep": 1,
+     "arm": "base",
+     "experiment_id": "phase4-real-A2000-p4-compute-half-r1-base",
+     "value": 0.1160186882019043,
+     "quality_ok": true,
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    }
+   ],
+   "strategies": {
+    "active": {
+     "measured": [
+      "half",
+      "pin"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "refuted",
+       "compute": "supported",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 8.456912901793937e-23,
+       "launch": 1.2856440524767672e-21,
+       "compute": 0.9781543231906803,
+       "other": 0.02184567680931964
+      },
+      "isolated_observations": 2,
+      "reason": "compute: posterior 0.978 >= 0.9"
+     }
+    },
+    "round_robin": {
+     "measured": [
+      "pin",
+      "fuse",
+      "half"
+     ],
+     "cost": 3.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "refuted",
+       "compute": "supported",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 8.609218768706569e-23,
+       "launch": 1.3875470730183202e-22,
+       "compute": 0.9957705200107154,
+       "other": 0.004229479989284566
+      },
+      "isolated_observations": 3,
+      "reason": "compute: posterior 0.996 >= 0.9"
+     }
+    },
+    "predicted_gain": {
+     "measured": [
+      "half",
+      "pin"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "refuted",
+       "compute": "supported",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 8.456912901793937e-23,
+       "launch": 1.2856440524767672e-21,
+       "compute": 0.9781543231906803,
+       "other": 0.02184567680931964
+      },
+      "isolated_observations": 2,
+      "reason": "compute: posterior 0.978 >= 0.9"
+     }
+    },
+    "random": {
+     "measured": [
+      "half",
+      "fuse"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "refuted",
+       "compute": "supported",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 1.2784431495422478e-21,
+       "launch": 1.3553657751644473e-22,
+       "compute": 0.9726756727642989,
+       "other": 0.0273243272357012
+      },
+      "isolated_observations": 2,
+      "reason": "compute: posterior 0.973 >= 0.9"
+     }
+    },
+    "info_only": {
+     "measured": [
+      "half",
+      "pin"
+     ],
+     "cost": 2.0,
+     "conclusion": {
+      "status": {
+       "pcie": "refuted",
+       "launch": "refuted",
+       "compute": "supported",
+       "other": "refuted"
+      },
+      "leader": "compute",
+      "posterior": {
+       "pcie": 8.456912901793937e-23,
+       "launch": 1.2856440524767672e-21,
+       "compute": 0.9781543231906803,
+       "other": 0.02184567680931964
+      },
+      "isolated_observations": 2,
+      "reason": "compute: posterior 0.978 >= 0.9"
+     }
+    }
+   },
+   "graph": {
+    "conclusion": {
+     "status": {
+      "pcie": "refuted",
+      "launch": "refuted",
+      "compute": "supported",
+      "other": "refuted"
+     },
+     "leader": "compute",
+     "posterior": {
+      "pcie": 8.456912901793937e-23,
+      "launch": 1.2856440524767672e-21,
+      "compute": 0.9781543231906803,
+      "other": 0.02184567680931964
+     },
+     "isolated_observations": 2,
+     "reason": "compute: posterior 0.978 >= 0.9"
+    },
+    "applied": {
+     "pcie": "refuted",
+     "launch": "refuted",
+     "compute": "supported"
+    }
+   },
+   "facts": [
+    {
+     "id": "hyp-fe11ec4ef1db",
+     "status": "refuted",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "e9a569fb849028fe",
+      "extra": {}
+     },
+     "confidence": 8.456912901793937e-23,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-125abcd18d78",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-half-r0-base",
+        "phase4-real-A2000-p4-compute-half-r0-opt",
+        "phase4-real-A2000-p4-compute-half-r1-opt",
+        "phase4-real-A2000-p4-compute-half-r1-base"
+       ],
+       "result": {
+        "y": 79.91973843689038,
+        "posterior": {
+         "pcie": 1.145198975452755e-21,
+         "launch": 1.145198975452755e-21,
+         "compute": 0.8712997400755235,
+         "other": 0.12870025992447645
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-649b20abd5e4",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-pin-r0-base",
+        "phase4-real-A2000-p4-compute-pin-r0-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-base"
+       ],
+       "result": {
+        "y": -0.19962440625542277,
+        "posterior": {
+         "pcie": 8.456912901793937e-23,
+         "launch": 1.2856440524767672e-21,
+         "compute": 0.9781543231906803,
+         "other": 0.02184567680931964
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-fe11ec4ef1db",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "refuted",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-125abcd18d78",
+        "ev-dx-649b20abd5e4"
+       ],
+       "reason": "compute: posterior 0.978 >= 0.9",
+       "ts": 1795814962.568451
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "host-to-device transfer dominates the step"
+    },
+    {
+     "id": "hyp-1148b763e918",
+     "status": "refuted",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "e9a569fb849028fe",
+      "extra": {}
+     },
+     "confidence": 1.2856440524767672e-21,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-125abcd18d78",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-half-r0-base",
+        "phase4-real-A2000-p4-compute-half-r0-opt",
+        "phase4-real-A2000-p4-compute-half-r1-opt",
+        "phase4-real-A2000-p4-compute-half-r1-base"
+       ],
+       "result": {
+        "y": 79.91973843689038,
+        "posterior": {
+         "pcie": 1.145198975452755e-21,
+         "launch": 1.145198975452755e-21,
+         "compute": 0.8712997400755235,
+         "other": 0.12870025992447645
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-649b20abd5e4",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-pin-r0-base",
+        "phase4-real-A2000-p4-compute-pin-r0-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-base"
+       ],
+       "result": {
+        "y": -0.19962440625542277,
+        "posterior": {
+         "pcie": 8.456912901793937e-23,
+         "launch": 1.2856440524767672e-21,
+         "compute": 0.9781543231906803,
+         "other": 0.02184567680931964
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-1148b763e918",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "refuted",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-125abcd18d78",
+        "ev-dx-649b20abd5e4"
+       ],
+       "reason": "compute: posterior 0.978 >= 0.9",
+       "ts": 1795814962.5684977
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "kernel launches of the elementwise chain dominate the step"
+    },
+    {
+     "id": "hyp-09a6bb7cb7e1",
+     "status": "supported",
+     "scope": {
+      "model_hash": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07",
+      "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+      "workload_signature": "e9a569fb849028fe",
+      "extra": {}
+     },
+     "confidence": 0.9781543231906803,
+     "evidence": [
+      {
+       "evidence_id": "ev-dx-125abcd18d78",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-half-r0-base",
+        "phase4-real-A2000-p4-compute-half-r0-opt",
+        "phase4-real-A2000-p4-compute-half-r1-opt",
+        "phase4-real-A2000-p4-compute-half-r1-base"
+       ],
+       "result": {
+        "y": 79.91973843689038,
+        "posterior": {
+         "pcie": 1.145198975452755e-21,
+         "launch": 1.145198975452755e-21,
+         "compute": 0.8712997400755235,
+         "other": 0.12870025992447645
+        }
+       }
+      },
+      {
+       "evidence_id": "ev-dx-649b20abd5e4",
+       "kind": "controlled",
+       "experiment_ids": [
+        "phase4-real-A2000-p4-compute-pin-r0-base",
+        "phase4-real-A2000-p4-compute-pin-r0-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-opt",
+        "phase4-real-A2000-p4-compute-pin-r1-base"
+       ],
+       "result": {
+        "y": -0.19962440625542277,
+        "posterior": {
+         "pcie": 8.456912901793937e-23,
+         "launch": 1.2856440524767672e-21,
+         "compute": 0.9781543231906803,
+         "other": 0.02184567680931964
+        }
+       }
+      }
+     ],
+     "audit": [
+      {
+       "target": "hyp-09a6bb7cb7e1",
+       "target_type": "node",
+       "old": "proposed",
+       "new": "supported",
+       "actor": "runtime",
+       "evidence_ids": [
+        "ev-dx-125abcd18d78",
+        "ev-dx-649b20abd5e4"
+       ],
+       "reason": "compute: posterior 0.978 >= 0.9",
+       "ts": 1795814962.5685365
+      }
+     ],
+     "type": "node",
+     "kind": "hypothesis",
+     "label": "matmul compute dominates the step"
+    }
+   ]
+  }
+ ],
+ "factorials": [
+  {
+   "id": "F1",
+   "gpu": "A2000",
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "precheck": {
+    "compatible": true,
+    "reasons": [],
+    "cheap_checks": [
+     "both act on gemm: expect a non-additive (likely redundant) interaction"
+    ]
+   },
+   "estimate": {
+    "a": "fp16",
+    "b": "tf32",
+    "blocks": 3,
+    "usable_blocks": 3,
+    "delta": -1.1535594301647196,
+    "ci_low": -1.2379910287774631,
+    "ci_high": -1.069127831551976,
+    "se": 0.019623149697617876,
+    "main_a": 1.5543153076552712,
+    "main_b": 1.1198538429385894,
+    "best_single": "10",
+    "combo_gain": -0.03370558722613026,
+    "combo_ci": [
+     -0.09734718646132427,
+     0.029936012009063748
+    ],
+    "delta_raw_pct": 68.09465442681926,
+    "delta_raw_ci": [
+     66.02823503569142,
+     70.1610738179471
+    ],
+    "cell_utility": {
+     "00": 3.395431815637444,
+     "10": 4.949747123292716,
+     "01": 4.515285658576033,
+     "11": 4.916041536066586
+    },
+    "cell_median": {
+     "00": 0.03347491073608398,
+     "10": 0.007075327873229981,
+     "01": 0.01092198419570923,
+     "11": 0.007367168188095093
+    },
+    "pct_vs_00": {
+     "00": 0.0,
+     "10": 78.86378867740133,
+     "01": 67.37262637735438,
+     "11": 77.99197062487244
+    },
+    "additive_prediction_pct": 93.10358966177368,
+    "verdict": "antagonism",
+    "quality_failures": {},
+    "experiment_ids": [
+     "phase4-real-F1-A2000-p4-F1-b0-00",
+     "phase4-real-F1-A2000-p4-F1-b0-10",
+     "phase4-real-F1-A2000-p4-F1-b0-11",
+     "phase4-real-F1-A2000-p4-F1-b0-01",
+     "phase4-real-F1-A2000-p4-F1-b1-10",
+     "phase4-real-F1-A2000-p4-F1-b1-01",
+     "phase4-real-F1-A2000-p4-F1-b1-00",
+     "phase4-real-F1-A2000-p4-F1-b1-11",
+     "phase4-real-F1-A2000-p4-F1-b2-01",
+     "phase4-real-F1-A2000-p4-F1-b2-11",
+     "phase4-real-F1-A2000-p4-F1-b2-10",
+     "phase4-real-F1-A2000-p4-F1-b2-00"
+    ],
+    "alpha": 0.05,
+    "equivalence": 0.02,
+    "note": ""
+   },
+   "proposal": {
+    "a": "fp16",
+    "b": "tf32",
+    "action": "measure_more",
+    "best_cell": "10",
+    "predicted_pct": null,
+    "additive_prediction_pct": 93.10358966177368,
+    "requires_retest": false,
+    "reason": "U11-U10 CI [-0.0973, +0.0299] undecided"
+   },
+   "cells": [
+    {
+     "cell": "00",
+     "block": 0,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b0-00",
+     "value": 0.03343974494934082,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "ca3324999682c670394028360896843847bf1f14"
+    },
+    {
+     "cell": "10",
+     "block": 0,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b0-10",
+     "value": 0.007068160057067871,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "807ee5de424f4d7536d6d3dfe48ed3adc6bcd122"
+    },
+    {
+     "cell": "11",
+     "block": 0,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b0-11",
+     "value": 0.007120383977890015,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "e5169970acc54844fe11958e78087ddca858a458"
+    },
+    {
+     "cell": "01",
+     "block": 0,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b0-01",
+     "value": 0.011024447917938232,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "f3742b3cee744e1da4e66f8854a1f4fe4aaab1a6"
+    },
+    {
+     "cell": "10",
+     "block": 1,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b1-10",
+     "value": 0.007112191915512085,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "807ee5de424f4d7536d6d3dfe48ed3adc6bcd122"
+    },
+    {
+     "cell": "01",
+     "block": 1,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b1-01",
+     "value": 0.010875535964965821,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "f3742b3cee744e1da4e66f8854a1f4fe4aaab1a6"
+    },
+    {
+     "cell": "00",
+     "block": 1,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b1-00",
+     "value": 0.03347491073608398,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "ca3324999682c670394028360896843847bf1f14"
+    },
+    {
+     "cell": "11",
+     "block": 1,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b1-11",
+     "value": 0.007367168188095093,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "e5169970acc54844fe11958e78087ddca858a458"
+    },
+    {
+     "cell": "01",
+     "block": 2,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b2-01",
+     "value": 0.01092198419570923,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "f3742b3cee744e1da4e66f8854a1f4fe4aaab1a6"
+    },
+    {
+     "cell": "11",
+     "block": 2,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b2-11",
+     "value": 0.007501823902130127,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "e5169970acc54844fe11958e78087ddca858a458"
+    },
+    {
+     "cell": "10",
+     "block": 2,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b2-10",
+     "value": 0.007075327873229981,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "807ee5de424f4d7536d6d3dfe48ed3adc6bcd122"
+    },
+    {
+     "cell": "00",
+     "block": 2,
+     "experiment_id": "phase4-real-F1-A2000-p4-F1-b2-00",
+     "value": 0.03366399955749512,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "ca3324999682c670394028360896843847bf1f14"
+    }
+   ],
+   "devices": [
+    "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+   ],
+   "cells_params": {
+    "00": {},
+    "10": {
+     "dtype": "float16"
+    },
+    "01": {
+     "tf32": true
+    },
+    "11": {
+     "dtype": "float16",
+     "tf32": true
+    }
+   },
+   "graph": {
+    "proposal": {
+     "a": "fp16",
+     "b": "tf32",
+     "action": "measure_more",
+     "best_cell": "10",
+     "predicted_pct": null,
+     "additive_prediction_pct": 93.10358966177368,
+     "requires_retest": false,
+     "reason": "U11-U10 CI [-0.0973, +0.0299] undecided"
+    },
+    "facts": [
+     {
+      "id": "e-3decdd532a63",
+      "status": "refuted",
+      "scope": {
+       "model_hash": "ca3324999682c670394028360896843847bf1f14",
+       "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+       "workload_signature": "473a77c338e5d424",
+       "extra": {}
+      },
+      "confidence": null,
+      "evidence": [
+       {
+        "evidence_id": "ev-fx-398be277aed4",
+        "kind": "factorial",
+        "experiment_ids": [
+         "phase4-real-F1-A2000-p4-F1-b0-00",
+         "phase4-real-F1-A2000-p4-F1-b0-01",
+         "phase4-real-F1-A2000-p4-F1-b0-10",
+         "phase4-real-F1-A2000-p4-F1-b0-11",
+         "phase4-real-F1-A2000-p4-F1-b1-00",
+         "phase4-real-F1-A2000-p4-F1-b1-01",
+         "phase4-real-F1-A2000-p4-F1-b1-10",
+         "phase4-real-F1-A2000-p4-F1-b1-11",
+         "phase4-real-F1-A2000-p4-F1-b2-00",
+         "phase4-real-F1-A2000-p4-F1-b2-01",
+         "phase4-real-F1-A2000-p4-F1-b2-10",
+         "phase4-real-F1-A2000-p4-F1-b2-11"
+        ],
+        "result": {
+         "a": "fp16",
+         "b": "tf32",
+         "blocks": 3,
+         "usable_blocks": 3,
+         "delta": -1.1535594301647196,
+         "ci_low": -1.2379910287774631,
+         "ci_high": -1.069127831551976,
+         "se": 0.019623149697617876,
+         "main_a": 1.5543153076552712,
+         "main_b": 1.1198538429385894,
+         "best_single": "10",
+         "combo_gain": -0.03370558722613026,
+         "combo_ci": [
+          -0.09734718646132427,
+          0.029936012009063748
+         ],
+         "delta_raw_pct": 68.09465442681926,
+         "delta_raw_ci": [
+          66.02823503569142,
+          70.1610738179471
+         ],
+         "cell_utility": {
+          "00": 3.395431815637444,
+          "10": 4.949747123292716,
+          "01": 4.515285658576033,
+          "11": 4.916041536066586
+         },
+         "cell_median": {
+          "00": 0.03347491073608398,
+          "10": 0.007075327873229981,
+          "01": 0.01092198419570923,
+          "11": 0.007367168188095093
+         },
+         "pct_vs_00": {
+          "00": 0.0,
+          "10": 78.86378867740133,
+          "01": 67.37262637735438,
+          "11": 77.99197062487244
+         },
+         "additive_prediction_pct": 93.10358966177368,
+         "verdict": "antagonism",
+         "quality_failures": {},
+         "experiment_ids": [
+          "phase4-real-F1-A2000-p4-F1-b0-00",
+          "phase4-real-F1-A2000-p4-F1-b0-10",
+          "phase4-real-F1-A2000-p4-F1-b0-11",
+          "phase4-real-F1-A2000-p4-F1-b0-01",
+          "phase4-real-F1-A2000-p4-F1-b1-10",
+          "phase4-real-F1-A2000-p4-F1-b1-01",
+          "phase4-real-F1-A2000-p4-F1-b1-00",
+          "phase4-real-F1-A2000-p4-F1-b1-11",
+          "phase4-real-F1-A2000-p4-F1-b2-01",
+          "phase4-real-F1-A2000-p4-F1-b2-11",
+          "phase4-real-F1-A2000-p4-F1-b2-10",
+          "phase4-real-F1-A2000-p4-F1-b2-00"
+         ],
+         "alpha": 0.05,
+         "equivalence": 0.02,
+         "note": ""
+        }
+       }
+      ],
+      "audit": [
+       {
+        "target": "e-3decdd532a63",
+        "target_type": "edge",
+        "old": "proposed",
+        "new": "refuted",
+        "actor": "runtime",
+        "evidence_ids": [
+         "ev-fx-398be277aed4"
+        ],
+        "reason": "delta -1.1536 CI [-1.2380, -1.0691]",
+        "ts": 1795815012.9460907
+       }
+      ],
+      "type": "edge",
+      "rel": "synergizes_with",
+      "src": "fp16",
+      "dst": "tf32",
+      "causal": true
+     },
+     {
+      "id": "e-91b3d5e4a9e3",
+      "status": "supported",
+      "scope": {
+       "model_hash": "ca3324999682c670394028360896843847bf1f14",
+       "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+       "workload_signature": "473a77c338e5d424",
+       "extra": {}
+      },
+      "confidence": null,
+      "evidence": [
+       {
+        "evidence_id": "ev-fx-398be277aed4",
+        "kind": "factorial",
+        "experiment_ids": [
+         "phase4-real-F1-A2000-p4-F1-b0-00",
+         "phase4-real-F1-A2000-p4-F1-b0-01",
+         "phase4-real-F1-A2000-p4-F1-b0-10",
+         "phase4-real-F1-A2000-p4-F1-b0-11",
+         "phase4-real-F1-A2000-p4-F1-b1-00",
+         "phase4-real-F1-A2000-p4-F1-b1-01",
+         "phase4-real-F1-A2000-p4-F1-b1-10",
+         "phase4-real-F1-A2000-p4-F1-b1-11",
+         "phase4-real-F1-A2000-p4-F1-b2-00",
+         "phase4-real-F1-A2000-p4-F1-b2-01",
+         "phase4-real-F1-A2000-p4-F1-b2-10",
+         "phase4-real-F1-A2000-p4-F1-b2-11"
+        ],
+        "result": {
+         "a": "fp16",
+         "b": "tf32",
+         "blocks": 3,
+         "usable_blocks": 3,
+         "delta": -1.1535594301647196,
+         "ci_low": -1.2379910287774631,
+         "ci_high": -1.069127831551976,
+         "se": 0.019623149697617876,
+         "main_a": 1.5543153076552712,
+         "main_b": 1.1198538429385894,
+         "best_single": "10",
+         "combo_gain": -0.03370558722613026,
+         "combo_ci": [
+          -0.09734718646132427,
+          0.029936012009063748
+         ],
+         "delta_raw_pct": 68.09465442681926,
+         "delta_raw_ci": [
+          66.02823503569142,
+          70.1610738179471
+         ],
+         "cell_utility": {
+          "00": 3.395431815637444,
+          "10": 4.949747123292716,
+          "01": 4.515285658576033,
+          "11": 4.916041536066586
+         },
+         "cell_median": {
+          "00": 0.03347491073608398,
+          "10": 0.007075327873229981,
+          "01": 0.01092198419570923,
+          "11": 0.007367168188095093
+         },
+         "pct_vs_00": {
+          "00": 0.0,
+          "10": 78.86378867740133,
+          "01": 67.37262637735438,
+          "11": 77.99197062487244
+         },
+         "additive_prediction_pct": 93.10358966177368,
+         "verdict": "antagonism",
+         "quality_failures": {},
+         "experiment_ids": [
+          "phase4-real-F1-A2000-p4-F1-b0-00",
+          "phase4-real-F1-A2000-p4-F1-b0-10",
+          "phase4-real-F1-A2000-p4-F1-b0-11",
+          "phase4-real-F1-A2000-p4-F1-b0-01",
+          "phase4-real-F1-A2000-p4-F1-b1-10",
+          "phase4-real-F1-A2000-p4-F1-b1-01",
+          "phase4-real-F1-A2000-p4-F1-b1-00",
+          "phase4-real-F1-A2000-p4-F1-b1-11",
+          "phase4-real-F1-A2000-p4-F1-b2-01",
+          "phase4-real-F1-A2000-p4-F1-b2-11",
+          "phase4-real-F1-A2000-p4-F1-b2-10",
+          "phase4-real-F1-A2000-p4-F1-b2-00"
+         ],
+         "alpha": 0.05,
+         "equivalence": 0.02,
+         "note": ""
+        }
+       }
+      ],
+      "audit": [
+       {
+        "target": "e-91b3d5e4a9e3",
+        "target_type": "edge",
+        "old": "proposed",
+        "new": "supported",
+        "actor": "runtime",
+        "evidence_ids": [
+         "ev-fx-398be277aed4"
+        ],
+        "reason": "delta -1.1536 CI [-1.2380, -1.0691]",
+        "ts": 1795815012.9460652
+       }
+      ],
+      "type": "edge",
+      "rel": "conflicts_with",
+      "src": "fp16",
+      "dst": "tf32",
+      "causal": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "F2",
+   "gpu": "A2000",
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "precheck": {
+    "compatible": true,
+    "reasons": [],
+    "cheap_checks": []
+   },
+   "estimate": {
+    "a": "pin",
+    "b": "fuse",
+    "blocks": 3,
+    "usable_blocks": 3,
+    "delta": -0.27016609621477156,
+    "ci_low": -0.5886039168825126,
+    "ci_high": 0.04827172445296951,
+    "se": 0.07400964955083926,
+    "main_a": 0.22654525848949714,
+    "main_b": 0.3093317583222556,
+    "best_single": "01",
+    "combo_gain": -0.0436208377252744,
+    "combo_ci": [
+     -0.3607200657783632,
+     0.27347839032781435
+    ],
+    "delta_raw_pct": 23.990430360233194,
+    "delta_raw_ci": [
+     -1.4569060600058208,
+     49.43776678047221
+    ],
+    "cell_utility": {
+     "00": 4.151093006915732,
+     "10": 4.377638265405229,
+     "01": 4.460424765237987,
+     "11": 4.416803927512714
+    },
+    "cell_median": {
+     "00": 0.015631199836730957,
+     "10": 0.012412927627563476,
+     "01": 0.011491328239440919,
+     "11": 0.011315167903900147
+    },
+    "pct_vs_00": {
+     "00": 0.0,
+     "10": 20.588772728789685,
+     "01": 26.48466938258934,
+     "11": 27.61164835656945
+    },
+    "additive_prediction_pct": 41.484412649836855,
+    "verdict": "inconclusive",
+    "quality_failures": {},
+    "experiment_ids": [
+     "phase4-real-F2-A2000-p4-F2-b0-00",
+     "phase4-real-F2-A2000-p4-F2-b0-10",
+     "phase4-real-F2-A2000-p4-F2-b0-11",
+     "phase4-real-F2-A2000-p4-F2-b0-01",
+     "phase4-real-F2-A2000-p4-F2-b1-10",
+     "phase4-real-F2-A2000-p4-F2-b1-01",
+     "phase4-real-F2-A2000-p4-F2-b1-00",
+     "phase4-real-F2-A2000-p4-F2-b1-11",
+     "phase4-real-F2-A2000-p4-F2-b2-01",
+     "phase4-real-F2-A2000-p4-F2-b2-11",
+     "phase4-real-F2-A2000-p4-F2-b2-10",
+     "phase4-real-F2-A2000-p4-F2-b2-00"
+    ],
+    "alpha": 0.05,
+    "equivalence": 0.02,
+    "note": ""
+   },
+   "proposal": {
+    "a": "pin",
+    "b": "fuse",
+    "action": "measure_more",
+    "best_cell": "01",
+    "predicted_pct": null,
+    "additive_prediction_pct": 41.484412649836855,
+    "requires_retest": false,
+    "reason": "U11-U01 CI [-0.3607, +0.2735] undecided"
+   },
+   "cells": [
+    {
+     "cell": "00",
+     "block": 0,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b0-00",
+     "value": 0.015631199836730957,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "cell": "10",
+     "block": 0,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b0-10",
+     "value": 0.012303872108459473,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "0afd76f464ef3ce1688585119ba2c22751ef5243"
+    },
+    {
+     "cell": "11",
+     "block": 0,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b0-11",
+     "value": 0.011208592414855958,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "c4ed1dccbfc203ee6bb67406c3b35accc6c53126"
+    },
+    {
+     "cell": "01",
+     "block": 0,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b0-01",
+     "value": 0.011491328239440919,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "aecb57657a52e1933a5a6b6641a0c66f29f3e5d7"
+    },
+    {
+     "cell": "10",
+     "block": 1,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b1-10",
+     "value": 0.012412927627563476,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "0afd76f464ef3ce1688585119ba2c22751ef5243"
+    },
+    {
+     "cell": "01",
+     "block": 1,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b1-01",
+     "value": 0.011463056087493897,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "aecb57657a52e1933a5a6b6641a0c66f29f3e5d7"
+    },
+    {
+     "cell": "00",
+     "block": 1,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b1-00",
+     "value": 0.015558767795562745,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    },
+    {
+     "cell": "11",
+     "block": 1,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b1-11",
+     "value": 0.013874176025390626,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "c4ed1dccbfc203ee6bb67406c3b35accc6c53126"
+    },
+    {
+     "cell": "01",
+     "block": 2,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b2-01",
+     "value": 0.011719680309295655,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "aecb57657a52e1933a5a6b6641a0c66f29f3e5d7"
+    },
+    {
+     "cell": "11",
+     "block": 2,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b2-11",
+     "value": 0.011315167903900147,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "c4ed1dccbfc203ee6bb67406c3b35accc6c53126"
+    },
+    {
+     "cell": "10",
+     "block": 2,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b2-10",
+     "value": 0.012957808017730714,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "0afd76f464ef3ce1688585119ba2c22751ef5243"
+    },
+    {
+     "cell": "00",
+     "block": 2,
+     "experiment_id": "phase4-real-F2-A2000-p4-F2-b2-00",
+     "value": 0.01605617618560791,
+     "quality_ok": true,
+     "failed_constraints": [],
+     "commit": "b4cd2b9eb8f32d301f343bf44d30da08d1a83d07"
+    }
+   ],
+   "devices": [
+    "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+   ],
+   "cells_params": {
+    "00": {},
+    "10": {
+     "pin": true
+    },
+    "01": {
+     "fuse": true
+    },
+    "11": {
+     "pin": true,
+     "fuse": true
+    }
+   },
+   "graph": {
+    "proposal": {
+     "a": "pin",
+     "b": "fuse",
+     "action": "measure_more",
+     "best_cell": "01",
+     "predicted_pct": null,
+     "additive_prediction_pct": 41.484412649836855,
+     "requires_retest": false,
+     "reason": "U11-U01 CI [-0.3607, +0.2735] undecided"
+    },
+    "facts": []
+   }
+  }
+ ],
+ "finished": 1795815050.0982533
+}

@@ -1,0 +1,566 @@
+[
+ {
+  "kind": "gemm",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 128,
+  "k": 8192,
+  "n": 2048,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 128,
+  "k": 8192,
+  "n": 2048,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 128,
+  "k": 8192,
+  "n": 2048,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 128,
+  "k": 8192,
+  "n": 2048,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 6144,
+  "k": 256,
+  "n": 1024,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 6144,
+  "k": 256,
+  "n": 1024,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 6144,
+  "k": 256,
+  "n": 1024,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 6144,
+  "k": 256,
+  "n": 1024,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 8192,
+  "k": 8192,
+  "n": 8192,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 8192,
+  "k": 8192,
+  "n": 8192,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 8192,
+  "k": 8192,
+  "n": 8192,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 8192,
+  "k": 8192,
+  "n": 8192,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "linear_cast",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "linear_cast",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "float16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 768,
+  "k": 768,
+  "n": 768,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "linear_cast",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "linear_cast",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "float16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 2560,
+  "k": 2560,
+  "n": 2560,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 2048,
+  "layers": 60,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 2048,
+  "layers": 60,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 32768,
+  "layers": 40,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 32768,
+  "layers": 40,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 262144,
+  "layers": 25,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 262144,
+  "layers": 25,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 8388608,
+  "layers": 6,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 8388608,
+  "layers": 6,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 805306368,
+  "layers": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 32,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 32,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 32,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 32,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 512,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 512,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 2048,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 2048,
+  "d": 384,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 2048,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 2048,
+  "d": 1536,
+  "layers": 3,
+  "dtype": "float16"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 128,
+  "d": 256,
+  "heads": 4,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 128,
+  "d": 256,
+  "heads": 4,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 128,
+  "d": 256,
+  "heads": 4,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 128,
+  "d": 256,
+  "heads": 4,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 384,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 384,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 384,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 384,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 256,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 256,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 256,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 256,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 3,
+  "seq": 4096,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 6,
+  "seq": 4096,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 256,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "resident",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 256,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 256,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": false
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 256,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "prefetch",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 256,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "prefetch",
+  "pinned": false
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1536,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "resident",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1536,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1536,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": false
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1536,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "prefetch",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1536,
+  "d": 1280,
+  "layers": 3,
+  "dtype": "float16",
+  "mode": "prefetch",
+  "pinned": false
+ }
+]

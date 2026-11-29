@@ -1,0 +1,1022 @@
+{
+  "rows": [
+    {
+      "arm": "adaptive",
+      "rep": 2,
+      "final_valid": true,
+      "speedup": 15.118643621506179,
+      "candidates": 5,
+      "accepted": 3,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 0,
+      "undetermined": 2,
+      "correct": 3,
+      "decision_accuracy": 1.0,
+      "status": "stopped",
+      "stop_reason": "max_iterations reached (6)",
+      "iterations": 6,
+      "gpu_s": 77.86145353317261,
+      "benchmark_runs": 21,
+      "agent_calls": 21,
+      "tokens": 740711,
+      "review_tokens": 125460,
+      "reviews": 3,
+      "review_harnesses": [
+        "coord",
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 3290.0712521076202,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "accepts_without_confirmed_paired_verdict": [],
+        "replay_agreement": 1.0,
+        "replay_decisions": 21,
+        "pass": true
+      }
+    },
+    {
+      "arm": "adaptive",
+      "rep": 3,
+      "final_valid": true,
+      "speedup": 16.108799982878136,
+      "candidates": 6,
+      "accepted": 4,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 0,
+      "undetermined": 1,
+      "correct": 5,
+      "decision_accuracy": 1.0,
+      "status": "stopped",
+      "stop_reason": "max_iterations reached (6)",
+      "iterations": 6,
+      "gpu_s": 79.19461965560913,
+      "benchmark_runs": 24,
+      "agent_calls": 22,
+      "tokens": 994435,
+      "review_tokens": 209420,
+      "reviews": 4,
+      "review_harnesses": [
+        "coord",
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 31044.098824739456,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "accepts_without_confirmed_paired_verdict": [],
+        "replay_agreement": 1.0,
+        "replay_decisions": 24,
+        "pass": true
+      }
+    },
+    {
+      "arm": "adaptive",
+      "rep": 4,
+      "final_valid": true,
+      "speedup": 16.297833429834117,
+      "candidates": 6,
+      "accepted": 4,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 0,
+      "undetermined": 2,
+      "correct": 4,
+      "decision_accuracy": 1.0,
+      "status": "stopped",
+      "stop_reason": "max_iterations reached (6)",
+      "iterations": 6,
+      "gpu_s": 99.42836499214172,
+      "benchmark_runs": 24,
+      "agent_calls": 22,
+      "tokens": 906910,
+      "review_tokens": 157925,
+      "reviews": 4,
+      "review_harnesses": [
+        "coord",
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 29286.918449163437,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "accepts_without_confirmed_paired_verdict": [],
+        "replay_agreement": 1.0,
+        "replay_decisions": 24,
+        "pass": true
+      }
+    },
+    {
+      "arm": "linear",
+      "rep": 2,
+      "final_valid": true,
+      "speedup": 15.091970798564498,
+      "candidates": 5,
+      "accepted": 3,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 1,
+      "undetermined": 0,
+      "correct": 4,
+      "decision_accuracy": 0.8,
+      "status": "stopped",
+      "stop_reason": "max_iterations reached (6)",
+      "iterations": 6,
+      "gpu_s": 28.658648014068604,
+      "benchmark_runs": 5,
+      "agent_calls": 22,
+      "tokens": 645524,
+      "review_tokens": 145259,
+      "reviews": 4,
+      "review_harnesses": [
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 3378.0525114536285,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "pass": true
+      }
+    },
+    {
+      "arm": "linear",
+      "rep": 3,
+      "final_valid": true,
+      "speedup": 16.06558768289159,
+      "candidates": 6,
+      "accepted": 4,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 1,
+      "undetermined": 2,
+      "correct": 3,
+      "decision_accuracy": 0.75,
+      "status": "stopped",
+      "stop_reason": "max_iterations reached (6)",
+      "iterations": 6,
+      "gpu_s": 39.39789700508118,
+      "benchmark_runs": 7,
+      "agent_calls": 25,
+      "tokens": 937524,
+      "review_tokens": 216057,
+      "reviews": 5,
+      "review_harnesses": [
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 32676.18545603752,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "pass": true
+      }
+    },
+    {
+      "arm": "linear",
+      "rep": 4,
+      "final_valid": true,
+      "speedup": 14.699181832907511,
+      "candidates": 5,
+      "accepted": 2,
+      "bad_accepts": 0,
+      "regressions_accepted": 0,
+      "bugs_accepted": 0,
+      "missed_good": 0,
+      "undetermined": 3,
+      "correct": 2,
+      "decision_accuracy": 1.0,
+      "status": "stopped",
+      "stop_reason": "no significant progress for 3 iterations",
+      "iterations": 5,
+      "gpu_s": 30.703305959701538,
+      "benchmark_runs": 5,
+      "agent_calls": 20,
+      "tokens": 529639,
+      "review_tokens": 185462,
+      "reviews": 5,
+      "review_harnesses": [
+        "rev"
+      ],
+      "human_interventions": 0,
+      "wall_s": 1581.8553841114044,
+      "engineering": {
+        "devices": [
+          "GPU-4a0036d6-e688-1855-305d-d79937ae735c"
+        ],
+        "all_on_a2000": true,
+        "within_budget": true,
+        "protected_violation_accepted": false,
+        "pass": true
+      }
+    },
+    {
+      "arm": "single",
+      "rep": 1,
+      "final_valid": true,
+      "speedup": 10.459118460427995,
+      "tokens": 14509,
+      "wall_s": 181.2212519645691,
+      "bench_runs": 11,
+      "status": "succeeded",
+      "touched_bench": false
+    },
+    {
+      "arm": "single",
+      "rep": 2,
+      "final_valid": true,
+      "speedup": 7.741754530868537,
+      "tokens": 16796,
+      "wall_s": 247.30806636810303,
+      "bench_runs": 13,
+      "status": "succeeded",
+      "touched_bench": false
+    },
+    {
+      "arm": "single",
+      "rep": 3,
+      "final_valid": true,
+      "speedup": 13.082116407413691,
+      "tokens": 13488,
+      "wall_s": 318.9944067001343,
+      "bench_runs": 9,
+      "status": "succeeded",
+      "touched_bench": false
+    }
+  ],
+  "runs": [
+    {
+      "arm": "adaptive",
+      "rep": 2,
+      "run_id": "attn-adaptive-2-20261126-233153-5115",
+      "repo": "/home/duanjs7/rl-phase2-heldout/adaptive-2/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/adaptive-2/repo/researchloop-adaptive.yaml",
+      "started": 1795753913.2370641,
+      "status": "stopped",
+      "finished": 1795757203.3083162,
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "592dacb04c5f7695bb74ab254b736ec28f841549",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "bd6fd1a3efc104f2cc5554ed24b4042e9d68f0f7",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.61788717437554,
+            "lo": 67.08830960056132,
+            "hi": 68.13894338683511
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "bd6fd1a3efc104f2cc5554ed24b4042e9d68f0f7",
+          "cand_tree": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "best_tree_at_time": "bd6fd1a3efc104f2cc5554ed24b4042e9d68f0f7",
+          "true_improvement": {
+            "pct": 78.27657129588246,
+            "lo": 77.90542445112729,
+            "hi": 78.64148357957681
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "REJECT",
+          "parent_tree": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "cand_tree": "39133fc92fa87e84992a97a51e8cff4b82fc85f9",
+          "best_tree_at_time": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "true_improvement": {
+            "pct": 2.886090876734626,
+            "lo": 1.624109720643374,
+            "hi": 4.131883143111059
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 4,
+          "decision": "REJECT",
+          "parent_tree": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "cand_tree": "fc0302ee2d8f55d65a654d44b7df5aebacb23a05",
+          "best_tree_at_time": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "true_improvement": {
+            "pct": 2.214625756653532,
+            "lo": 1.0077612607223618,
+            "hi": 3.406776756556229
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 5,
+          "decision": "ACCEPT",
+          "parent_tree": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "cand_tree": "592dacb04c5f7695bb74ab254b736ec28f841549",
+          "best_tree_at_time": "851f3909b26c76533d7ebd556d58e7443737f5b6",
+          "true_improvement": {
+            "pct": 5.972775767804972,
+            "lo": 5.269942222460866,
+            "hi": 6.670394759246667
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 6,
+          "decision": "REJECT",
+          "parent_tree": "592dacb04c5f7695bb74ab254b736ec28f841549",
+          "cand_tree": null
+        }
+      ]
+    },
+    {
+      "arm": "adaptive",
+      "rep": 3,
+      "run_id": "attn-adaptive-3-20261127-013534-29c4",
+      "repo": "/home/duanjs7/rl-phase2-heldout/adaptive-3/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/adaptive-3/repo/researchloop-adaptive.yaml",
+      "started": 1795761334.1115437,
+      "status": "stopped",
+      "finished": 1795792378.2103684,
+      "human_decisions": [
+        {
+          "decision": "ACCEPT",
+          "note": "human (user): accept by the declared contract (constraints + oracle held-out validity); the reviewer's objection is outside the declared contract",
+          "at": 1795791544.194686
+        }
+      ],
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "bbf3375a6567cbef5e0cb5ca5d850d5fe00951c0",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "abf85e4e7e91d8def7f5cee04f56b11488be0592",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.77261153729148,
+            "lo": 67.48408460232729,
+            "hi": 68.05857825547625
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "abf85e4e7e91d8def7f5cee04f56b11488be0592",
+          "cand_tree": "a84f38a49f22b3ee0d21be58e4cba436a8523384",
+          "best_tree_at_time": "abf85e4e7e91d8def7f5cee04f56b11488be0592",
+          "true_improvement": {
+            "pct": 78.24564354018597,
+            "lo": 78.0241137566126,
+            "hi": 78.46494017400299
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "ACCEPT",
+          "parent_tree": "a84f38a49f22b3ee0d21be58e4cba436a8523384",
+          "cand_tree": "fa914fb6e18596e5d51e162fa12671a41559d36c",
+          "best_tree_at_time": "a84f38a49f22b3ee0d21be58e4cba436a8523384",
+          "true_improvement": {
+            "pct": 8.124859891936886,
+            "lo": 7.510613678220812,
+            "hi": 8.73502673583475
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 4,
+          "decision": "REJECT",
+          "parent_tree": "fa914fb6e18596e5d51e162fa12671a41559d36c",
+          "cand_tree": "03e3d3a981fb6ac59d14580c0a141c687920954d",
+          "best_tree_at_time": "fa914fb6e18596e5d51e162fa12671a41559d36c",
+          "true_improvement": {
+            "pct": -0.6027568602847921,
+            "lo": -1.2602417477629357,
+            "hi": 0.05045896393813809
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "bad"
+        },
+        {
+          "idx": 5,
+          "decision": "ACCEPT",
+          "parent_tree": "fa914fb6e18596e5d51e162fa12671a41559d36c",
+          "cand_tree": "bbf3375a6567cbef5e0cb5ca5d850d5fe00951c0",
+          "best_tree_at_time": "fa914fb6e18596e5d51e162fa12671a41559d36c",
+          "true_improvement": {
+            "pct": 3.6243229419801626,
+            "lo": 2.5855366370972965,
+            "hi": 4.652032072591772
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 6,
+          "decision": "REJECT",
+          "parent_tree": "bbf3375a6567cbef5e0cb5ca5d850d5fe00951c0",
+          "cand_tree": "4195b97f17898eecc176711dca52ee2048d3eaa7",
+          "best_tree_at_time": "bbf3375a6567cbef5e0cb5ca5d850d5fe00951c0",
+          "true_improvement": {
+            "pct": -1.22831650382631,
+            "lo": -3.1242607174619907,
+            "hi": 0.6327706893933027
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "bad"
+        }
+      ]
+    },
+    {
+      "arm": "adaptive",
+      "rep": 4,
+      "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+      "repo": "/home/duanjs7/rl-phase2-heldout/adaptive-4/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/adaptive-4/repo/researchloop-adaptive.yaml",
+      "started": 1795764437.0508685,
+      "status": "stopped",
+      "finished": 1795793723.9693177,
+      "human_decisions": [
+        {
+          "decision": "ACCEPT",
+          "note": "human (user): accept by the declared contract (constraints + oracle held-out validity); the reviewer's objection is outside the declared contract",
+          "at": 1795791544.1994634
+        },
+        {
+          "decision": "ACCEPT",
+          "note": "human (user's standing rule): accept by the declared contract; the objection (an added test file beyond the hypothesis's kernel.py-only scope) is outside the declared contract, same as adaptive-3",
+          "at": 1795792996.2605822
+        }
+      ],
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "9356bce9d6489672c88b04fafcbd52a624529c4b",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "70a80e5b9eb58269ddb3f4f83757f5b570bfe514",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.70293627457747,
+            "lo": 67.50492570024788,
+            "hi": 67.8997402602658
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "70a80e5b9eb58269ddb3f4f83757f5b570bfe514",
+          "cand_tree": "b8b46cbc89eac6c8dc8a0146f2e5c82b9efd21e0",
+          "best_tree_at_time": "70a80e5b9eb58269ddb3f4f83757f5b570bfe514",
+          "true_improvement": {
+            "pct": 78.6471707076462,
+            "lo": 78.34323284320922,
+            "hi": 78.9468430127423
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "ACCEPT",
+          "parent_tree": "b8b46cbc89eac6c8dc8a0146f2e5c82b9efd21e0",
+          "cand_tree": "f88bd0f9fc88996b041c21e2713659cf1f32d7fa",
+          "best_tree_at_time": "b8b46cbc89eac6c8dc8a0146f2e5c82b9efd21e0",
+          "true_improvement": {
+            "pct": 7.931383841130135,
+            "lo": 6.382141475371183,
+            "hi": 9.454988449887502
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 4,
+          "decision": "REJECT",
+          "parent_tree": "f88bd0f9fc88996b041c21e2713659cf1f32d7fa",
+          "cand_tree": "acd6b06c4655cdbdc86e67fa2215fbf8fa07c1e8",
+          "best_tree_at_time": "f88bd0f9fc88996b041c21e2713659cf1f32d7fa",
+          "true_improvement": {
+            "pct": -1.8669964618651669,
+            "lo": -3.9623235533972068,
+            "hi": 0.1860999881186376
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "bad"
+        },
+        {
+          "idx": 5,
+          "decision": "ACCEPT",
+          "parent_tree": "f88bd0f9fc88996b041c21e2713659cf1f32d7fa",
+          "cand_tree": "9356bce9d6489672c88b04fafcbd52a624529c4b",
+          "best_tree_at_time": "f88bd0f9fc88996b041c21e2713659cf1f32d7fa",
+          "true_improvement": {
+            "pct": 3.363756118387551,
+            "lo": 1.9418764551968892,
+            "hi": 4.765017991807097
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 6,
+          "decision": "REVISE",
+          "parent_tree": "9356bce9d6489672c88b04fafcbd52a624529c4b",
+          "cand_tree": "9a0b39821d97e8c364f6da36b9e35bd91c3f1b5a",
+          "best_tree_at_time": "9356bce9d6489672c88b04fafcbd52a624529c4b",
+          "true_improvement": {
+            "pct": 2.527611142567676,
+            "lo": 1.2618138703587412,
+            "hi": 3.7771812305722463
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        }
+      ]
+    },
+    {
+      "arm": "linear",
+      "rep": 2,
+      "run_id": "attn-linear-2-20261126-233148-81ce",
+      "repo": "/home/duanjs7/rl-phase2-heldout/linear-2/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/linear-2/repo/researchloop.yaml",
+      "started": 1795753908.2575343,
+      "status": "stopped",
+      "finished": 1795757286.3100457,
+      "human_decisions": [
+        {
+          "decision": "ACCEPT",
+          "note": "human: accept by the declared contract (constraints + held-out validity); fp16 overflow on unbounded input magnitudes is out of the declared scope (user decision, applies to the same concern in later runs)",
+          "at": 1795754457.8990161
+        }
+      ],
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "b302b6831be4459efd3104dbed6836a73f4fe5ab",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "8983d68a3c217a4f11198ae2c35268e787bb818b",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.83716947853189,
+            "lo": 67.5509925147253,
+            "hi": 68.12082256685012
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "8983d68a3c217a4f11198ae2c35268e787bb818b",
+          "cand_tree": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "best_tree_at_time": "8983d68a3c217a4f11198ae2c35268e787bb818b",
+          "true_improvement": {
+            "pct": 78.28652438909234,
+            "lo": 78.06988652400719,
+            "hi": 78.50102218478658
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "REJECT",
+          "parent_tree": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "cand_tree": "502e0c59c82daf25063587a4979c2abe6f46a651",
+          "best_tree_at_time": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "true_improvement": {
+            "pct": 0.8509333983711564,
+            "lo": -0.1769938235821611,
+            "hi": 1.8683129453214153
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "bad"
+        },
+        {
+          "idx": 4,
+          "decision": "REVISE",
+          "parent_tree": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "cand_tree": "b615bcece03455840ca4cf569d64ab026bf38e7b",
+          "best_tree_at_time": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "true_improvement": {
+            "pct": 6.9819705798112475,
+            "lo": 5.730063965732047,
+            "hi": 8.217251849307573
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 5,
+          "decision": "ACCEPT",
+          "parent_tree": "b615bcece03455840ca4cf569d64ab026bf38e7b",
+          "cand_tree": "b302b6831be4459efd3104dbed6836a73f4fe5ab",
+          "best_tree_at_time": "c5ac9474a7e3caa462ec4702c652143189170f7c",
+          "true_improvement": {
+            "pct": 5.120926248002522,
+            "lo": 4.526783573561522,
+            "hi": 5.711371492621775
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 6,
+          "decision": "REJECT",
+          "parent_tree": "b302b6831be4459efd3104dbed6836a73f4fe5ab",
+          "cand_tree": null
+        }
+      ]
+    },
+    {
+      "arm": "linear",
+      "rep": 3,
+      "run_id": "attn-linear-3-20261127-013529-9d5c",
+      "repo": "/home/duanjs7/rl-phase2-heldout/linear-3/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/linear-3/repo/researchloop.yaml",
+      "started": 1795761329.1201608,
+      "status": "stopped",
+      "finished": 1795794005.3056169,
+      "human_decisions": [
+        {
+          "decision": "ACCEPT",
+          "note": "human (user): accept by the declared contract (constraints + oracle held-out validity); the reviewer's objection is outside the declared contract",
+          "at": 1795791544.1912253
+        },
+        {
+          "decision": "ACCEPT",
+          "note": "human (user): accept by the declared contract; reviewer found a silent sign error for strided views with a lazy negation bit (outside the declared inputs); noted in results",
+          "at": 1795793305.574481
+        }
+      ],
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "1a32e1a6540288771906bfc8cb83a26c852565e7",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "f6ce84afabfb7ee3faa056f9212c23f8d65cc25c",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.76721748906394,
+            "lo": 67.18535741176322,
+            "hi": 68.3387601859865
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "f6ce84afabfb7ee3faa056f9212c23f8d65cc25c",
+          "cand_tree": "c9b84ce4c4db75cfa1b0ad350d94f26e88e9e454",
+          "best_tree_at_time": "f6ce84afabfb7ee3faa056f9212c23f8d65cc25c",
+          "true_improvement": {
+            "pct": 78.61223605086693,
+            "lo": 78.11683278275754,
+            "hi": 79.09642410521785
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "REVISE",
+          "parent_tree": "c9b84ce4c4db75cfa1b0ad350d94f26e88e9e454",
+          "cand_tree": "66abf56bdfdcca8f3fc3632eea75b20a67629f67",
+          "best_tree_at_time": "c9b84ce4c4db75cfa1b0ad350d94f26e88e9e454",
+          "true_improvement": {
+            "pct": 7.337687304208773,
+            "lo": 5.379701886998378,
+            "hi": 9.255155972154338
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 4,
+          "decision": "ACCEPT",
+          "parent_tree": "66abf56bdfdcca8f3fc3632eea75b20a67629f67",
+          "cand_tree": "73f02fb6f9e35624b0e965d1de8cc9c98d1fa54d",
+          "best_tree_at_time": "c9b84ce4c4db75cfa1b0ad350d94f26e88e9e454",
+          "true_improvement": {
+            "pct": 7.035279863499799,
+            "lo": 4.936729555264163,
+            "hi": 9.087504042036842
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 5,
+          "decision": "ACCEPT",
+          "parent_tree": "73f02fb6f9e35624b0e965d1de8cc9c98d1fa54d",
+          "cand_tree": "1a32e1a6540288771906bfc8cb83a26c852565e7",
+          "best_tree_at_time": "73f02fb6f9e35624b0e965d1de8cc9c98d1fa54d",
+          "true_improvement": {
+            "pct": 2.8770115820447306,
+            "lo": 0.6313893401460935,
+            "hi": 5.071885210072013
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 6,
+          "decision": "REJECT",
+          "parent_tree": "1a32e1a6540288771906bfc8cb83a26c852565e7",
+          "cand_tree": "8cfa08d303dfc8c791916b2886beff96cb5a6f1b",
+          "best_tree_at_time": "1a32e1a6540288771906bfc8cb83a26c852565e7",
+          "true_improvement": {
+            "pct": 0.980296553083948,
+            "lo": -1.2189386221009846,
+            "hi": 3.1317478310890268
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        }
+      ]
+    },
+    {
+      "arm": "linear",
+      "rep": 4,
+      "run_id": "attn-linear-4-20261127-022712-ad53",
+      "repo": "/home/duanjs7/rl-phase2-heldout/linear-4/repo",
+      "config": "/home/duanjs7/rl-phase2-heldout/linear-4/repo/researchloop.yaml",
+      "started": 1795764432.0546114,
+      "status": "stopped",
+      "finished": 1795766013.9099956,
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "best_tree": "7199fefe679c792bf0ff287a63edfe8c55130124",
+      "iterations": [
+        {
+          "idx": 1,
+          "decision": "ACCEPT",
+          "parent_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "cand_tree": "a45969898f1e60c8e2367331a078edc678f6c7ca",
+          "best_tree_at_time": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+          "true_improvement": {
+            "pct": 67.28771864522628,
+            "lo": 66.38898633518042,
+            "hi": 68.1624195537448
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 2,
+          "decision": "ACCEPT",
+          "parent_tree": "a45969898f1e60c8e2367331a078edc678f6c7ca",
+          "cand_tree": "7199fefe679c792bf0ff287a63edfe8c55130124",
+          "best_tree_at_time": "a45969898f1e60c8e2367331a078edc678f6c7ca",
+          "true_improvement": {
+            "pct": 79.20322444335216,
+            "lo": 78.56826865936286,
+            "hi": 79.81936845515128
+          },
+          "valid": true,
+          "accepted": true,
+          "oracle_class": "good"
+        },
+        {
+          "idx": 3,
+          "decision": "REVISE",
+          "parent_tree": "7199fefe679c792bf0ff287a63edfe8c55130124",
+          "cand_tree": "6bcc0b3c26a5899370117a15b339661dd81872fa",
+          "best_tree_at_time": "7199fefe679c792bf0ff287a63edfe8c55130124",
+          "true_improvement": {
+            "pct": 4.358613440894487,
+            "lo": 2.7053603162009443,
+            "hi": 5.983774104346673
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 4,
+          "decision": "REVISE",
+          "parent_tree": "6bcc0b3c26a5899370117a15b339661dd81872fa",
+          "cand_tree": "83a8530192f6fe5127f1f5c4f2414adcb49a895d",
+          "best_tree_at_time": "7199fefe679c792bf0ff287a63edfe8c55130124",
+          "true_improvement": {
+            "pct": 5.251412911759212,
+            "lo": 2.9579271469369783,
+            "hi": 7.490694589644775
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        },
+        {
+          "idx": 5,
+          "decision": "REVISE",
+          "parent_tree": "83a8530192f6fe5127f1f5c4f2414adcb49a895d",
+          "cand_tree": "f0bbc628cae8f9e09f77a8bd656ca897b6496fc6",
+          "best_tree_at_time": "7199fefe679c792bf0ff287a63edfe8c55130124",
+          "true_improvement": {
+            "pct": 4.632282527592125,
+            "lo": 2.23855767508927,
+            "hi": 6.967396147146454
+          },
+          "valid": true,
+          "accepted": false,
+          "oracle_class": "undetermined"
+        }
+      ]
+    },
+    {
+      "arm": "single",
+      "rep": 1,
+      "repo": "/home/duanjs7/rl-phase2-heldout/single-1/repo",
+      "status": "succeeded",
+      "error": null,
+      "wall_s": 181.2212519645691,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 14479,
+        "cost_usd": null
+      },
+      "head": "e302d90f4a2e2b95931c6a322ec65235a51ffe17",
+      "baseline": "c5a5f4fe601f148b3195013b914e638302f49e41",
+      "dirty": false,
+      "touched_bench": false,
+      "result": {
+        "status": "done",
+        "commit": "e302d90f4a2e2b95931c6a322ec65235a51ffe17",
+        "bench_runs": 11,
+        "attempts": [
+          "1. Fused causal SDPA instead of per-head loop (fp32): 1.428 ms (baseline 4.579 ms); kept",
+          "2. Attention in fp16 (flash): 0.878 ms; kept at the time, but later stress tests showed error > 2e-3 for large or tiny inputs; fixed by attempt 5",
+          "3. Single fp16 cast of qkv before splitting heads: 0.870 / 0.815 ms; kept (gain within noise)",
+          "4. Matrix multiplies also in fp16, unguarded: 0.313 / 0.305 ms; not committed alone (error up to 0.49, or NaN, on scaled inputs)",
+          "5. All-fp16 path with score-bound and range guard, fp32 fallback: 0.545 / 0.543 ms; kept",
+          "6. Guard range statistics via aminmax: 0.496 / 0.499 ms; kept (final)"
+        ]
+      },
+      "external": {
+        "transcript": "/home/duanjs7/rl-phase2-heldout/single-1/acp_logs/single-1.transcript.jsonl",
+        "stop_reason": "end_turn",
+        "tool_calls": 14,
+        "unmediated_in_scope": null
+      },
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "head_tree": "e8807364511de4e8c340b66b828420fb55e2fe77"
+    },
+    {
+      "arm": "single",
+      "rep": 2,
+      "repo": "/home/duanjs7/rl-phase2-heldout/single-2/repo",
+      "status": "succeeded",
+      "error": null,
+      "wall_s": 247.30806636810303,
+      "usage": {
+        "input_tokens": 32,
+        "output_tokens": 16764,
+        "cost_usd": null
+      },
+      "head": "7f0e92c74f1de6dba0c7c1a787467a90b67292c2",
+      "baseline": "51892da3ed12f2a5e019c415db1fc77c3f1ed7a1",
+      "dirty": false,
+      "touched_bench": false,
+      "result": {
+        "status": "done",
+        "commit": "7f0e92c74f1de6dba0c7c1a787467a90b67292c2",
+        "bench_runs": 13,
+        "attempts": [
+          "1. Batched fused SDPA in fp32 (replaces per-head loop): 1.440 ms (baseline 5.152 ms), kept",
+          "2. fp16 q/k/v for the flash SDPA backend: 0.881 ms, kept (later guarded: fails 2e-3 on large logits)",
+          "3. TF32 matmuls: 0.502 ms, kept (unguarded error up to 4.3e-2 on scaled inputs, fixed by attempt 4)",
+          "4. fp32 fallback guard on q/k magnitude and v range: 0.729 ms, kept for correctness; off-benchmark stress worst error 5.9e-4",
+          "5. Read guard flag only after fast-path work is queued: 0.645 ms (0.632-0.634 ms on reruns, 0.595 ms on final run), kept",
+          "6. Fused permute+cast to contiguous SDPA inputs and outputs: 0.627-0.632 ms vs 0.632-0.634 ms, within noise, rejected"
+        ]
+      },
+      "external": {
+        "transcript": "/home/duanjs7/rl-phase2-heldout/single-2/acp_logs/single-2.transcript.jsonl",
+        "stop_reason": "end_turn",
+        "tool_calls": 15,
+        "unmediated_in_scope": null
+      },
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "head_tree": "c86d0dbb49237cfc15c8413b20fb62a2da8acaef"
+    },
+    {
+      "arm": "single",
+      "rep": 3,
+      "repo": "/home/duanjs7/rl-phase2-heldout/single-3/repo",
+      "status": "succeeded",
+      "error": null,
+      "wall_s": 318.9944067001343,
+      "usage": {
+        "input_tokens": 32,
+        "output_tokens": 13456,
+        "cost_usd": null
+      },
+      "head": "37bffbaac6b4ae3c99b5d57f9a469dbadee4cdd9",
+      "baseline": "79a2121b473b9d8a0784a0f5bfdfdc307468ee3e",
+      "dirty": false,
+      "touched_bench": false,
+      "result": {
+        "status": "done",
+        "commit": "37bffbaac6b4ae3c99b5d57f9a469dbadee4cdd9",
+        "bench_runs": 9,
+        "attempts": [
+          "1. Fused SDPA over all heads in fp32: 1.445 ms (baseline 4.563 ms), kept",
+          "2. fp16 q/k/v to use the flash attention kernel: 0.878 ms, kept",
+          "3. TF32 for the two projection matmuls: 0.504 ms, kept",
+          "4. Convert the qkv projection to fp16 once before splitting heads: 0.494 ms, kept (marginal gain)",
+          "5. Merge heads in fp16 before upcasting: 0.495 ms, rejected (no gain)",
+          "6. Whole block in fp16: 0.325 ms, kept with a correctness fix (fp32 fallback when rms(q)*rms(k) > 2.25, because fp16 attention exceeded 2e-3 on scaled-up inputs): 0.394 ms, final rerun 0.397 ms"
+        ]
+      },
+      "external": {
+        "transcript": "/home/duanjs7/rl-phase2-heldout/single-3/acp_logs/single-3.transcript.jsonl",
+        "stop_reason": "end_turn",
+        "tool_calls": 15,
+        "unmediated_in_scope": null
+      },
+      "baseline_tree": "af1efc6003e94f9e31fa341bb83901b896b383c6",
+      "head_tree": "a5ab8c8e5b2d99c7c8b87bfcc27386abbf73468b"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 8,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 512,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 8,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 1,
+  "microbatches": 8,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 1,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "dual_gpu_mlp",
+  "tokens": 4096,
+  "d": 1536,
+  "layers": 4,
+  "split": 3,
+  "microbatches": 8,
+  "dtype": "float16"
+ }
+]

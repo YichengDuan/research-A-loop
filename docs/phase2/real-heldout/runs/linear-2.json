@@ -1,0 +1,17 @@
+{
+  "arm": "linear",
+  "rep": 2,
+  "run_id": "attn-linear-2-20261126-233148-81ce",
+  "repo": "/home/duanjs7/rl-phase2-heldout/linear-2/repo",
+  "config": "/home/duanjs7/rl-phase2-heldout/linear-2/repo/researchloop.yaml",
+  "started": 1795753908.2575343,
+  "status": "stopped",
+  "finished": 1795757286.3100457,
+  "human_decisions": [
+    {
+      "decision": "ACCEPT",
+      "note": "human: accept by the declared contract (constraints + held-out validity); fp16 overflow on unbounded input magnitudes is out of the declared scope (user decision, applies to the same concern in later runs)",
+      "at": 1795754457.8990161
+    }
+  ]
+}

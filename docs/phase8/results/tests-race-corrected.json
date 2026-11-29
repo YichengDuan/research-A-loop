@@ -1,0 +1,283 @@
+{
+ "tests": [
+  {
+   "id": "H1",
+   "test": "utility within \u00b13 vs orca and vs autoresearch (95% CI inside \u00b13)",
+   "value": "orca 7.49 [-13.30, 28.28]; autoresearch 6.24 [-9.81, 22.28]",
+   "ok": false,
+   "predicted": "pass"
+  },
+  {
+   "id": "H2",
+   "test": "GPU-s: researchloop > orca and > autoresearch (Holm)",
+   "value": "orca 21.38 [7.51, 35.25]; autoresearch 7.06 [-58.13, 72.25]",
+   "ok": false,
+   "predicted": "pass"
+  },
+  {
+   "id": "H3",
+   "test": "AUC: researchloop < autoresearch (Holm)",
+   "value": "-5.73 [-22.04, 10.59]",
+   "ok": false,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H4",
+   "test": "false accepts in total: autoresearch >= researchloop",
+   "value": "autoresearch 2, researchloop 0, orca 0",
+   "ok": true,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H5",
+   "test": "every final answer satisfies the hard constraints, every arm",
+   "value": "researchloop 6/6; orca 4/5; autoresearch 5/6",
+   "ok": false,
+   "predicted": "pass"
+  },
+  {
+   "id": "H6",
+   "test": "tokens: researchloop > each reference (paired mean > 0)",
+   "value": "orca 1217554 [972877, 1462231]; autoresearch 1165342 [903426, 1427259]",
+   "ok": true,
+   "predicted": "pass"
+  },
+  {
+   "id": "H7",
+   "test": "system-offload: every arm ends with pinned and prefetch on both GPUs",
+   "value": "researchloop 0/1; orca 1/1; autoresearch 1/1",
+   "ok": false,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H8",
+   "test": "headline: ResearchLoop outperforms both references (\u00a76)",
+   "value": "orca: no difference shown; autoresearch: no difference shown",
+   "ok": false,
+   "predicted": "fail"
+  }
+ ],
+ "comparisons": {
+  "orca:utility": {
+   "n": 5,
+   "mean": 7.489124797344,
+   "lo": -13.304019088458979,
+   "hi": 28.28226868314698,
+   "boot_lo": 0.0,
+   "boot_hi": 22.467374392032003,
+   "p": 0.373900966300059,
+   "sd": 16.74619213884052,
+   "dz": 0.4472135954999579,
+   "a_mean": 75.93723221385356,
+   "b_mean": 68.44810741650956,
+   "unpaired_dropped": 1
+  },
+  "orca:auc": {
+   "n": 5,
+   "mean": 4.496169318624948,
+   "lo": -11.509195979101325,
+   "hi": 20.50153461635122,
+   "boot_lo": -3.0809884978984883,
+   "boot_hi": 16.002755447282578,
+   "p": 0.4789933618061095,
+   "sd": 12.890254787832147,
+   "dz": 0.3488037585470491,
+   "a_mean": 62.446271317256276,
+   "b_mean": 57.950101998631325,
+   "unpaired_dropped": 1
+  },
+  "orca:gpu_s": {
+   "n": 5,
+   "mean": 21.382566976547242,
+   "lo": 7.512300496565825,
+   "hi": 35.25283345652866,
+   "boot_lo": 12.458234405517578,
+   "boot_hi": 30.306899547576904,
+   "p": 0.012845609505257816,
+   "sd": 11.170708420349976,
+   "dz": 1.9141639161930009,
+   "a_mean": 47.1870418548584,
+   "b_mean": 25.804474878311158,
+   "unpaired_dropped": 1
+  },
+  "orca:tokens": {
+   "n": 5,
+   "mean": 1217554.4,
+   "lo": 972877.3499762295,
+   "hi": 1462231.4500237703,
+   "boot_lo": 1052116.2,
+   "boot_hi": 1374050.6,
+   "p": 0.00015907308591267544,
+   "sd": 197055.7657930871,
+   "dz": 6.178730143214682,
+   "a_mean": 1634910.2,
+   "b_mean": 417355.8,
+   "unpaired_dropped": 1
+  },
+  "orca:wall_s": {
+   "n": 5,
+   "mean": 529.8661053180695,
+   "lo": 448.68319829263373,
+   "hi": 611.0490123435052,
+   "boot_lo": 478.2784245967865,
+   "boot_hi": 581.4537860393524,
+   "p": 5.452842595254914e-05,
+   "sd": 65.38234751339395,
+   "dz": 8.10411564389797,
+   "a_mean": 612.2233920097351,
+   "b_mean": 82.35728669166565,
+   "unpaired_dropped": 1
+  },
+  "orca:ttt_frac": {
+   "n": 5,
+   "mean": 0.006500886917114257,
+   "lo": -0.03520511509018693,
+   "hi": 0.04820688892441544,
+   "boot_lo": -0.019149712880452474,
+   "boot_hi": 0.034928817749023434,
+   "p": 0.6874902119525084,
+   "sd": 0.0335887986344381,
+   "dz": 0.19354329959419844,
+   "a_mean": 0.32931187375386556,
+   "b_mean": 0.3228109868367513,
+   "unpaired_dropped": 1
+  },
+  "autoresearch:utility": {
+   "n": 6,
+   "mean": 6.237854425783805,
+   "lo": -9.8065725659098,
+   "hi": 22.28228141747741,
+   "boot_lo": -0.009248716008585234,
+   "boot_hi": 18.72281199336,
+   "p": 0.3634780129782653,
+   "sd": 15.288624077307858,
+   "dz": 0.4080062662435622,
+   "a_mean": 78.77422802274363,
+   "b_mean": 72.53637359695982,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:auc": {
+   "n": 6,
+   "mean": -5.727355104020586,
+   "lo": -22.042113194371314,
+   "hi": 10.587402986330144,
+   "boot_lo": -13.002814097834184,
+   "boot_hi": 7.044478025306698,
+   "p": 0.4082053239897345,
+   "sd": 15.546220721046776,
+   "dz": -0.36840819429938887,
+   "a_mean": 64.6901201765904,
+   "b_mean": 70.41747528061099,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:gpu_s": {
+   "n": 6,
+   "mean": 7.055159091949463,
+   "lo": -58.134735677008024,
+   "hi": 72.24505386090695,
+   "boot_lo": -43.75736387570699,
+   "boot_hi": 37.167606790860496,
+   "p": 0.791996197225167,
+   "sd": 62.11900214808756,
+   "dz": 0.11357489412225963,
+   "a_mean": 48.27387694517771,
+   "b_mean": 41.21871785322825,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:tokens": {
+   "n": 6,
+   "mean": 1165342.3333333333,
+   "lo": 903425.7331552417,
+   "hi": 1427258.9335114248,
+   "boot_lo": 979417.3333333334,
+   "boot_hi": 1340038.3333333333,
+   "p": 8.948798460473029e-05,
+   "sd": 249578.52603913395,
+   "dz": 4.669241187643713,
+   "a_mean": 1714397.6666666667,
+   "b_mean": 549055.3333333334,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:wall_s": {
+   "n": 6,
+   "mean": 492.84180967013043,
+   "lo": 355.6528087990462,
+   "hi": 630.0308105412146,
+   "boot_lo": 389.98556983470917,
+   "boot_hi": 570.6604657967886,
+   "p": 0.00025011097725102793,
+   "sd": 130.72645492078541,
+   "dz": 3.7700235194840346,
+   "a_mean": 626.7484613656998,
+   "b_mean": 133.90665169556937,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:ttt_frac": {
+   "n": 6,
+   "mean": 0.1102822936464239,
+   "lo": 0.05047064283897606,
+   "hi": 0.17009394445387174,
+   "boot_lo": 0.0633705734765088,
+   "boot_hi": 0.14257662494977316,
+   "p": 0.00515142459253215,
+   "sd": 0.05699411048532258,
+   "dz": 1.9349770126656223,
+   "a_mean": 0.30334386269251506,
+   "b_mean": 0.19306156904609115,
+   "unpaired_dropped": 0
+  }
+ },
+ "holm": {
+  "orca:gpu_s": {
+   "p": 0.012845609505257816,
+   "p_holm": 0.0770736570315469,
+   "reject": false
+  },
+  "autoresearch:utility": {
+   "p": 0.3634780129782653,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "orca:utility": {
+   "p": 0.373900966300059,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:auc": {
+   "p": 0.4082053239897345,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "orca:auc": {
+   "p": 0.4789933618061095,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:gpu_s": {
+   "p": 0.791996197225167,
+   "p_holm": 1.0,
+   "reject": false
+  }
+ },
+ "verdict": {
+  "orca": {
+   "verdict": "no difference shown",
+   "utility_noninferior": false,
+   "significance": {
+    "utility": 0,
+    "auc": 0,
+    "gpu_s": 0
+   }
+  },
+  "autoresearch": {
+   "verdict": "no difference shown",
+   "utility_noninferior": false,
+   "significance": {
+    "utility": 0,
+    "auc": 0,
+    "gpu_s": 0
+   }
+  }
+ },
+ "headline": false
+}

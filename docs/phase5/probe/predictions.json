@@ -1,0 +1,192 @@
+{
+  "written_at": 1795830136.9227047,
+  "predictions": {
+    "P1a@A2000": {
+      "structured": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.39751615653511,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.875,
+        "expected_gain_pct": 58.50113298804111,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.39751615653511,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    },
+    "P1a@3070Ti": {
+      "structured": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.36367248054089,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.875,
+        "expected_gain_pct": 58.50113298804111,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.36367248054089,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    },
+    "P1b@A2000": {
+      "structured": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.45965566190675,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.75,
+        "expected_gain_pct": 58.86920970962397,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.45965566190675,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    },
+    "P1b@3070Ti": {
+      "structured": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.54326143605388,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.75,
+        "expected_gain_pct": 58.86920970962397,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.54326143605388,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    },
+    "P2@A2000": {
+      "structured": {
+        "p": 0.46641791044776115,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype",
+          "base_techniques",
+          "evaluator_version"
+        ],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.3333333333333333,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.5,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    },
+    "P2@3070Ti": {
+      "structured": {
+        "p": 0.476009139375476,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "device",
+          "dtype",
+          "base_techniques",
+          "evaluator_version"
+        ],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.3333333333333333,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.5,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    }
+  }
+}

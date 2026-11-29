@@ -1,0 +1,47 @@
+{
+ "device": "NVIDIA RTX A2000 Laptop GPU",
+ "n": 200,
+ "tolerance": 0.005,
+ "results": {
+  "pinned/float32/back_to_back": {
+   "max_err": 1.9949375578005748,
+   "median_err": 1.9216625490396946,
+   "bad": 198
+  },
+  "pinned/float32/synchronized": {
+   "max_err": 8.553240312767017e-06,
+   "median_err": 8.553240312767017e-06,
+   "bad": 0
+  },
+  "pinned/float16/back_to_back": {
+   "max_err": 1.9944965212422479,
+   "median_err": 1.9944298582455355,
+   "bad": 199
+  },
+  "pinned/float16/synchronized": {
+   "max_err": 0.0036019217283215967,
+   "median_err": 0.0036019217283215967,
+   "bad": 0
+  },
+  "pageable/float32/back_to_back": {
+   "max_err": 1.9984843753909647,
+   "median_err": 1.9973488668870774,
+   "bad": 199
+  },
+  "pageable/float32/synchronized": {
+   "max_err": 8.553240312767017e-06,
+   "median_err": 8.553240312767017e-06,
+   "bad": 0
+  },
+  "pageable/float16/back_to_back": {
+   "max_err": 1.9948274525818284,
+   "median_err": 1.9944298582455355,
+   "bad": 199
+  },
+  "pageable/float16/synchronized": {
+   "max_err": 0.0036019217283215967,
+   "median_err": 0.0036019217283215967,
+   "bad": 0
+  }
+ }
+}

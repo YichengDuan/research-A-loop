@@ -1,0 +1,37 @@
+{
+  "note": "Phase 4 real checks (pre-registered in docs/phase4/PREREGISTRATION.md). Benchmark params of each hidden case are frozen; the interventions are candidate-file params. Predictions are declared here, before any confirmatory measurement.",
+  "common_params": {"warmup": 10, "repeats": 30, "seed": 0},
+  "discrimination": {
+    "hypotheses": {"pcie": 0.3333, "launch": 0.3333, "compute": 0.3334},
+    "labels": {"pcie": "host-to-device transfer dominates the step",
+               "launch": "kernel launches of the elementwise chain dominate the step",
+               "compute": "matmul compute dominates the step"},
+    "p_other": 0.1, "other_sd": 20.0, "support_at": 0.9, "budget": 3.0,
+    "options": [
+      {"option_id": "pin", "params": {"pin": true}, "cost": 1.0, "targets": "pcie",
+       "predictions": {"pcie": {"mean": 50, "sd": 30}, "launch": {"mean": 0, "sd": 8}, "compute": {"mean": 0, "sd": 8}}},
+      {"option_id": "fuse", "params": {"fuse": true}, "cost": 1.0, "targets": "launch",
+       "predictions": {"pcie": {"mean": 0, "sd": 8}, "launch": {"mean": 50, "sd": 30}, "compute": {"mean": 0, "sd": 8}}},
+      {"option_id": "half", "params": {"half": true}, "cost": 1.0, "targets": "compute",
+       "predictions": {"pcie": {"mean": 0, "sd": 8}, "launch": {"mean": 0, "sd": 8}, "compute": {"mean": 50, "sd": 30}}},
+      {"option_id": "all", "params": {"pin": true, "fuse": true, "half": true}, "cost": 1.0, "isolated": false,
+       "confounders": ["changes three factors at once"],
+       "predictions": {"pcie": {"mean": 50, "sd": 30}, "launch": {"mean": 50, "sd": 30}, "compute": {"mean": 50, "sd": 30}}}
+    ],
+    "cases": {
+      "pcie":    {"xfer_mb": 256, "n_small": 20,   "m": 512},
+      "launch":  {"xfer_mb": 2,   "n_small": 4000, "m": 512},
+      "compute": {"xfer_mb": 2,   "n_small": 20,   "m": 6144}
+    }
+  },
+  "factorials": [
+    {"id": "F1", "example": "torch-gpu", "base_params": {},
+     "a": {"name": "fp16", "params": {"dtype": "float16"}, "affects": ["gemm"]},
+     "b": {"name": "tf32", "params": {"tf32": true}, "affects": ["gemm"]}},
+    {"id": "F2", "example": "bottleneck-gpu", "base_params": {"xfer_mb": 64, "n_small": 300, "m": 512},
+     "a": {"name": "pin", "params": {"pin": true}, "affects": ["h2d"]},
+     "b": {"name": "fuse", "params": {"fuse": true}, "affects": ["elementwise"]}}
+  ],
+  "blocks": 3,
+  "reps": 2
+}

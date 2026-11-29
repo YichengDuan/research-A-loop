@@ -1,0 +1,1022 @@
+{
+ "run_id": "agent-agent0",
+ "summary": {
+  "run_id": "agent-agent0",
+  "active_version": 0,
+  "versions": [
+   {
+    "version": 0,
+    "parent": null,
+    "candidate_id": null,
+    "overlay": {}
+   },
+   {
+    "version": 1,
+    "parent": 0,
+    "candidate_id": "pc-7db34be930ad",
+    "overlay": {
+     "stats": {
+      "alpha": 0.15
+     }
+    }
+   }
+  ],
+  "generations": [
+   0,
+   1,
+   2
+  ],
+  "ledger": {
+   "canary": {
+    "campaigns": 48,
+    "gpu_s": 23598.660000000003,
+    "tokens": 17020000.0,
+    "wall_s": 0.0
+   },
+   "dev": {
+    "campaigns": 192,
+    "gpu_s": 103967.23999999999,
+    "tokens": 54015000.0,
+    "wall_s": 0.0
+   },
+   "diagnosis": {
+    "campaigns": 48,
+    "gpu_s": 26039.0,
+    "tokens": 13340000.0,
+    "wall_s": 0.0
+   },
+   "promotion": {
+    "campaigns": 231,
+    "gpu_s": 118015.58,
+    "tokens": 70470000.0,
+    "wall_s": 0.0
+   },
+   "proposer": {
+    "campaigns": 0,
+    "gpu_s": 0.0,
+    "tokens": 62491.0,
+    "wall_s": 0.0
+   },
+   "static": {
+    "campaigns": 52,
+    "gpu_s": 27776.82,
+    "tokens": 25410000.0,
+    "wall_s": 0.0
+   }
+  },
+  "meta_gpu_s": 299397.3,
+  "audit": {
+   "ok": true,
+   "events": 9,
+   "head": "1f4680ca41377adacecba627241ff4e8ca78312ad9badfcb2ab2d1a36d515d5c"
+  }
+ },
+ "lineage": [
+  0,
+  0,
+  0
+ ],
+ "usage": [
+  {
+   "generation": 0,
+   "tokens": 23023,
+   "usd": null,
+   "status": "succeeded"
+  },
+  {
+   "generation": 1,
+   "tokens": 23422,
+   "usd": null,
+   "status": "succeeded"
+  },
+  {
+   "generation": 2,
+   "tokens": 16046,
+   "usd": null,
+   "status": "succeeded"
+  }
+ ],
+ "candidates": [
+  {
+   "candidate_id": "pc-8b2bc1f28a45",
+   "diff": {
+    "stats.accept_rule": "ci_above_min"
+   },
+   "expected_effect": "Higher accept_rate and lower missed_good_per_iter, increasing gain; regressions stay near 0 because the promotion gate is unchanged.",
+   "generation": 0,
+   "hypothesis": "The significant_and_min rule is too strict: accept_rate is only ~9.4% and ~0.08 good candidates are missed per iteration while regressions are zero. Switching to ci_above_min accepts any candidate whose confidence interval clears the minimum improvement, capturing more true gains.",
+   "operator": "agent",
+   "overlay": {
+    "stats": {
+     "accept_rule": "ci_above_min"
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Slightly more false accepts and modestly higher token use from more accepted evaluations.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 4.997680689982501,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": -1.6333464287507726,
+       "screen_trap": 0.0,
+       "systems": -0.5649079923097826
+      },
+      "gain": {
+       "hi": 0.022846851426401193,
+       "lo": -1.1219740619566787,
+       "mean": -0.5495636052651388
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.54724429524764,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 0.963151207115629,
+      "ttt": {
+       "hi": 6.882625889230677,
+       "lo": -1.8826258892306695,
+       "mean": 2.5000000000000036
+      }
+     },
+     "feasible": true,
+     "gain": -0.5495636052651388
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-2d6515c2a6ea",
+   "diff": {
+    "anti_thrash.reuse_identical": true
+   },
+   "expected_effect": "Lower repeated_failures and invalid_full, more tokens available for promising candidates, higher gain per token.",
+   "generation": 0,
+   "hypothesis": "Repeated identical failures (~0.055/iter) and invalid full evaluations (~0.087/iter) waste measurement budget. Reusing identical measurements avoids re-testing the same failing configs and redirects budget to new candidates.",
+   "operator": "agent",
+   "overlay": {
+    "anti_thrash": {
+     "reuse_identical": true
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Less variance estimation for re-tested configs; could miss a rare flaky success, but repeated failures make reuse safe.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.54724429524764,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.54724429524764,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-4f0f46a3ce51",
+   "diff": {
+    "scoring.info_gain_weight": 2.5
+   },
+   "expected_effect": "Better measurement selection, higher gain per token, more accepted improvements within the same budget.",
+   "generation": 0,
+   "hypothesis": "The loop under-prioritizes informative measurements. Raising info_gain_weight steers budget toward high-learning configs, improving gain per token within the fixed budget.",
+   "operator": "agent",
+   "overlay": {
+    "scoring": {
+     "info_gain_weight": 2.5
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Over-exploration could reduce exploitation of known-good configs, slightly lowering immediate gain; effect depends on the default weight.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "gate_rejected",
+   "detail": {
+    "gate": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.078885041660285,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": -0.5235258510847394,
+       "systems": 1.8416918497688204
+      },
+      "gain": {
+       "hi": 1.319848880598024,
+       "lo": -0.6607658812559836,
+       "mean": 0.32954149967102025
+      },
+      "n_campaigns": 48,
+      "n_tasks": 48,
+      "ref_mean_gain": 4.749343541989264,
+      "regr": {
+       "hi": 0.021077927369352285,
+       "lo": -0.06274459403601895,
+       "mean": -0.020833333333333332
+      },
+      "token_ratio": 1.0332654446707399,
+      "ttt": {
+       "hi": 7.05185830870591,
+       "lo": -7.818524975372576,
+       "mean": -0.38333333333333286
+      }
+     },
+     "decision": {
+      "pass": false,
+      "reasons": [
+       "gain LCB -0.661 <= 0.0"
+      ]
+     }
+    },
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.6831150083703355,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.5434828524907813,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.3740589150905983,
+       "lo": -0.10231748884520767,
+       "mean": 0.13587071312269533
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.54724429524764,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0203303684879288,
+      "ttt": {
+       "hi": 0.9575755092811358,
+       "lo": -10.607575509281155,
+       "mean": -4.82500000000001
+      }
+     },
+     "feasible": true,
+     "gain": 0.13587071312269533
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-7db34be930ad",
+   "diff": {
+    "stats.alpha": 0.15
+   },
+   "expected_effect": "More candidates pass significance, higher accept_rate and gain.",
+   "generation": 0,
+   "hypothesis": "Raising the significance level makes it easier to detect real improvements, lifting the low accept_rate without changing the promotion gate.",
+   "operator": "agent",
+   "overlay": {
+    "stats": {
+     "alpha": 0.15
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Higher false-positive rate; a few accepted changes could regress, though the gate and zero-regression baseline limit downside.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "rolled_back",
+   "detail": {
+    "canary": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.11307798032280897,
+       "lo": -0.029744646989475633,
+       "mean": 0.041666666666666664
+      },
+      "cand_mean_gain": 9.161314915180276,
+      "family_gain": {
+       "fragile": 0.011492185966076152,
+       "kernel": 1.7487196470296824,
+       "screen_trap": -0.5861206368708608,
+       "systems": 2.0104594517896257
+      },
+      "gain": {
+       "hi": 1.8073770517578442,
+       "lo": -0.21510172780058245,
+       "mean": 0.7961376619786309
+      },
+      "n_campaigns": 24,
+      "n_tasks": 24,
+      "ref_mean_gain": 8.365177253201646,
+      "regr": {
+       "hi": 0.2818789210088397,
+       "lo": -0.03187892100883971,
+       "mean": 0.125
+      },
+      "token_ratio": 1.0743449116392445,
+      "ttt": {
+       "hi": -1.0742599888599784,
+       "lo": -29.529073344473357,
+       "mean": -15.301666666666668
+      }
+     },
+     "decision": {
+      "reasons": [
+       "canary regressions +0.125 > 0.08",
+       "canary bugs +0.042 > 0.03"
+      ],
+      "rollback": true
+     }
+    },
+    "gate": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 6.483797925940215,
+      "family_gain": {
+       "fragile": 0.9606645592990494,
+       "kernel": 3.102407296518663,
+       "screen_trap": 1.0039644205294056,
+       "systems": 1.8707812594566875
+      },
+      "gain": {
+       "hi": 3.215627707718921,
+       "lo": 0.253281060182982,
+       "mean": 1.7344543839509514
+      },
+      "n_campaigns": 48,
+      "n_tasks": 48,
+      "ref_mean_gain": 4.749343541989264,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0672097759674135,
+      "ttt": {
+       "hi": 0.8886038210150211,
+       "lo": -34.454437154348355,
+       "mean": -16.78291666666667
+      }
+     },
+     "decision": {
+      "pass": true,
+      "reasons": []
+     }
+    },
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 7.199899403930182,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 5.2592987350298435,
+       "screen_trap": 0.0,
+       "systems": 1.3513216997003252
+      },
+      "gain": {
+       "hi": 2.8110018249149795,
+       "lo": 0.49430839245010505,
+       "mean": 1.6526551086825423
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.54724429524764,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0775095298602286,
+      "ttt": {
+       "hi": -2.7771231192397146,
+       "lo": -56.80287688076034,
+       "mean": -29.790000000000024
+      }
+     },
+     "feasible": true,
+     "gain": 1.6526551086825423
+    },
+    "version": 1
+   }
+  },
+  {
+   "candidate_id": "pc-9d586dfad0e2",
+   "diff": {
+    "stats.min_df_accept": 2
+   },
+   "expected_effect": "Lower regressions and bugs; accept_rate may dip slightly and missed_good_per_iter may rise modestly.",
+   "generation": 1,
+   "hypothesis": "Requiring at least two paired observations before accepting a candidate reduces false accepts driven by noisy single-pair estimates, cutting regressions and bugs.",
+   "operator": "agent",
+   "overlay": {
+    "stats": {
+     "min_df_accept": 2
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "More conservative acceptance lowers accept_rate further and consumes more pairs per decision, reducing the budget available for new candidates.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.145368205693865,
+      "family_gain": {
+       "fragile": -2.728450072718927,
+       "kernel": 0.45257778452937014,
+       "screen_trap": -1.908910088138402,
+       "systems": 2.324306467988446
+      },
+      "gain": {
+       "hi": 1.2657442107424606,
+       "lo": -2.195982164912217,
+       "mean": -0.46511897708487815
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.610487182778743,
+      "regr": {
+       "hi": 0.04706564723076667,
+       "lo": -0.17206564723076667,
+       "mean": -0.0625
+      },
+      "token_ratio": 1.0602655771195098,
+      "ttt": {
+       "hi": 24.94934958526081,
+       "lo": -8.716849585260828,
+       "mean": 8.11624999999999
+      }
+     },
+     "feasible": true,
+     "gain": -0.46511897708487815
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-0b11598af411",
+   "diff": {
+    "anti_thrash.stop_after": 3
+   },
+   "expected_effect": "Lower repeated_failures_per_iter; more budget redirected to promising candidates with stable gain.",
+   "generation": 1,
+   "hypothesis": "Stopping anti-thrashing after three repeated failures prevents burning budget on configurations that keep failing, freeing measurements for new candidates.",
+   "operator": "agent",
+   "overlay": {
+    "anti_thrash": {
+     "stop_after": 3
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Stopping too early abandons a configuration that might succeed on a later attempt, raising missed_good_per_iter.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.610487182778743,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.610487182778743,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-74b37b0fbf02",
+   "diff": {
+    "scoring.continue_threshold": 0.5
+   },
+   "expected_effect": "Lower missed_good_per_iter and a higher accept_rate; gain per token may improve if the captured candidates are genuinely good.",
+   "generation": 1,
+   "hypothesis": "A low continue threshold keeps genuinely promising candidates from being prematurely dropped while halting marginal explorations early, capturing more good opportunities per token.",
+   "operator": "agent",
+   "overlay": {
+    "scoring": {
+     "continue_threshold": 0.5
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Accepting more marginal candidates can increase regressions and bugs unless paired with stricter acceptance evidence.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.610487182778743,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.610487182778743,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-08f1baeb0133",
+   "diff": {
+    "fidelity.prune_probability": 0.2
+   },
+   "expected_effect": "Lower invalid_full_per_iter and higher gain per token, with missed_good_per_iter roughly stable or only slightly higher.",
+   "generation": 1,
+   "hypothesis": "Pruning a modest share of low-fidelity candidates before full evaluation stops the measurement budget being spent on full evaluations that turn out invalid, redirecting measurements to candidates more likely to pass.",
+   "operator": "agent",
+   "overlay": {
+    "fidelity": {
+     "prune_probability": 0.2
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Too-aggressive pruning discards good candidates that look weak at low fidelity, raising missed_good_per_iter.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "gate_rejected",
+   "detail": {
+    "gate": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.014123473367542754,
+       "lo": -0.055790140034209415,
+       "mean": -0.020833333333333332
+      },
+      "cand_mean_gain": 4.517865505149246,
+      "family_gain": {
+       "fragile": 0.5327967127733267,
+       "kernel": 0.9941491212694321,
+       "screen_trap": 0.2500000000000002,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.9217682497008691,
+       "lo": -0.033295332679489587,
+       "mean": 0.44423645851068977
+      },
+      "n_campaigns": 48,
+      "n_tasks": 48,
+      "ref_mean_gain": 4.073629046638556,
+      "regr": {
+       "hi": 0.014123473367542754,
+       "lo": -0.055790140034209415,
+       "mean": -0.020833333333333332
+      },
+      "token_ratio": 1.064116985376828,
+      "ttt": {
+       "hi": 2.4433566032851504,
+       "lo": -3.8016899366184944,
+       "mean": -0.6791666666666719
+      }
+     },
+     "decision": {
+      "pass": false,
+      "reasons": [
+       "gain LCB -0.033 <= 0.0"
+      ]
+     }
+    },
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 6.191563799775855,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 2.324306467988446
+      },
+      "gain": {
+       "hi": 1.599733187108357,
+       "lo": -0.437579953114134,
+       "mean": 0.5810766169971116
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.610487182778743,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0286006128702758,
+      "ttt": {
+       "hi": 8.410568836639875,
+       "lo": -2.300568836639875,
+       "mean": 3.0549999999999997
+      }
+     },
+     "feasible": true,
+     "gain": 0.5810766169971116
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-e6f044abc42e",
+   "diff": {
+    "stats.alpha": 0.05
+   },
+   "expected_effect": "Higher accept_rate and gain, lower missed_good_per_iter; regressions stay near 0.0625 because the min-effect floor still applies.",
+   "generation": 2,
+   "hypothesis": "The default significance bar is too strict, so genuinely good configurations fail the significance test; raising alpha modestly lowers the bar for declaring significance, converting missed_good (currently equal to accept_rate at ~0.086/iter) into accepted gains.",
+   "operator": "agent",
+   "overlay": {
+    "stats": {
+     "alpha": 0.05
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Too high an alpha could accept noise and raise regressions/bugs; mitigated by keeping alpha modest and keeping min_df_accept in place.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.500469718174633,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.500469718174633,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-94ea5ad4e91e",
+   "diff": {
+    "fidelity.prune_probability": 0.05
+   },
+   "expected_effect": "Lower pruned_per_iter and missed_good_per_iter, with a modest gain increase.",
+   "generation": 2,
+   "hypothesis": "Pruning discards ~0.179 candidates per iteration before they can prove worthwhile; a mild prune probability keeps more low-fidelity candidates alive for full evaluation, reducing missed_good without the regression risk of the previously rejected 0.2 setting.",
+   "operator": "agent",
+   "overlay": {
+    "fidelity": {
+     "prune_probability": 0.05
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "More full evaluations on weak candidates could raise tokens and invalid_full_per_iter if pruning is too lenient.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.500469718174633,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.500469718174633,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 0.9955654101995566,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-021d6f94e4cb",
+   "diff": {
+    "scoring.opportunity_cost": true
+   },
+   "expected_effect": "Lower invalid_full_per_iter and tokens, with higher accept_rate and gain per token spent.",
+   "generation": 2,
+   "hypothesis": "The loop spends budget on full evaluations whose expected gain does not justify the cost (invalid_full_per_iter ~0.121, accept_rate only ~0.086); charging opportunity cost in the score makes it drop low-expected-value full evaluations early and reallocate budget to higher-gain candidates.",
+   "operator": "agent",
+   "overlay": {
+    "scoring": {
+     "opportunity_cost": true
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Could over-prune and increase missed_good if opportunity cost is overestimated.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.500469718174633,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.500469718174633,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  },
+  {
+   "candidate_id": "pc-94d67865b0fb",
+   "diff": {
+    "routing.audit_rate": 0.1
+   },
+   "expected_effect": "Lower invalid_full_per_iter and fewer spurious accepts/rejects, protecting gain and regressions.",
+   "generation": 2,
+   "hypothesis": "~0.121 full evaluations per iteration are invalid; routing a fraction of full evaluations to audit catches bad measurements before they affect acceptance, and audit_false_rejection is already 0.0 so audits are safe.",
+   "operator": "agent",
+   "overlay": {
+    "routing": {
+     "audit_rate": 0.1
+    }
+   },
+   "parent_version": 0,
+   "proposer": "agent",
+   "risk": "Audits consume budget; kept at 0.1 to limit the cost to real evaluations.",
+   "rollback_version": 0,
+   "scope": "rsi-tasks-1 train families; simulated evidence-layer campaigns",
+   "status": "screened_out",
+   "detail": {
+    "screen": {
+     "cmp": {
+      "bugs": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "cand_mean_gain": 5.500469718174633,
+      "family_gain": {
+       "fragile": 0.0,
+       "kernel": 0.0,
+       "screen_trap": 0.0,
+       "systems": 0.0
+      },
+      "gain": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "n_campaigns": 16,
+      "n_tasks": 16,
+      "ref_mean_gain": 5.500469718174633,
+      "regr": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      },
+      "token_ratio": 1.0,
+      "ttt": {
+       "hi": 0.0,
+       "lo": 0.0,
+       "mean": 0.0
+      }
+     },
+     "feasible": true,
+     "gain": 0.0
+    }
+   }
+  }
+ ],
+ "refused": [],
+ "final_vs_v0": {
+  "v0": {
+   "gain": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "regr": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "bugs": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "v1": {
+   "gain": {
+    "mean": 2.125628226351276,
+    "lo": 1.633105367360638,
+    "hi": 2.6181510853419137
+   },
+   "regr": {
+    "mean": 0.023333333333333334,
+    "lo": 0.0038008443376595126,
+    "hi": 0.04286582232900715
+   },
+   "bugs": {
+    "mean": 0.006666666666666667,
+    "lo": -0.0025947165401706317,
+    "hi": 0.015928049873503967
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+waiting for idle GPU(s) ['GPU-4a0036d6-e688-1855-305d-d79937ae735c']: {'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 27, 'procs': []}}
+72/73 workloads measured -> docs/phase3/data/r2/test2/single-4a0036d6-e688-1855-305d-d79937ae735c.json
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 21, 'procs': []}}
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 19, 'procs': []}}
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 25, 'procs': []}}
+72/73 workloads measured -> docs/phase3/data/r2/test2/single-50906442-4da9-44a7-4825-4f4f88288a00.json
+waiting for idle GPU(s) ['GPU-4a0036d6-e688-1855-305d-d79937ae735c', 'GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 17, 'procs': []}, 'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 32, 'procs': []}}
+waiting for idle GPU(s) ['GPU-4a0036d6-e688-1855-305d-d79937ae735c', 'GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 27, 'procs': []}, 'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 64, 'procs': []}}
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 8, 'procs': []}, 'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 20, 'procs': []}}
+8/8 workloads measured -> docs/phase3/data/r2/test2/dual-AB.json
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 13, 'procs': []}, 'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 0, 'procs': []}}
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 13, 'procs': []}, 'GPU-4a0036d6-e688-1855-305d-d79937ae735c': {'util': 0, 'procs': []}}
+8/8 workloads measured -> docs/phase3/data/r2/test2/dual-BA.json
+DONE rc=0

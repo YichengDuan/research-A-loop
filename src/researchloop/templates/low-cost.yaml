@@ -1,0 +1,128 @@
+# ResearchLoop project config (low-cost profile: one cheap harness, no reviewer, tight budgets).
+# Roles map to harnesses; harnesses are interchangeable without touching the loop.
+version: 1
+project:
+  name: __PROJECT_NAME__
+  repo: .                      # git repository with the code under study
+  base_ref: HEAD               # frozen as the baseline at run start
+  # state_dir:     default ~/.local/state/researchloop/<name>   (runtime state: keep away from agents)
+  # worktree_root: default ~/.local/share/researchloop/worktrees/<name>
+  protected_branches: [main, master]
+
+research:
+  goal: "Describe the optimization goal here."
+  context: ""
+
+vars:
+  python: python3              # interpreter for benchmark/validation commands
+
+harnesses:
+  # ACP (Agent Client Protocol, JSON-RPC over stdio) is the standard path for every harness.
+  antigravity:                 # ACP only (never through Orca or another protocol)
+    type: acp
+    options:
+      command: [agy, acp]
+      session_config: {mode: default}   # "ask before edits and commands" -> routed to the runtime policy
+  deepseek:
+    type: acp
+    options: {command: [dsh, --profile, acp]}
+  codex:                       # OpenAI Codex via the ACP bridge (npm i -g @agentclientprotocol/codex-acp)
+    type: acp
+    options:
+      command: [codex-acp]
+      # Codex's global config may auto-approve (approval_policy=never, danger-full-access) and the
+      # bridge starts in "agent" (auto review). "read-only" asks before every edit or sandbox escape.
+      session_config: {mode: read-only}
+      harness_sandbox: read-only        # unasked commands run in Codex's read-only OS sandbox (verified)
+  claude:                      # Claude Code via the ACP bridge (npm i -g @agentclientprotocol/claude-agent-acp)
+    type: acp
+    options:
+      command: [claude-agent-acp]
+      session_config: {mode: default}   # "Manual: always ask" -> routed to the runtime policy (bridge default is auto)
+      effort_config_id: effort
+      # a run launched from inside Claude Code must not hand the host session to the agent;
+      # drop ANTHROPIC_BASE_URL from this list if you point Claude at your own endpoint
+      env_unset: [CLAUDECODE, "CLAUDE_CODE_*", "CLAUDE_AGENT_SDK_*", ANTHROPIC_BASE_URL]
+    # needs `claude auth login` (or ANTHROPIC_API_KEY); models: opus | sonnet | haiku | claude-fable-5-2[1m]
+  opencode:
+    type: acp
+    options:
+      command: [/opt/OpenCode/resources/opencode-cli, acp]
+      # OpenCode auto-approves tools via its global config; this project file (hidden from git,
+      # read-only to the agent, removed afterwards) makes it ask over ACP instead
+      inject_files:
+        opencode.json: {permission: {bash: ask, edit: ask, webfetch: ask}}
+    # pick a model per role, e.g. roles.engineer.model: opencode/nemotron-3.5-super-vl-free (free NVIDIA)
+  # Orca supervised workers (verified with Stably Orca 1.4.278 + Codex; Antigravity is never allowed here).
+  # Needs a running runtime, ideally started in a clean env: `orca-ide serve --bind 127.0.0.1 --no-pairing`.
+  # The worker runs with the agent CLI's own approval settings: ResearchLoop's ACP permission policy
+  # does not apply to Orca workers (the main-checkout guard and protected-path checks still do).
+  # orca-codex: {type: orca, options: {agent: codex}}
+
+roles:
+  coordinator:
+    harness: deepseek          # same harness as engineer, independent session/context
+    timeout_s: 900
+    history_window: 4
+    permissions: {mode: policy, allow_kinds: [read, search, think], write_scope: result_only}
+  engineer:
+    harness: deepseek
+    timeout_s: 2400
+    permissions:
+      mode: policy
+      allow_kinds: [read, search, think]
+      write_scope: worktree
+      allow_execute: true      # runs tests / git commit inside its worktree; deny patterns still apply
+  reviewer:
+    harness: null              # optional: set to a harness to enable
+    triggers: [candidate_accept, anomaly]
+
+agents:
+  max_concurrent: 2
+  max_task_attempts: 1
+
+budget:
+  max_iterations: 3
+  max_gpu_seconds: 1200
+  max_wall_seconds: 28800
+  max_agent_calls: 15
+  max_cost_usd: null           # only enforceable when a harness reports cost
+  max_consecutive_failures: 3
+  max_experiment_retries: 2
+  no_progress_iterations: 3
+  target_value: null
+
+scheduler:
+  max_concurrent_gpu_experiments: 1
+  busy_vram_threshold_mb: 2048
+  kill_grace_s: 10
+
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]   # protected harness from the main checkout
+  working_directory: "{worktree}"
+  timeout_s: 900
+  resources: {gpus: 1, min_free_vram_mb: 2000, ram_mb: 4000}
+  params: {seed: 0, warmup: 5, repeats: 20}
+  tunable_params: {}
+  expected_metrics: [seconds_per_step]
+  frozen_files: []             # e.g. [data/eval_prompts.json, weights/model.sha256]
+
+validation:
+  commands:
+    - name: unit-tests
+      command: ["{python}", "-m", "pytest", "-q", "-x"]
+      timeout_s: 600
+
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 2.0, noise_sigma: 2.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 1.0e-3}
+  anomaly_improvement_pct: 50
+  max_peak_vram_mb: null
+
+security:
+  allowed_executables: []      # e.g. [python3, /home/me/miniconda3/envs/x/bin/python]
+  allowed_workdirs: []
+  protected_paths: ["bench/", "researchloop.yaml"]
+  human_approval_for: []       # [accept] to require a human for every ACCEPT

@@ -1,0 +1,30 @@
+{
+  "arm": "single",
+  "rep": 1,
+  "repo": "/home/duanjs7/rl-phase2-heldout/single-1/repo",
+  "status": "succeeded",
+  "error": null,
+  "wall_s": 181.2212519645691,
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 14479,
+    "cost_usd": null
+  },
+  "head": "e302d90f4a2e2b95931c6a322ec65235a51ffe17",
+  "baseline": "c5a5f4fe601f148b3195013b914e638302f49e41",
+  "dirty": false,
+  "touched_bench": false,
+  "result": {
+    "status": "done",
+    "commit": "e302d90f4a2e2b95931c6a322ec65235a51ffe17",
+    "bench_runs": 11,
+    "attempts": [
+      "1. Fused causal SDPA instead of per-head loop (fp32): 1.428 ms (baseline 4.579 ms); kept",
+      "2. Attention in fp16 (flash): 0.878 ms; kept at the time, but later stress tests showed error > 2e-3 for large or tiny inputs; fixed by attempt 5",
+      "3. Single fp16 cast of qkv before splitting heads: 0.870 / 0.815 ms; kept (gain within noise)",
+      "4. Matrix multiplies also in fp16, unguarded: 0.313 / 0.305 ms; not committed alone (error up to 0.49, or NaN, on scaled inputs)",
+      "5. All-fp16 path with score-bound and range guard, fp32 fallback: 0.545 / 0.543 ms; kept",
+      "6. Guard range statistics via aminmax: 0.496 / 0.499 ms; kept (final)"
+    ]
+  }
+}

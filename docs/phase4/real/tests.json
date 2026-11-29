@@ -1,0 +1,44 @@
+[
+ {
+  "test": "M",
+  "rule": "manipulation check: designed intervention >= 25% and the other two within +-10% (per case)",
+  "pass": false,
+  "result": "5/6 cases verified",
+  "predicted": "uncertain"
+ },
+ {
+  "test": "D1",
+  "rule": "active supports the designed cause in every verified case; no wrong support in any case",
+  "pass": true,
+  "result": "supported 5/5, wrong 0",
+  "predicted": "pass"
+ },
+ {
+  "test": "D2",
+  "rule": "active needs <= 2 measurements per verified case on average",
+  "pass": false,
+  "result": "2.40",
+  "predicted": "pass"
+ },
+ {
+  "test": "F1",
+  "rule": "fp16 x TF32: antagonism, keep_best_single with fp16 (10), additive prediction >= 5 pts above 11",
+  "pass": false,
+  "result": "3070Ti: antagonism, keep_best_single/10; A2000: antagonism, measure_more/10",
+  "predicted": "pass"
+ },
+ {
+  "test": "F2",
+  "rule": "pin x fuse: raw-scale interaction CI contains 0, log-scale verdict synergy, merge_and_retest",
+  "pass": false,
+  "result": "3070Ti: raw CI [20.78, 29.7], antagonism, merge_and_retest; A2000: raw CI [-1.46, 49.44], inconclusive, measure_more",
+  "predicted": "uncertain"
+ },
+ {
+  "test": "G",
+  "rule": "every supported/refuted claim recorded from the real runs cites experiment ids",
+  "pass": true,
+  "result": "21 findings",
+  "predicted": "pass"
+ }
+]

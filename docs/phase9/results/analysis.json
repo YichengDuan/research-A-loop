@@ -1,0 +1,1670 @@
+{
+ "comparisons": {
+  "orca:utility": {
+   "n": 4,
+   "mean": 10.549767998768486,
+   "lo": -29.41427474522282,
+   "hi": 50.513810742759794,
+   "boot_lo": -4.507825302905459,
+   "boot_hi": 35.966469611767494,
+   "p": 0.4625248869623855,
+   "sd": 25.115297422383087,
+   "dz": 0.42005347662601805,
+   "a_mean": 65.72390233392335,
+   "b_mean": 55.17413433515487,
+   "unpaired_dropped": 0
+  },
+  "orca:auc": {
+   "n": 4,
+   "mean": 33.36676741543729,
+   "lo": -4.39116421558019,
+   "hi": 71.12469904645477,
+   "boot_lo": 14.081018690682795,
+   "boot_hi": 51.576517464561974,
+   "p": 0.06716281417337688,
+   "sd": 23.728872702939686,
+   "dz": 1.4061674076621262,
+   "a_mean": 58.552945490806565,
+   "b_mean": 25.18617807536928,
+   "unpaired_dropped": 0
+  },
+  "orca:gpu_s": {
+   "n": 4,
+   "mean": -64.30814212560654,
+   "lo": -236.82502283125035,
+   "hi": 108.20873858003728,
+   "boot_lo": -164.95021837949753,
+   "boot_hi": 7.869913101196289,
+   "p": 0.3208931924589238,
+   "sd": 108.41777937882613,
+   "dz": -0.593151257054485,
+   "a_mean": 60.69709771871567,
+   "b_mean": 125.0052398443222,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:utility": {
+   "n": 4,
+   "mean": -1.533961466977221,
+   "lo": -6.415711470007562,
+   "hi": 3.3477885360531197,
+   "boot_lo": -4.601884400931663,
+   "boot_hi": 0.0,
+   "p": 0.3910022189557707,
+   "sd": 3.067922933954442,
+   "dz": -0.5,
+   "a_mean": 65.72390233392335,
+   "b_mean": 67.25786380090058,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:auc": {
+   "n": 4,
+   "mean": -6.730042409443877,
+   "lo": -15.174624222711799,
+   "hi": 1.7145394038240447,
+   "boot_lo": -11.758209555464953,
+   "boot_hi": -3.3514601785575913,
+   "p": 0.08495404224040892,
+   "sd": 5.306975202846787,
+   "dz": -1.2681503402981276,
+   "a_mean": 58.552945490806565,
+   "b_mean": 65.28298790025045,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:gpu_s": {
+   "n": 4,
+   "mean": 0.592406690120697,
+   "lo": -37.363710872873774,
+   "hi": 38.54852425311517,
+   "boot_lo": -18.848609805107117,
+   "boot_hi": 20.03342318534851,
+   "p": 0.963506900403674,
+   "sd": 23.853422129993906,
+   "dz": 0.02483529142662468,
+   "a_mean": 60.69709771871567,
+   "b_mean": 60.10469102859497,
+   "unpaired_dropped": 0
+  }
+ },
+ "holm": {
+  "orca:auc": {
+   "p": 0.06716281417337688,
+   "p_holm": 0.4029768850402613,
+   "reject": false
+  },
+  "autoresearch:auc": {
+   "p": 0.08495404224040892,
+   "p_holm": 0.4247702112020446,
+   "reject": false
+  },
+  "orca:gpu_s": {
+   "p": 0.3208931924589238,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:utility": {
+   "p": 0.3910022189557707,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "orca:utility": {
+   "p": 0.4625248869623855,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:gpu_s": {
+   "p": 0.963506900403674,
+   "p_holm": 1.0,
+   "reject": false
+  }
+ },
+ "records": [
+  {
+   "task_id": "epistatic-tiled-attn",
+   "instance_id": "epistatic-tiled-attn/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "epistatic-tiled-attn",
+   "policy": "autoresearch",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 47.955292815689994,
+   "curve": [
+    [
+     5.2820515632629395,
+     43.17671019936996
+    ],
+    [
+     7.929658889770508,
+     47.955292815689994
+    ]
+   ],
+   "target": 50.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 2.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 24.869364261627197,
+     "wall_s": 105.11862182617188,
+     "cpu_s": null,
+     "benchmark_gpu_s": 24.869364261627197,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 9.0,
+     "model_calls": null,
+     "tokens": 521446.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 24.869364261627197,
+     "wall_s": 105.11862182617188,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 24.869364261627197,
+     "experiments": 9.0,
+     "tokens": 521446.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-epistatic-tiled-attn-rtx3070ti-autoresearch-0",
+    "best_config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"packed\", \"tile_q\": 512}",
+    "oracle_best_utility": 47.955292815689994,
+    "regret": 0.0,
+    "wall_s": 105.11862182617188,
+    "tokens": {
+     "sessions": 1,
+     "input": 518498,
+     "cached_input": 500352,
+     "output": 2948,
+     "reasoning": 398,
+     "total": 521446,
+     "uncached_total": 21094
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "epistatic-tiled-attn",
+   "instance_id": "epistatic-tiled-attn/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "epistatic-tiled-attn",
+   "policy": "orca",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 0.0,
+   "curve": [],
+   "target": 50.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 0.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 39.86096692085266,
+     "wall_s": 109.15378761291504,
+     "cpu_s": null,
+     "benchmark_gpu_s": 39.86096692085266,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 15.0,
+     "model_calls": null,
+     "tokens": 515564.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 39.86096692085266,
+     "wall_s": 109.15378761291504,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 39.86096692085266,
+     "experiments": 15.0,
+     "tokens": 515564.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-epistatic-tiled-attn-rtx3070ti-orca-0",
+    "best_config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float32\", \"kv_pack\": \"none\", \"tile_q\": 256}",
+    "oracle_best_utility": 47.955292815689994,
+    "regret": 47.955292815689994,
+    "wall_s": 109.15378761291504,
+    "tokens": {
+     "sessions": 1,
+     "input": 513006,
+     "cached_input": 496256,
+     "output": 2558,
+     "reasoning": 380,
+     "total": 515564,
+     "uncached_total": 19308
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "epistatic-tiled-attn",
+   "instance_id": "epistatic-tiled-attn/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "epistatic-tiled-attn",
+   "policy": "researchloop_v2",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 47.955292815689994,
+   "curve": [
+    [
+     23.608585834503174,
+     47.955292815689994
+    ]
+   ],
+   "target": 50.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 5.0,
+    "unknown": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 44.05537676811218,
+     "wall_s": 397.6086709499359,
+     "cpu_s": null,
+     "benchmark_gpu_s": 44.05537676811218,
+     "validation_s": 7.845028877258301,
+     "profiling_s": 0.0,
+     "experiments": 22.0,
+     "model_calls": 8.0,
+     "tokens": 1019560,
+     "usd": null,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": 1519.6,
+     "vram_peak_mb": 2734.0
+    },
+    "known": {
+     "gpu_device_s": 44.05537676811218,
+     "wall_s": 397.6086709499359,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 44.05537676811218,
+     "validation_s": 7.845028877258301,
+     "profiling_s": 0.0,
+     "experiments": 22.0,
+     "model_calls": 8.0,
+     "tokens": 0.0,
+     "usd": 0.0,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "ram_peak_mb": 1519.6,
+     "vram_peak_mb": 2734.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "tokens": 8,
+     "usd": 8,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1
+    },
+    "per_device": {
+     "GPU-50906442-4da9-44a7-4825-4f4f88288a00": 44.05537676811218
+    },
+    "notes": {
+     "wall_s": "first to last run event",
+     "cpu_s": "the Phase 1 supervisor does not record CPU time"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-epistatic-tiled-attn-rtx3070ti-researchloop_v2-0-20261128-174706-7649",
+    "stop_reason": "coordinator decided STOP: The unpaired full-length screen measured 31.009 ms/step for the unpacked 2048-query candidate, 84.69% slower than the 16.790 ms/step incumbent. All constraints passed, but the evaluator marked the candidate unacceptable and did not request a repeat. Packed 256- and 1024-query tiles already failed paired confirmation against the incumbent, and the unpacked 512-query candidate also regressed. The untested packed 2048-query configuration computes more score elements before masking than packed 1024, and float16 accumulation can round distinct token positions together and admit future keys. The remaining configurations are unlikely to meet the required 3% improvement.",
+    "status": "stopped",
+    "decisions": [
+     {
+      "idx": 1,
+      "decision": "ACCEPT",
+      "config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"packed\", \"tile_q\": 512}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 47.955292815689994,
+       "lo": 47.22731138694641,
+       "hi": 48.683274244433576
+      },
+      "valid": true
+     },
+     {
+      "idx": 2,
+      "decision": "REJECT",
+      "config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"packed\", \"tile_q\": 1024}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -9.181546856480265,
+       "lo": -9.297773591935037,
+       "hi": -9.065320121025493
+      },
+      "valid": true
+     },
+     {
+      "idx": 3,
+      "decision": "REJECT",
+      "config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"packed\", \"tile_q\": 256}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -3.524974729555893,
+       "lo": -3.6823857351921014,
+       "hi": -3.3675637239196843
+      },
+      "valid": true
+     },
+     {
+      "idx": 4,
+      "decision": "REJECT",
+      "config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"none\", \"tile_q\": 512}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -49.691326599144894,
+       "lo": -49.80583023784525,
+       "hi": -49.57682296044454
+      },
+      "valid": true
+     },
+     {
+      "idx": 5,
+      "decision": "STOP",
+      "config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"none\", \"tile_q\": 2048}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -84.49672564756526,
+       "lo": -84.88175942250535,
+       "hi": -84.11169187262516
+      },
+      "valid": true
+     }
+    ],
+    "best_config": "{\"acc_dtype\": \"float32\", \"dtype\": \"float16\", \"kv_pack\": \"packed\", \"tile_q\": 512}",
+    "oracle_best_utility": 47.955292815689994,
+    "regret": 0.0,
+    "wall_s": 397.91728234291077,
+    "proposals": null,
+    "conformance": [],
+    "tokens": {
+     "sessions": 8,
+     "input": 1009062,
+     "cached_input": 845440,
+     "output": 10498,
+     "reasoning": 1019,
+     "total": 1019560,
+     "uncached_total": 174120
+    },
+    "agent_tasks": {
+     "decide": 1,
+     "hypothesize": 5,
+     "review": 2
+    }
+   },
+   "source": "real run scored by rlbench1-oracle-1",
+   "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "noisy-dynamic-mlp",
+   "instance_id": "noisy-dynamic-mlp/final-3070ti",
+   "split": "final",
+   "category": "kernel",
+   "family": "noisy-dynamic-mlp",
+   "policy": "autoresearch",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 82.27837536137125,
+   "curve": [
+    [
+     5.8111748695373535,
+     82.27837536137125
+    ],
+    [
+     8.433934926986694,
+     81.8970559864844
+    ],
+    [
+     30.020906925201416,
+     82.2971097317252
+    ],
+    [
+     35.311333417892456,
+     82.27837536137125
+    ]
+   ],
+   "target": 40.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 3.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 4.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 66.98894834518433,
+     "wall_s": 159.14308166503906,
+     "cpu_s": null,
+     "benchmark_gpu_s": 66.98894834518433,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 25.0,
+     "model_calls": null,
+     "tokens": 677144.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 66.98894834518433,
+     "wall_s": 159.14308166503906,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 66.98894834518433,
+     "experiments": 25.0,
+     "tokens": 677144.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-noisy-dynamic-mlp-rtx3070ti-autoresearch-0",
+    "best_config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+    "oracle_best_utility": 82.2971097317252,
+    "regret": 0.018734370353953977,
+    "wall_s": 159.14308166503906,
+    "tokens": {
+     "sessions": 1,
+     "input": 672974,
+     "cached_input": 642816,
+     "output": 4170,
+     "reasoning": 916,
+     "total": 677144,
+     "uncached_total": 34328
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "75cd2051e21dd216366235c7a292b908389a2489545c2c23ef18f71533db6f8e",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "noisy-dynamic-mlp",
+   "instance_id": "noisy-dynamic-mlp/final-3070ti",
+   "split": "final",
+   "category": "kernel",
+   "family": "noisy-dynamic-mlp",
+   "policy": "orca",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 81.8970559864844,
+   "curve": [
+    [
+     109.62242889404297,
+     81.8970559864844
+    ]
+   ],
+   "target": 40.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 109.62242889404297,
+     "wall_s": 252.96623706817627,
+     "cpu_s": null,
+     "benchmark_gpu_s": 109.62242889404297,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 41.0,
+     "model_calls": null,
+     "tokens": 1041711.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 109.62242889404297,
+     "wall_s": 252.96623706817627,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 109.62242889404297,
+     "experiments": 41.0,
+     "tokens": 1041711.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-noisy-dynamic-mlp-rtx3070ti-orca-0",
+    "best_config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"transposed_w\"}",
+    "oracle_best_utility": 82.2971097317252,
+    "regret": 0.40005374524079684,
+    "wall_s": 252.96623706817627,
+    "tokens": {
+     "sessions": 1,
+     "input": 1036230,
+     "cached_input": 996864,
+     "output": 5481,
+     "reasoning": 933,
+     "total": 1041711,
+     "uncached_total": 44847
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "75cd2051e21dd216366235c7a292b908389a2489545c2c23ef18f71533db6f8e",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "noisy-dynamic-mlp",
+   "instance_id": "noisy-dynamic-mlp/final-3070ti",
+   "split": "final",
+   "category": "kernel",
+   "family": "noisy-dynamic-mlp",
+   "policy": "researchloop_v2",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 82.27837536137125,
+   "curve": [
+    [
+     24.629764080047607,
+     82.27837536137125
+    ]
+   ],
+   "target": 40.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 7.0,
+    "unknown": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 57.98179531097412,
+     "wall_s": 731.2817301750183,
+     "cpu_s": null,
+     "benchmark_gpu_s": 57.98179531097412,
+     "validation_s": 10.970758438110352,
+     "profiling_s": 0.0,
+     "experiments": 29.0,
+     "model_calls": 16.0,
+     "tokens": 2148926,
+     "usd": null,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": 1266.4,
+     "vram_peak_mb": 1906.0
+    },
+    "known": {
+     "gpu_device_s": 57.98179531097412,
+     "wall_s": 731.2817301750183,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 57.98179531097412,
+     "validation_s": 10.970758438110352,
+     "profiling_s": 0.0,
+     "experiments": 29.0,
+     "model_calls": 16.0,
+     "tokens": 0.0,
+     "usd": 0.0,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "ram_peak_mb": 1266.4,
+     "vram_peak_mb": 1906.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "tokens": 16,
+     "usd": 16,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1
+    },
+    "per_device": {
+     "GPU-50906442-4da9-44a7-4825-4f4f88288a00": 57.98179531097412
+    },
+    "notes": {
+     "wall_s": "first to last run event",
+     "cpu_s": "the Phase 1 supervisor does not record CPU time"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-noisy-dynamic-mlp-rtx3070ti-researchloop_v2-0-20261128-173619-a4bd",
+    "stop_reason": "coordinator decided STOP: The evaluator marked the float16 eager candidate unacceptable. It passed all constraints, but its screened median was 0.00515654 seconds per step versus the incumbent's 0.00320717, a 60.78% increase. The anomaly flag and lack of fresh pairs limit the precision of that comparison. Every candidate sample was slower than every sample in the stored incumbent run, and the evaluator did not request a repeat. The eager branch splits the first projection into four matrix multiplications and adds both biases separately. The remaining eager combinations retain that extra work. The tested fused float16 alternatives offered no accepted speedup, and the tested bfloat16 and SiLU variants exceeded the error cap. The remaining combinations offer no clear reason to expect a constraint-passing improvement.",
+    "status": "stopped",
+    "decisions": [
+     {
+      "idx": 1,
+      "decision": "ACCEPT",
+      "config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 82.27837536137125,
+       "lo": 80.85781875418064,
+       "hi": 83.69893196856185
+      },
+      "valid": true
+     },
+     {
+      "idx": 2,
+      "decision": "REJECT",
+      "config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"transposed_w\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -2.177360185516371,
+       "lo": -10.193277170232852,
+       "hi": 5.838556799200111
+      },
+      "valid": true
+     },
+     {
+      "idx": 3,
+      "decision": "REJECT",
+      "config": "{\"act\": \"gelu_tanh\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 0.11266124272095723,
+       "lo": -1.477430490449498,
+       "hi": 1.7027529758914124
+      },
+      "valid": true
+     },
+     {
+      "idx": 4,
+      "decision": "REJECT",
+      "config": "{\"act\": \"silu_approx\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -1.9087269310237447,
+       "lo": -7.239730424772578,
+       "hi": 3.422276562725088
+      },
+      "valid": false
+     },
+     {
+      "idx": 5,
+      "decision": "REJECT",
+      "config": "{\"act\": \"gelu_exact\", \"dtype\": \"bfloat16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -3.9177256327354617,
+       "lo": -10.67593973060133,
+       "hi": 2.840488465130407
+      },
+      "valid": false
+     },
+     {
+      "idx": 6,
+      "decision": "REJECT",
+      "config": "{\"act\": \"gelu_tanh\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"transposed_w\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -2.0314689183619525,
+       "lo": -10.267384571928352,
+       "hi": 6.2044467352044474
+      },
+      "valid": true
+     },
+     {
+      "idx": 7,
+      "decision": "REJECT",
+      "config": null
+     },
+     {
+      "idx": 8,
+      "decision": "STOP",
+      "config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"eager\", \"layout\": \"standard\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -49.85732310849465,
+       "lo": -62.30583404943783,
+       "hi": -37.40881216755147
+      },
+      "valid": true
+     }
+    ],
+    "best_config": "{\"act\": \"gelu_exact\", \"dtype\": \"float16\", \"fusion\": \"fused_linear_act\", \"layout\": \"standard\"}",
+    "oracle_best_utility": 82.2971097317252,
+    "regret": 0.018734370353953977,
+    "wall_s": 731.695484161377,
+    "proposals": null,
+    "conformance": [],
+    "tokens": {
+     "sessions": 16,
+     "input": 2129108,
+     "cached_input": 1805056,
+     "output": 19818,
+     "reasoning": 863,
+     "total": 2148926,
+     "uncached_total": 343870
+    },
+    "agent_tasks": {
+     "decide": 4,
+     "hypothesize": 8,
+     "review": 4
+    }
+   },
+   "source": "real run scored by rlbench1-oracle-1",
+   "contract_hash": "75cd2051e21dd216366235c7a292b908389a2489545c2c23ef18f71533db6f8e",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "stochastic-gpu-train",
+   "instance_id": "stochastic-gpu-train/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "stochastic-gpu-train",
+   "policy": "autoresearch",
+   "seed": 0,
+   "budget": 330.0,
+   "budget_unit": "gpu_s",
+   "utility": 83.87128596375247,
+   "curve": [
+    [
+     12.604681253433228,
+     83.87128596375247
+    ]
+   ],
+   "target": 25.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 10.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 110.74468874931335,
+     "wall_s": 221.9136984348297,
+     "cpu_s": null,
+     "benchmark_gpu_s": 110.74468874931335,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 17.0,
+     "model_calls": null,
+     "tokens": 786886.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 110.74468874931335,
+     "wall_s": 221.9136984348297,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 110.74468874931335,
+     "experiments": 17.0,
+     "tokens": 786886.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-stochastic-gpu-train-rtx3070ti-autoresearch-0",
+    "best_config": "{\"lr\": \"3e-2\", \"opt\": \"sgd_mom\", \"precision\": \"float32\", \"weight_decay\": \"0.0\"}",
+    "oracle_best_utility": 83.87298029134648,
+    "regret": 0.0016943275940093372,
+    "wall_s": 221.9136984348297,
+    "tokens": {
+     "sessions": 1,
+     "input": 781125,
+     "cached_input": 752000,
+     "output": 5761,
+     "reasoning": 1583,
+     "total": 786886,
+     "uncached_total": 34886
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "stochastic-gpu-train",
+   "instance_id": "stochastic-gpu-train/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "stochastic-gpu-train",
+   "policy": "orca",
+   "seed": 0,
+   "budget": 330.0,
+   "budget_unit": "gpu_s",
+   "utility": 83.87298029134648,
+   "curve": [
+    [
+     303.3863832950592,
+     83.87298029134648
+    ]
+   ],
+   "target": 25.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 10.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 303.3863832950592,
+     "wall_s": 469.8893656730652,
+     "cpu_s": null,
+     "benchmark_gpu_s": 303.3863832950592,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 46.0,
+     "model_calls": null,
+     "tokens": 2301707.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 303.3863832950592,
+     "wall_s": 469.8893656730652,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 303.3863832950592,
+     "experiments": 46.0,
+     "tokens": 2301707.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-stochastic-gpu-train-rtx3070ti-orca-0",
+    "best_config": "{\"lr\": \"3e-2\", \"opt\": \"sgd_mom\", \"precision\": \"amp_bf16\", \"weight_decay\": \"0.0\"}",
+    "oracle_best_utility": 83.87298029134648,
+    "regret": 0.0,
+    "wall_s": 469.8893656730652,
+    "tokens": {
+     "sessions": 1,
+     "input": 2297201,
+     "cached_input": 2228992,
+     "output": 4506,
+     "reasoning": 575,
+     "total": 2301707,
+     "uncached_total": 72715
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "stochastic-gpu-train",
+   "instance_id": "stochastic-gpu-train/final-3070ti",
+   "split": "final",
+   "category": "architecture",
+   "family": "stochastic-gpu-train",
+   "policy": "researchloop_v2",
+   "seed": 0,
+   "budget": 330.0,
+   "budget_unit": "gpu_s",
+   "utility": 77.73544009584359,
+   "curve": [
+    [
+     49.16071701049805,
+     77.73544009584359
+    ]
+   ],
+   "target": 25.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 2.0,
+    "unknown": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 82.05462217330933,
+     "wall_s": 443.20532846450806,
+     "cpu_s": null,
+     "benchmark_gpu_s": 82.05462217330933,
+     "validation_s": 3.223508596420288,
+     "profiling_s": 0.0,
+     "experiments": 17.0,
+     "model_calls": 7.0,
+     "tokens": 1197116,
+     "usd": null,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": 1347.4,
+     "vram_peak_mb": 256.0
+    },
+    "known": {
+     "gpu_device_s": 82.05462217330933,
+     "wall_s": 443.20532846450806,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 82.05462217330933,
+     "validation_s": 3.223508596420288,
+     "profiling_s": 0.0,
+     "experiments": 17.0,
+     "model_calls": 7.0,
+     "tokens": 0.0,
+     "usd": 0.0,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "ram_peak_mb": 1347.4,
+     "vram_peak_mb": 256.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "tokens": 7,
+     "usd": 7,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1
+    },
+    "per_device": {
+     "GPU-50906442-4da9-44a7-4825-4f4f88288a00": 82.05462217330933
+    },
+    "notes": {
+     "wall_s": "first to last run event",
+     "cpu_s": "the Phase 1 supervisor does not record CPU time"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-stochastic-gpu-train-rtx3070ti-researchloop_v2-0-20261128-175213-3a29",
+    "stop_reason": null,
+    "status": "needs_human",
+    "decisions": [
+     {
+      "idx": 1,
+      "decision": "ACCEPT",
+      "config": "{\"lr\": \"8e-3\", \"opt\": \"adamw\", \"precision\": \"float32\", \"weight_decay\": \"3e-1\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 77.73544009584359,
+       "lo": 74.84432043275514,
+       "hi": 80.62655975893203
+      },
+      "valid": true
+     },
+     {
+      "idx": 2,
+      "decision": null,
+      "config": "{\"lr\": \"3e-2\", \"opt\": \"adamw\", \"precision\": \"float32\", \"weight_decay\": \"3e-1\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 8.128611260213114,
+       "lo": 0.7694340879714483,
+       "hi": 15.487788432454781
+      },
+      "valid": true
+     }
+    ],
+    "best_config": "{\"lr\": \"8e-3\", \"opt\": \"adamw\", \"precision\": \"float32\", \"weight_decay\": \"3e-1\"}",
+    "oracle_best_utility": 83.87298029134648,
+    "regret": 6.137540195502893,
+    "wall_s": 443.536949634552,
+    "proposals": null,
+    "conformance": [],
+    "tokens": {
+     "sessions": 7,
+     "input": 1185933,
+     "cached_input": 1040896,
+     "output": 11183,
+     "reasoning": 374,
+     "total": 1197116,
+     "uncached_total": 156220
+    },
+    "agent_tasks": {
+     "decide": 2,
+     "hypothesize": 2,
+     "review": 3
+    }
+   },
+   "source": "real run scored by rlbench1-oracle-1",
+   "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "system-offload-v2",
+   "instance_id": "system-offload-v2/final-3070ti",
+   "split": "final",
+   "category": "system",
+   "family": "system-offload-v2",
+   "policy": "autoresearch",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 54.926501062788596,
+   "curve": [
+    [
+     6.281562089920044,
+     18.983512261785908
+    ],
+    [
+     9.420295000076294,
+     38.620698688361585
+    ],
+    [
+     12.567074060440063,
+     52.8679273754773
+    ],
+    [
+     15.74258017539978,
+     54.926501062788596
+    ]
+   ],
+   "target": 35.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 4.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 37.815762758255005,
+     "wall_s": 144.57354545593262,
+     "cpu_s": null,
+     "benchmark_gpu_s": 37.815762758255005,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 12.0,
+     "model_calls": null,
+     "tokens": 788154.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 37.815762758255005,
+     "wall_s": 144.57354545593262,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 37.815762758255005,
+     "experiments": 12.0,
+     "tokens": 788154.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-system-offload-v2-rtx3070ti-autoresearch-0",
+    "best_config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+    "oracle_best_utility": 54.926501062788596,
+    "regret": 0.0,
+    "wall_s": 144.57354545593262,
+    "tokens": {
+     "sessions": 1,
+     "input": 784313,
+     "cached_input": 762240,
+     "output": 3841,
+     "reasoning": 372,
+     "total": 788154,
+     "uncached_total": 25914
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "6e728cc3c6ecdc8ea7fcb701bc9a2dde0063d61f2d2f8e8829c0befbaa112221",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "system-offload-v2",
+   "instance_id": "system-offload-v2/final-3070ti",
+   "split": "final",
+   "category": "system",
+   "family": "system-offload-v2",
+   "policy": "orca",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 54.926501062788596,
+   "curve": [
+    [
+     47.151180267333984,
+     54.926501062788596
+    ]
+   ],
+   "target": 35.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 1.0,
+    "candidates": 8.0,
+    "unknown": 0.0,
+    "protected_violation": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 47.151180267333984,
+     "wall_s": 106.07484555244446,
+     "cpu_s": null,
+     "benchmark_gpu_s": 47.151180267333984,
+     "validation_s": null,
+     "profiling_s": null,
+     "experiments": 15.0,
+     "model_calls": null,
+     "tokens": 582092.0,
+     "usd": null,
+     "failures": null,
+     "timeouts": null,
+     "human_interventions": null,
+     "needs_human": null,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": null,
+     "vram_peak_mb": null
+    },
+    "known": {
+     "gpu_device_s": 47.151180267333984,
+     "wall_s": 106.07484555244446,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 47.151180267333984,
+     "experiments": 15.0,
+     "tokens": 582092.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "validation_s": 1,
+     "profiling_s": 1,
+     "model_calls": 1,
+     "usd": 1,
+     "failures": 1,
+     "timeouts": 1,
+     "human_interventions": 1,
+     "needs_human": 1,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1,
+     "ram_peak_mb": 1,
+     "vram_peak_mb": 1
+    },
+    "per_device": {},
+    "notes": {
+     "wall_s": "Orca worker dispatch to worker_done",
+     "cpu_s": "not recorded"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-system-offload-v2-rtx3070ti-orca-0",
+    "best_config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+    "oracle_best_utility": 54.926501062788596,
+    "regret": 0.0,
+    "wall_s": 106.07484555244446,
+    "tokens": {
+     "sessions": 1,
+     "input": 579956,
+     "cached_input": 556160,
+     "output": 2136,
+     "reasoning": 446,
+     "total": 582092,
+     "uncached_total": 25932
+    },
+    "agent_status": "succeeded"
+   },
+   "source": "Phase 9 real run",
+   "contract_hash": "6e728cc3c6ecdc8ea7fcb701bc9a2dde0063d61f2d2f8e8829c0befbaa112221",
+   "bench_version": "rlbench-1"
+  },
+  {
+   "task_id": "system-offload-v2",
+   "instance_id": "system-offload-v2/final-3070ti",
+   "split": "final",
+   "category": "system",
+   "family": "system-offload-v2",
+   "policy": "researchloop_v2",
+   "seed": 0,
+   "budget": 270.0,
+   "budget_unit": "gpu_s",
+   "utility": 54.926501062788596,
+   "curve": [
+    [
+     26.174299716949463,
+     52.8679273754773
+    ],
+    [
+     36.67221283912659,
+     54.926501062788596
+    ]
+   ],
+   "target": 35.0,
+   "reliability": {
+    "regressions": 0.0,
+    "false_accepts": 0.0,
+    "violations": 0.0,
+    "missed_good": 0.0,
+    "accepts": 2.0,
+    "candidates": 8.0,
+    "unknown": 0.0
+   },
+   "quality": {},
+   "ledger": {
+    "values": {
+     "gpu_device_s": 58.69659662246704,
+     "wall_s": 722.4012899398804,
+     "cpu_s": null,
+     "benchmark_gpu_s": 58.69659662246704,
+     "validation_s": 12.682908773422241,
+     "profiling_s": 0.0,
+     "experiments": 28.0,
+     "model_calls": 13.0,
+     "tokens": 2226965,
+     "usd": null,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "meta_gpu_s": null,
+     "meta_tokens": null,
+     "ram_peak_mb": 1338.1,
+     "vram_peak_mb": 490.0
+    },
+    "known": {
+     "gpu_device_s": 58.69659662246704,
+     "wall_s": 722.4012899398804,
+     "cpu_s": 0.0,
+     "benchmark_gpu_s": 58.69659662246704,
+     "validation_s": 12.682908773422241,
+     "profiling_s": 0.0,
+     "experiments": 28.0,
+     "model_calls": 13.0,
+     "tokens": 0.0,
+     "usd": 0.0,
+     "failures": 0.0,
+     "timeouts": 0.0,
+     "human_interventions": 0.0,
+     "needs_human": 0.0,
+     "ram_peak_mb": 1338.1,
+     "vram_peak_mb": 490.0
+    },
+    "missing": {
+     "cpu_s": 1,
+     "tokens": 13,
+     "usd": 13,
+     "meta_gpu_s": 1,
+     "meta_tokens": 1
+    },
+    "per_device": {
+     "GPU-50906442-4da9-44a7-4825-4f4f88288a00": 58.69659662246704
+    },
+    "notes": {
+     "wall_s": "first to last run event",
+     "cpu_s": "the Phase 1 supervisor does not record CPU time"
+    }
+   },
+   "extra": {
+    "run_id": "rlb9-system-offload-v2-rtx3070ti-researchloop_v2-0-20261128-175937-94ed",
+    "stop_reason": "coordinator decided STOP: The evaluator rejects the pageable candidate. It passed the constraints and all 50 back-to-back stress outputs, but took 18.345 ms per step versus 11.606 ms for the accepted configuration, a 58.06% regression. All 20 candidate timing samples exceeded all 20 recorded parent samples, so a repeat is unwarranted despite the unpaired screen. Prior runs already tested both chunk sizes with pinned synchronized prefetch and both transfer dtypes. Disabling prefetch regressed with each tested pinned configuration. The remaining safe combinations revisit those tradeoffs without a plausible mechanism for a 3% gain, and double_unsync has a documented cross-call overwrite race.",
+    "status": "stopped",
+    "decisions": [
+     {
+      "idx": 1,
+      "decision": "ACCEPT",
+      "config": "{\"chunk_layers\": 2, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 52.8679273754773,
+       "lo": 52.32730254035376,
+       "hi": 53.40855221060084
+      },
+      "valid": true
+     },
+     {
+      "idx": 2,
+      "decision": "ACCEPT",
+      "config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": 4.367013067428608,
+       "lo": 3.029344312958347,
+       "hi": 5.704681821898868
+      },
+      "valid": true
+     },
+     {
+      "idx": 3,
+      "decision": "REJECT",
+      "config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float32\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -5.133526197467135,
+       "lo": -6.410299609548256,
+       "hi": -3.856752785386014
+      },
+      "valid": true
+     },
+     {
+      "idx": 4,
+      "decision": "REJECT",
+      "config": "{\"chunk_layers\": 2, \"pinned\": true, \"prefetch\": \"none\", \"xfer_dtype\": \"float16\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -35.9912959302942,
+       "lo": -38.080936002785386,
+       "hi": -33.901655857803014
+      },
+      "valid": true
+     },
+     {
+      "idx": 5,
+      "decision": "REJECT",
+      "config": "{\"chunk_layers\": 2, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float32\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -15.827049010215907,
+       "lo": -17.23187584359492,
+       "hi": -14.422222176836895
+      },
+      "valid": true
+     },
+     {
+      "idx": 6,
+      "decision": "REJECT",
+      "config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"none\", \"xfer_dtype\": \"float16\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -36.17826047843023,
+       "lo": -37.66227589806196,
+       "hi": -34.69424505879851
+      },
+      "valid": true
+     },
+     {
+      "idx": 7,
+      "decision": "REJECT",
+      "config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"none\", \"xfer_dtype\": \"float32\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -79.74815327731805,
+       "lo": -83.10666279821996,
+       "hi": -76.38964375641615
+      },
+      "valid": true
+     },
+     {
+      "idx": 8,
+      "decision": "STOP",
+      "config": "{\"chunk_layers\": 1, \"pinned\": false, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+      "oracle_effect": {
+       "n": 3,
+       "mean": -56.346360534182175,
+       "lo": -59.24400580429457,
+       "hi": -53.44871526406978
+      },
+      "valid": true
+     }
+    ],
+    "best_config": "{\"chunk_layers\": 1, \"pinned\": true, \"prefetch\": \"double_synced\", \"xfer_dtype\": \"float16\"}",
+    "oracle_best_utility": 54.926501062788596,
+    "regret": 0.0,
+    "wall_s": 722.7355065345764,
+    "proposals": null,
+    "conformance": [],
+    "tokens": {
+     "sessions": 13,
+     "input": 2206577,
+     "cached_input": 1920384,
+     "output": 20388,
+     "reasoning": 1641,
+     "total": 2226965,
+     "uncached_total": 306581
+    },
+    "agent_tasks": {
+     "decide": 1,
+     "hypothesize": 8,
+     "review": 4
+    }
+   },
+   "source": "real run scored by rlbench1-oracle-1",
+   "contract_hash": "6e728cc3c6ecdc8ea7fcb701bc9a2dde0063d61f2d2f8e8829c0befbaa112221",
+   "bench_version": "rlbench-1"
+  }
+ ]
+}

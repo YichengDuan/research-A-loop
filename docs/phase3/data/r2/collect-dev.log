@@ -1,0 +1,6 @@
+64/65 workloads measured -> docs/phase3/data/r2/dev/single-4a0036d6-e688-1855-305d-d79937ae735c.json
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 68, 'procs': []}}
+64/65 workloads measured -> docs/phase3/data/r2/dev/single-50906442-4da9-44a7-4825-4f4f88288a00.json
+4/4 workloads measured -> docs/phase3/data/r2/dev/dual-AB.json
+4/4 workloads measured -> docs/phase3/data/r2/dev/dual-BA.json
+DONE rc=0

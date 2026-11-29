@@ -1,0 +1,10 @@
+{
+  "arm": "adaptive",
+  "rep": 2,
+  "run_id": "attn-adaptive-2-20261126-233153-5115",
+  "repo": "/home/duanjs7/rl-phase2-heldout/adaptive-2/repo",
+  "config": "/home/duanjs7/rl-phase2-heldout/adaptive-2/repo/researchloop-adaptive.yaml",
+  "started": 1795753913.2370641,
+  "status": "stopped",
+  "finished": 1795757203.3083162
+}

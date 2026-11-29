@@ -1,0 +1,47 @@
+{
+ "device": "NVIDIA GeForce RTX 3070 Ti",
+ "n": 200,
+ "tolerance": 0.005,
+ "results": {
+  "pinned/float32/back_to_back": {
+   "max_err": 9.047425287006329e-06,
+   "median_err": 9.047425287006329e-06,
+   "bad": 0
+  },
+  "pinned/float32/synchronized": {
+   "max_err": 9.047425287006329e-06,
+   "median_err": 9.047425287006329e-06,
+   "bad": 0
+  },
+  "pinned/float16/back_to_back": {
+   "max_err": 1.74510328686583,
+   "median_err": 1.0066378121202653,
+   "bad": 192
+  },
+  "pinned/float16/synchronized": {
+   "max_err": 0.003601832308815306,
+   "median_err": 0.003601832308815306,
+   "bad": 0
+  },
+  "pageable/float32/back_to_back": {
+   "max_err": 1.9151099944149808,
+   "median_err": 1.8741258833195256,
+   "bad": 199
+  },
+  "pageable/float32/synchronized": {
+   "max_err": 9.047425287006329e-06,
+   "median_err": 9.047425287006329e-06,
+   "bad": 0
+  },
+  "pageable/float16/back_to_back": {
+   "max_err": 1.2135840670809632,
+   "median_err": 0.003601832308815306,
+   "bad": 1
+  },
+  "pageable/float16/synchronized": {
+   "max_err": 0.003601832308815306,
+   "median_err": 0.003601832308815306,
+   "bad": 0
+  }
+ }
+}

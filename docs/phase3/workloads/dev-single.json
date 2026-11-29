@@ -1,0 +1,505 @@
+[
+ {
+  "kind": "gemm",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 2048,
+  "k": 2048,
+  "n": 2048,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 2048,
+  "k": 2048,
+  "n": 2048,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 2048,
+  "k": 2048,
+  "n": 2048,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 2048,
+  "k": 2048,
+  "n": 2048,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 256,
+  "k": 4096,
+  "n": 1024,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 256,
+  "k": 4096,
+  "n": 1024,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 256,
+  "k": 4096,
+  "n": 1024,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 256,
+  "k": 4096,
+  "n": 1024,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "gemm",
+  "m": 4096,
+  "k": 1024,
+  "n": 256,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "gemm",
+  "m": 4096,
+  "k": 1024,
+  "n": 256,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "gemm",
+  "m": 4096,
+  "k": 1024,
+  "n": 256,
+  "dtype": "float16"
+ },
+ {
+  "kind": "gemm",
+  "m": 4096,
+  "k": 1024,
+  "n": 256,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "linear_cast",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "linear_cast",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "float16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 512,
+  "k": 512,
+  "n": 512,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 1536,
+  "k": 1536,
+  "n": 1536,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "linear_cast",
+  "m": 1536,
+  "k": 1536,
+  "n": 1536,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "linear_cast",
+  "m": 1536,
+  "k": 1536,
+  "n": 1536,
+  "dtype": "float16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 1536,
+  "k": 1536,
+  "n": 1536,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 3072,
+  "k": 3072,
+  "n": 3072,
+  "dtype": "float32",
+  "tf32": false
+ },
+ {
+  "kind": "linear_cast",
+  "m": 3072,
+  "k": 3072,
+  "n": 3072,
+  "dtype": "float32",
+  "tf32": true
+ },
+ {
+  "kind": "linear_cast",
+  "m": 3072,
+  "k": 3072,
+  "n": 3072,
+  "dtype": "float16"
+ },
+ {
+  "kind": "linear_cast",
+  "m": 3072,
+  "k": 3072,
+  "n": 3072,
+  "dtype": "bfloat16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 1024,
+  "layers": 20,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 1024,
+  "layers": 20,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 16384,
+  "layers": 50,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 16384,
+  "layers": 50,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 1048576,
+  "layers": 10,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 1048576,
+  "layers": 10,
+  "dtype": "float16"
+ },
+ {
+  "kind": "elementwise",
+  "n": 16777216,
+  "layers": 4,
+  "dtype": "float32"
+ },
+ {
+  "kind": "elementwise",
+  "n": 16777216,
+  "layers": 4,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 64,
+  "d": 512,
+  "layers": 2,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 64,
+  "d": 512,
+  "layers": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 64,
+  "d": 1024,
+  "layers": 2,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 64,
+  "d": 1024,
+  "layers": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 1024,
+  "d": 512,
+  "layers": 2,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 1024,
+  "d": 512,
+  "layers": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 1024,
+  "d": 1024,
+  "layers": 2,
+  "dtype": "float32"
+ },
+ {
+  "kind": "mlp",
+  "tokens": 1024,
+  "d": 1024,
+  "layers": 2,
+  "dtype": "float16"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 256,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 256,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 256,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 256,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 512,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 512,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 512,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 512,
+  "d": 512,
+  "heads": 8,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 1024,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 1024,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float32",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 1024,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 1024,
+  "d": 768,
+  "heads": 12,
+  "dtype": "float16",
+  "attn": "sdpa"
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 128,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "resident",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 128,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 128,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": false
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1024,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "resident",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1024,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": true
+ },
+ {
+  "kind": "offload_mlp",
+  "tokens": 1024,
+  "d": 1024,
+  "layers": 4,
+  "dtype": "float16",
+  "mode": "serial",
+  "pinned": false
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 1,
+  "seq": 4096,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float32",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 2,
+  "seq": 4096,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float16",
+  "attn": "math"
+ },
+ {
+  "kind": "transformer_block",
+  "batch": 4,
+  "seq": 4096,
+  "d": 1024,
+  "heads": 16,
+  "dtype": "float32",
+  "attn": "math"
+ }
+]

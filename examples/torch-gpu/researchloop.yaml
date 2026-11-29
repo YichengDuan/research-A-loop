@@ -1,0 +1,45 @@
+# GPU example: optimize a 4096^3 matmul's precision/TF32 settings under an accuracy constraint.
+version: 1
+project:
+  name: torch-gpu
+  repo: .
+research:
+  goal: Reduce seconds_per_step of kernel.forward while keeping max_rel_error <= 2e-3.
+vars:
+  python: python3   # set to your PyTorch+CUDA interpreter (e.g. /path/to/conda/envs/torch/bin/python)
+harnesses:
+  mock:
+    type: mock
+    options:
+      candidates: [{dtype: float32, tf32: true}, {dtype: float16}, {dtype: bfloat16}]
+roles:
+  coordinator: {harness: mock}
+  engineer: {harness: mock}
+budget:
+  max_iterations: 3
+  max_gpu_seconds: 600
+scheduler:
+  busy_vram_threshold_mb: 2048
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]
+  working_directory: "{worktree}"
+  timeout_s: 300
+  resources: {gpus: 1, min_free_vram_mb: 2000, ram_mb: 2000}
+  params: {m: 4096, k: 4096, n: 4096, warmup: 5, repeats: 20, seed: 0}
+  tunable_params:
+    dtype: {type: str, choices: [float32, float16, bfloat16]}
+    tf32: {type: bool}
+  expected_metrics: [seconds_per_step, max_rel_error]
+validation:
+  commands:
+    - name: import
+      command: ["{python}", "-c", "import kernel"]
+      timeout_s: 60
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 3.0, noise_sigma: 3.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 2.0e-3}
+  max_peak_vram_mb: 7000
+security:
+  protected_paths: ["bench/", "researchloop.yaml", "researchloop-adaptive.yaml"]

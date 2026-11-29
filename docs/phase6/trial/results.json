@@ -1,0 +1,220 @@
+{
+ "overlay": {
+  "stats": {
+   "alpha": 0.07500000000000001
+  }
+ },
+ "gpu": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+ "rows": [
+  {
+   "policy": "v0",
+   "rep": 0,
+   "exit": 0,
+   "wall_s": 61.06814193725586,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.14797067642212,
+   "baseline_seconds_per_step": 0.010102784156799317,
+   "best_seconds_per_step": 0.002135040044784546,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  },
+  {
+   "policy": "promoted",
+   "rep": 0,
+   "exit": 0,
+   "wall_s": 61.12277007102966,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.094257831573486,
+   "baseline_seconds_per_step": 0.01021235179901123,
+   "best_seconds_per_step": 0.002140160083770752,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  },
+  {
+   "policy": "promoted",
+   "rep": 1,
+   "exit": 0,
+   "wall_s": 61.17672324180603,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.18313002586365,
+   "baseline_seconds_per_step": 0.010125407695770264,
+   "best_seconds_per_step": 0.002146704077720642,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  },
+  {
+   "policy": "v0",
+   "rep": 1,
+   "exit": 0,
+   "wall_s": 61.10759782791138,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.10354280471802,
+   "baseline_seconds_per_step": 0.01012019157409668,
+   "best_seconds_per_step": 0.0021790720224380495,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  },
+  {
+   "policy": "v0",
+   "rep": 2,
+   "exit": 0,
+   "wall_s": 61.06629276275635,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.11162257194519,
+   "baseline_seconds_per_step": 0.01030721616744995,
+   "best_seconds_per_step": 0.0022016319036483765,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  },
+  {
+   "policy": "promoted",
+   "rep": 2,
+   "exit": 0,
+   "wall_s": 61.14928960800171,
+   "run_status": "stopped",
+   "stop_reason": "max_iterations reached (3)",
+   "gpu_seconds": 46.15810298919678,
+   "baseline_seconds_per_step": 0.010158592224121094,
+   "best_seconds_per_step": 0.002206208109855652,
+   "decisions": [
+    {
+     "idx": 1,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h1-dtypefloat32-tf32True",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 2,
+     "state": "NEXT_ITERATION",
+     "decision": "ACCEPT",
+     "hypothesis_id": "h2-dtypefloat16",
+     "experiment_attempt": 0
+    },
+    {
+     "idx": 3,
+     "state": "NEXT_ITERATION",
+     "decision": "REJECT",
+     "hypothesis_id": "h3-dtypebfloat16",
+     "experiment_attempt": 0
+    }
+   ],
+   "stderr_tail": ""
+  }
+ ]
+}

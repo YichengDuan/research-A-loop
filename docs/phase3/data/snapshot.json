@@ -1,0 +1,419 @@
+{
+ "schema_version": "3.0",
+ "captured_at": 1795746388.1306062,
+ "host": {
+  "cpu_model": {
+   "value": "Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz",
+   "kind": "static",
+   "source": "/proc/cpuinfo",
+   "note": null
+  },
+  "cpu_physical_cores": {
+   "value": 10,
+   "kind": "static",
+   "source": "psutil",
+   "note": null
+  },
+  "cpu_logical_cores": {
+   "value": 20,
+   "kind": "static",
+   "source": "psutil",
+   "note": null
+  },
+  "ram_total_mb": {
+   "value": 63978.9921875,
+   "kind": "static",
+   "source": "psutil",
+   "note": null
+  },
+  "ram_available_mb": {
+   "value": 52014.6953125,
+   "kind": "instant",
+   "source": "psutil",
+   "note": null
+  },
+  "load_avg_1m": {
+   "value": 0.2080078125,
+   "kind": "instant",
+   "source": "os",
+   "note": null
+  },
+  "kernel": {
+   "value": "7.0.0-43-generic",
+   "kind": "static",
+   "source": "os",
+   "note": null
+  },
+  "numa_nodes": {
+   "value": 1,
+   "kind": "static",
+   "source": "sysfs",
+   "note": null
+  },
+  "system_memory_bandwidth": {
+   "value": null,
+   "kind": "measured",
+   "source": "probe h2h",
+   "note": "measured by the probe (h2h class), not derived from DIMM specs"
+  }
+ },
+ "devices": [
+  {
+   "uuid": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+   "index": 0,
+   "name": "NVIDIA RTX A2000 Laptop GPU",
+   "facts": {
+    "memory_total_mb": {
+     "value": 8192.0,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "memory_used_mb": {
+     "value": 328.875,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "compute_capability": {
+     "value": "8.6",
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "cuda_cores": {
+     "value": 2560,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "memory_bus_width_bits": {
+     "value": 128,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pci_bus_id": {
+     "value": "00000000:17:00.0",
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_gen_max": {
+     "value": 3,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_width_max": {
+     "value": 16,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_gen_current": {
+     "value": 3,
+     "kind": "instant",
+     "source": "nvml",
+     "note": "links train down at idle; the probe measures sustained bandwidth"
+    },
+    "pcie_width_current": {
+     "value": 8,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "sm_clock_max_mhz": {
+     "value": 2100,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "mem_clock_max_mhz": {
+     "value": 6001,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "power_limit_w": {
+     "value": null,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "power_w": {
+     "value": 12.926,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "temperature_c": {
+     "value": 43,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "sm_clock_mhz": {
+     "value": 1215,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "mem_clock_mhz": {
+     "value": 6001,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "gpu_util_pct": {
+     "value": 0,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "display_active": {
+     "value": 0,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "numa_node": {
+     "value": 0,
+     "kind": "static",
+     "source": "sysfs",
+     "note": null
+    },
+    "foreign_compute_processes": {
+     "value": 0,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "contention": {
+     "value": null,
+     "kind": "unobserved",
+     "source": "probe sentinel",
+     "note": "another process can take most of the SMs with little VRAM (observed: a 426 MiB render job at 94% utilization halved fp32 GEMM throughput; the VRAM-based busy check does not see it). Collection waits for an idle device and every probe record carries a sentinel kernel time."
+    }
+   }
+  },
+  {
+   "uuid": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 3070 Ti",
+   "facts": {
+    "memory_total_mb": {
+     "value": 8192.0,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "memory_used_mb": {
+     "value": 1706.75,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "compute_capability": {
+     "value": "8.6",
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "cuda_cores": {
+     "value": 6144,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "memory_bus_width_bits": {
+     "value": 256,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pci_bus_id": {
+     "value": "00000000:65:00.0",
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_gen_max": {
+     "value": 3,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_width_max": {
+     "value": 16,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "pcie_gen_current": {
+     "value": 1,
+     "kind": "instant",
+     "source": "nvml",
+     "note": "links train down at idle; the probe measures sustained bandwidth"
+    },
+    "pcie_width_current": {
+     "value": 16,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "sm_clock_max_mhz": {
+     "value": 2100,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "mem_clock_max_mhz": {
+     "value": 9501,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "power_limit_w": {
+     "value": 290.0,
+     "kind": "static",
+     "source": "nvml",
+     "note": null
+    },
+    "power_w": {
+     "value": 11.458,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "temperature_c": {
+     "value": 37,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "sm_clock_mhz": {
+     "value": 210,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "mem_clock_mhz": {
+     "value": 405,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "gpu_util_pct": {
+     "value": 0,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "display_active": {
+     "value": 0,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "numa_node": {
+     "value": 0,
+     "kind": "static",
+     "source": "sysfs",
+     "note": null
+    },
+    "foreign_compute_processes": {
+     "value": 1,
+     "kind": "instant",
+     "source": "nvml",
+     "note": null
+    },
+    "contention": {
+     "value": null,
+     "kind": "unobserved",
+     "source": "probe sentinel",
+     "note": "another process can take most of the SMs with little VRAM (observed: a 426 MiB render job at 94% utilization halved fp32 GEMM throughput; the VRAM-based busy check does not see it). Collection waits for an idle device and every probe record carries a sentinel kernel time."
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "a": 0,
+   "b": 1,
+   "p2p_read": null,
+   "p2p_write": "not_supported",
+   "p2p_nvlink": "not_supported",
+   "common_ancestor": "numa_node"
+  }
+ ],
+ "tools": {
+  "driver": {
+   "value": "615.71.09",
+   "kind": "static",
+   "source": "nvml",
+   "note": null
+  },
+  "cuda_driver": {
+   "value": "13.4",
+   "kind": "static",
+   "source": "nvml",
+   "note": null
+  },
+  "nsys": {
+   "value": "NVIDIA Nsight Systems version 2022.4.2.50-32196742v0",
+   "kind": "static",
+   "source": "nsys",
+   "note": null
+  },
+  "ncu": {
+   "value": "Version 2022.4.1.0 (build 32308335) (public-release)",
+   "kind": "static",
+   "source": "ncu",
+   "note": null
+  },
+  "nvcc": {
+   "value": "Build cuda_12.0.r12.0/compiler.32267302_0",
+   "kind": "static",
+   "source": "nvcc",
+   "note": null
+  },
+  "torch": {
+   "value": "2.8.0+cu129",
+   "kind": "static",
+   "source": "/home/duanjs7/miniconda3/envs/comfyi/bin/python",
+   "note": null
+  },
+  "torch_cuda": {
+   "value": "12.9",
+   "kind": "static",
+   "source": "/home/duanjs7/miniconda3/envs/comfyi/bin/python",
+   "note": null
+  },
+  "cudnn": {
+   "value": 91002,
+   "kind": "static",
+   "source": "/home/duanjs7/miniconda3/envs/comfyi/bin/python",
+   "note": null
+  },
+  "counters_admin_only": {
+   "value": true,
+   "kind": "static",
+   "source": "/proc/driver/nvidia/params",
+   "note": "true: Nsight Compute counters need root (ERR_NVGPUCTRPERM); the diagnosis degrades to a model-based roofline"
+  },
+  "is_root": {
+   "value": false,
+   "kind": "static",
+   "source": "os",
+   "note": null
+  },
+  "perf_event_paranoid": {
+   "value": 4,
+   "kind": "static",
+   "source": "os",
+   "note": null
+  }
+ },
+ "fingerprint": "0239c447b3127441"
+}

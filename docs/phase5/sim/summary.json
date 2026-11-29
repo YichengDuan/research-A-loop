@@ -1,0 +1,363 @@
+{
+  "tests": {
+    "S1a": {
+      "hypothesis": "H5.1",
+      "a": "structured",
+      "b": "bm25",
+      "metric": "repeat_failures",
+      "subset": "all",
+      "rule": "lt0",
+      "mean": 0.07466666666666667,
+      "ci": [
+        0.045666666666666675,
+        0.10233333333333333
+      ],
+      "pass": false
+    },
+    "S1b": {
+      "hypothesis": "H5.1",
+      "a": "structured",
+      "b": "full_history",
+      "metric": "repeat_failures",
+      "subset": "all",
+      "rule": "lt0",
+      "mean": -0.175,
+      "ci": [
+        -0.19366666666666665,
+        -0.157
+      ],
+      "pass": true
+    },
+    "S1c": {
+      "hypothesis": "H5.1",
+      "a": "structured",
+      "b": "none",
+      "metric": "repeat_failures",
+      "subset": "all",
+      "rule": "lt0",
+      "mean": -0.41933333333333334,
+      "ci": [
+        -0.44966666666666666,
+        -0.38966666666666666
+      ],
+      "pass": true
+    },
+    "S1d": {
+      "hypothesis": "H5.1",
+      "a": "structured",
+      "b": "bm25",
+      "metric": "repeat_failures_family",
+      "subset": "all",
+      "rule": "lt0",
+      "mean": 0.3416666666666667,
+      "ci": [
+        0.28733333333333333,
+        0.3983333333333333
+      ],
+      "pass": false
+    },
+    "S2a": {
+      "hypothesis": "H5.2",
+      "a": "structured",
+      "b": "no_verif_no_cx",
+      "metric": "misapply",
+      "subset": "new_arch",
+      "rule": "lt0",
+      "mean": -1.0393333333333332,
+      "ci": [
+        -1.104,
+        -0.98
+      ],
+      "pass": true
+    },
+    "S2b": {
+      "hypothesis": "H5.2",
+      "a": "structured",
+      "b": "success_only",
+      "metric": "misapply",
+      "subset": "new_arch",
+      "rule": "lt0",
+      "mean": -1.0406666666666669,
+      "ci": [
+        -1.0953333333333333,
+        -0.9873333333333334
+      ],
+      "pass": true
+    },
+    "S2c": {
+      "hypothesis": "H5.2",
+      "a": "structured",
+      "b": "full_history",
+      "metric": "misapply",
+      "subset": "new_arch",
+      "rule": "lt0",
+      "mean": -0.8013333333333333,
+      "ci": [
+        -0.8593333333333334,
+        -0.742
+      ],
+      "pass": true
+    },
+    "S3": {
+      "hypothesis": "H5.3",
+      "a": "structured_budget",
+      "b": "long_context",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.07630042813932958,
+      "ci": [
+        0.055573085289480496,
+        0.09805560977905874
+      ],
+      "pass": true
+    },
+    "V1": {
+      "hypothesis": "value",
+      "a": "structured",
+      "b": "none",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.17000710272106428,
+      "ci": [
+        0.15374164698896442,
+        0.18731272174124425
+      ],
+      "pass": true
+    },
+    "V2": {
+      "hypothesis": "value",
+      "a": "structured",
+      "b": "bm25",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.08409824873176425,
+      "ci": [
+        0.07298369988394586,
+        0.09605668181904407
+      ],
+      "pass": true
+    },
+    "V3": {
+      "hypothesis": "value",
+      "a": "structured",
+      "b": "full_history",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.011778846767773967,
+      "ci": [
+        0.007005923065066888,
+        0.017146361427757217
+      ],
+      "pass": true
+    },
+    "V4": {
+      "hypothesis": "value",
+      "a": "structured",
+      "b": "success_only",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.00208106743882673,
+      "ci": [
+        -0.001259645773219466,
+        0.006147734599965264
+      ],
+      "pass": false
+    },
+    "V5": {
+      "hypothesis": "transfer",
+      "a": "structured",
+      "b": "none",
+      "metric": "gain",
+      "subset": "new_arch",
+      "rule": "gt0",
+      "mean": 0.15275127352090467,
+      "ci": [
+        0.1316125435776271,
+        0.17512662556099495
+      ],
+      "pass": true
+    },
+    "A1": {
+      "hypothesis": "ablation",
+      "a": "structured",
+      "b": "no_conditions",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.009653101409326433,
+      "ci": [
+        0.004940101794471325,
+        0.01476589668229469
+      ],
+      "pass": true
+    },
+    "A2": {
+      "hypothesis": "ablation",
+      "a": "structured",
+      "b": "no_mechanism",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.0025379277198335003,
+      "ci": [
+        0.0016048581829177949,
+        0.003695272231738686
+      ],
+      "pass": true
+    },
+    "A3": {
+      "hypothesis": "ablation",
+      "a": "structured",
+      "b": "no_counterexamples",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": 0.01252528443042349,
+      "ci": [
+        0.006463033517239392,
+        0.01911377052060674
+      ],
+      "pass": true
+    },
+    "A4": {
+      "hypothesis": "ablation",
+      "a": "structured",
+      "b": "no_verification",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": -0.0010871328106126915,
+      "ci": [
+        -0.0015546573054263599,
+        -0.0006976415014432829
+      ],
+      "pass": false
+    },
+    "A5": {
+      "hypothesis": "ablation",
+      "a": "structured",
+      "b": "no_uncertainty",
+      "metric": "gain",
+      "subset": "all",
+      "rule": "gt0",
+      "mean": -0.0013490724428177898,
+      "ci": [
+        -0.005373566666749041,
+        0.0019689014884246444
+      ],
+      "pass": false
+    }
+  },
+  "policy_means": {
+    "none": {
+      "gain": 0.7245545309406424,
+      "repeat_failures": 0.9486666666666667,
+      "repeat_failures_family": 2.9133333333333336,
+      "misapply": 0.0,
+      "probes": 0.0,
+      "failures": 2.9506666666666663
+    },
+    "full_history": {
+      "gain": 0.8827827868939327,
+      "repeat_failures": 0.7043333333333334,
+      "repeat_failures_family": 2.3043333333333336,
+      "misapply": 2.030666666666667,
+      "probes": 0.0,
+      "failures": 2.5956666666666663
+    },
+    "bm25": {
+      "gain": 0.8104633849299424,
+      "repeat_failures": 0.45466666666666666,
+      "repeat_failures_family": 1.4576666666666667,
+      "misapply": 0.611,
+      "probes": 0.0,
+      "failures": 1.6063333333333332
+    },
+    "success_only": {
+      "gain": 0.89248056622288,
+      "repeat_failures": 0.5923333333333334,
+      "repeat_failures_family": 1.9793333333333332,
+      "misapply": 2.2863333333333333,
+      "probes": 0.0,
+      "failures": 2.273
+    },
+    "structured": {
+      "gain": 0.8945616336617066,
+      "repeat_failures": 0.5293333333333333,
+      "repeat_failures_family": 1.7993333333333332,
+      "misapply": 1.301,
+      "probes": 0.05033333333333333,
+      "failures": 2.0753333333333335
+    },
+    "no_conditions": {
+      "gain": 0.8849085322523803,
+      "repeat_failures": 0.672,
+      "repeat_failures_family": 2.2153333333333336,
+      "misapply": 2.0043333333333333,
+      "probes": 0.0,
+      "failures": 2.5006666666666666
+    },
+    "no_mechanism": {
+      "gain": 0.8920237059418732,
+      "repeat_failures": 0.5723333333333334,
+      "repeat_failures_family": 1.936,
+      "misapply": 1.3356666666666668,
+      "probes": 0.05366666666666666,
+      "failures": 2.2386666666666666
+    },
+    "no_counterexamples": {
+      "gain": 0.8820363492312833,
+      "repeat_failures": 0.478,
+      "repeat_failures_family": 1.5946666666666667,
+      "misapply": 2.19,
+      "probes": 0.0,
+      "failures": 1.878
+    },
+    "no_verification": {
+      "gain": 0.8956487664723194,
+      "repeat_failures": 0.5353333333333333,
+      "repeat_failures_family": 1.8213333333333332,
+      "misapply": 1.305,
+      "probes": 0.0,
+      "failures": 2.101
+    },
+    "no_uncertainty": {
+      "gain": 0.8959107061045245,
+      "repeat_failures": 0.51,
+      "repeat_failures_family": 1.729,
+      "misapply": 1.884,
+      "probes": 0.0,
+      "failures": 2.022
+    },
+    "no_verif_no_cx": {
+      "gain": 0.8820363492312833,
+      "repeat_failures": 0.478,
+      "repeat_failures_family": 1.5946666666666667,
+      "misapply": 2.19,
+      "probes": 0.0,
+      "failures": 1.878
+    },
+    "structured_budget": {
+      "gain": 0.8016234468645961,
+      "repeat_failures": 0.799,
+      "repeat_failures_family": 2.4396666666666667,
+      "misapply": 1.054,
+      "probes": 0.028333333333333332,
+      "failures": 2.5283333333333333
+    },
+    "long_context": {
+      "gain": 0.7253230187252665,
+      "repeat_failures": 0.499,
+      "repeat_failures_family": 1.6936666666666667,
+      "misapply": 1.759,
+      "probes": 0.0,
+      "failures": 1.8923333333333332
+    }
+  },
+  "worlds": 500
+}

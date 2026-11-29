@@ -1,0 +1,6 @@
+GPU-4a0036d6-e688-1855-305d-d79937ae735c (NVIDIA RTX A2000 Laptop GPU): 28 curves -> docs/phase3/data/profiles-dev/GPU-4a0036d6-e688-1855-305d-d79937ae735c.profile.json
+GPU-50906442-4da9-44a7-4825-4f4f88288a00 (NVIDIA GeForce RTX 3070 Ti): 26 curves -> docs/phase3/data/profiles-dev/GPU-50906442-4da9-44a7-4825-4f4f88288a00.profile.json
+
+real	1m16.211s
+user	1m2.265s
+sys	0m4.916s

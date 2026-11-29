@@ -1,0 +1,2024 @@
+{
+ "audit": [
+  {
+   "actor": "runtime",
+   "evidence_ids": [
+    "ev-f6599c58e61c"
+   ],
+   "new": "supported",
+   "old": "proposed",
+   "reason": "paired test accepted (+67.30%)",
+   "target": "hyp-h-enable-tf32",
+   "target_type": "node",
+   "ts": 1795817573.4614532
+  },
+  {
+   "actor": "runtime",
+   "evidence_ids": [
+    "ev-9ae99db31473"
+   ],
+   "new": "supported",
+   "old": "proposed",
+   "reason": "paired test accepted (+32.60%)",
+   "target": "hyp-h-fp16-matmul",
+   "target_type": "node",
+   "ts": 1795819845.89087
+  },
+  {
+   "actor": "runtime",
+   "evidence_ids": [
+    "ev-c1881065c136"
+   ],
+   "new": "supported",
+   "old": "proposed",
+   "reason": "paired test accepted (+6.99%)",
+   "target": "hyp-h-drop-output-fp32-cast",
+   "target_type": "node",
+   "ts": 1795820447.5077353
+  },
+  {
+   "actor": "runtime",
+   "evidence_ids": [
+    "ev-1b2f4e3a907e"
+   ],
+   "new": "inconclusive",
+   "old": "proposed",
+   "reason": "no decisive measurement",
+   "target": "hyp-h-fp16-accum",
+   "target_type": "node",
+   "ts": 1795820637.8689797
+  },
+  {
+   "actor": "runtime",
+   "evidence_ids": [
+    "ev-7c97a8ccf459"
+   ],
+   "new": "refuted",
+   "old": "proposed",
+   "reason": "paired CI upper -15.05% below the minimum 3.0%",
+   "target": "hyp-h-triton-fp16-accum-fp32-promote",
+   "target_type": "node",
+   "ts": 1795821441.7546237
+  }
+ ],
+ "edges": [
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-073eed90d14a",
+   "edge_id": "e-ae917bdf312d",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-accum",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-0ff46ddf9ed4",
+   "edge_id": "e-beba2d96d1b9",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-triton-fp16-accum-fp32-promote",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-17858458d15b",
+   "edge_id": "e-17897d85f7b4",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-matmul",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-30369857f9dc",
+   "edge_id": "e-7ef476edfa85",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-accum",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-34ae28b5b39f",
+   "edge_id": "e-178dd8648d29",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-matmul",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-385248bd9450",
+   "edge_id": "e-ae00976721aa",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-matmul",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-5bc7f017e9a4",
+   "edge_id": "e-95f7bbba59be",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-accum",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-5df4db657116",
+   "edge_id": "e-4efef6c94128",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-triton-fp16-accum-fp32-promote",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-841a0733fa51",
+   "edge_id": "e-a552d95e5a54",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-enable-tf32",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-8e1514ecb8af",
+   "edge_id": "e-ed8db78117ed",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-drop-output-fp32-cast",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-9003353489a6",
+   "edge_id": "e-3a231be3f35f",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-enable-tf32",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-c0806fa860b7",
+   "edge_id": "e-3051ef8eaef5",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-drop-output-fp32-cast",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-d5a3dd4dce6f",
+   "edge_id": "e-e8832e06f4fd",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-triton-fp16-accum-fp32-promote",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-e50738dc8706",
+   "edge_id": "e-3a707580ce3d",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-accum",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-f6c2bbc4a7d2",
+   "edge_id": "e-1602ad995352",
+   "evidence_ids": [],
+   "rel": "competes_with",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-drop-output-fp32-cast",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it3"
+   },
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-drop-output-fp32-cast",
+   "edge_id": "e-b97d49522a06",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "int-82ed2e36c8f0",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-drop-output-fp32-cast",
+   "edge_id": "e-d37a7d48f280",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-7a19ad56b2d9",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it1"
+   },
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-enable-tf32",
+   "edge_id": "e-e103e85c59c9",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "int-551c8ce8b559",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-enable-tf32",
+   "edge_id": "e-603cbbfe7338",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-e637d4a5210d",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it4"
+   },
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-fp16-accum",
+   "edge_id": "e-93dcb9c8e984",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "int-82ed2e36c8f0",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-fp16-accum",
+   "edge_id": "e-6df319b75ffe",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-6bd065e55bd3",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it2"
+   },
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-fp16-matmul",
+   "edge_id": "e-292eb9b4a752",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "int-82ed2e36c8f0",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-fp16-matmul",
+   "edge_id": "e-8a777166624f",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-85adb558e89a",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it5"
+   },
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-triton-fp16-accum-fp32-promote",
+   "edge_id": "e-f83c6b495d10",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "int-a66a8901928e",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "hyp-h-triton-fp16-accum-fp32-promote",
+   "edge_id": "e-fb968b6c5e91",
+   "evidence_ids": [],
+   "rel": "tests",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-480ba35304d8",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-0747276ba167",
+   "evidence_ids": [],
+   "rel": "explains",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-enable-tf32",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-d37bb343b3b1",
+   "evidence_ids": [],
+   "rel": "targets",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "int-551c8ce8b559",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-82812ec440c5",
+   "evidence_ids": [],
+   "rel": "explains",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-matmul",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-ac5493c1c942",
+   "evidence_ids": [],
+   "rel": "targets",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "int-82ed2e36c8f0",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-372022d7658c",
+   "evidence_ids": [],
+   "rel": "targets",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "int-82ed2e36c8f0",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-77a4bf5f6a74",
+   "evidence_ids": [],
+   "rel": "explains",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-fp16-accum",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-816a4b66b7bc",
+   "evidence_ids": [],
+   "rel": "targets",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "int-a66a8901928e",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-3fcfcce37d8d",
+   "edge_id": "e-bb8f3637de64",
+   "evidence_ids": [],
+   "rel": "explains",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-triton-fp16-accum-fp32-promote",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-5a7ac5a67b16",
+   "edge_id": "e-b7f2a7a37c96",
+   "evidence_ids": [],
+   "rel": "targets",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "int-82ed2e36c8f0",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "mec-5a7ac5a67b16",
+   "edge_id": "e-d5f9e4b84fd9",
+   "evidence_ids": [],
+   "rel": "explains",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "src": "hyp-h-drop-output-fp32-cast",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "obs-61b4e486e7c0",
+   "edge_id": "e-2b8562e36a8c",
+   "evidence_ids": [],
+   "rel": "produced",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-480ba35304d8",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "obs-85a384ba717e",
+   "edge_id": "e-5e414d6a32c9",
+   "evidence_ids": [],
+   "rel": "produced",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-6bd065e55bd3",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "obs-9964dd412944",
+   "edge_id": "e-6b132b001824",
+   "evidence_ids": [],
+   "rel": "produced",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-85adb558e89a",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "obs-dfd5deeb3e14",
+   "edge_id": "e-d7eb9a2f5b91",
+   "evidence_ids": [],
+   "rel": "produced",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-7a19ad56b2d9",
+   "status": "supported"
+  },
+  {
+   "attrs": {},
+   "causal": false,
+   "confidence": null,
+   "dst": "obs-e4fa4bd8ae32",
+   "edge_id": "e-c0f67d5007c7",
+   "evidence_ids": [],
+   "rel": "produced",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "src": "exp-e637d4a5210d",
+   "status": "supported"
+  }
+ ],
+ "evidence": [
+  {
+   "created_at": 1795820637.8688533,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [
+     "int-82ed2e36c8f0"
+    ],
+    "isolated": true,
+    "metrics": [
+     "objective"
+    ],
+    "notes": "candidate vs current best (frozen benchmark)"
+   },
+   "evidence_id": "ev-1b2f4e3a907e",
+   "experiment_ids": [],
+   "kind": "observational",
+   "result": {
+    "acceptable": null,
+    "ci": null,
+    "constraints_passed": null,
+    "improvement_pct": null,
+    "significant": null,
+    "valid": null,
+    "verdict": null
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "runtime"
+  },
+  {
+   "created_at": 1795821441.7544968,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [
+     "int-a66a8901928e"
+    ],
+    "isolated": true,
+    "metrics": [
+     "seconds_per_step"
+    ],
+    "notes": "candidate vs current best (frozen benchmark)"
+   },
+   "evidence_id": "ev-7c97a8ccf459",
+   "experiment_ids": [
+    "torch-gpu-p4real-20261127-170903-936b-it5-r0",
+    "torch-gpu-p4real-20261127-170903-936b-it5-r0-L4-p0-ref"
+   ],
+   "kind": "paired",
+   "result": {
+    "acceptable": false,
+    "ci": [
+     -19.245760312477916,
+     -15.049107233891046
+    ],
+    "constraints_passed": true,
+    "improvement_pct": -17.14743377318448,
+    "significant": false,
+    "valid": true,
+    "verdict": "futile"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "runtime"
+  },
+  {
+   "created_at": 1795819845.8907557,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [
+     "int-82ed2e36c8f0"
+    ],
+    "isolated": true,
+    "metrics": [
+     "seconds_per_step"
+    ],
+    "notes": "candidate vs current best (frozen benchmark)"
+   },
+   "evidence_id": "ev-9ae99db31473",
+   "experiment_ids": [
+    "torch-gpu-p4real-20261127-170903-936b-it2-r0",
+    "torch-gpu-p4real-20261127-170903-936b-it2-r0-L4-p0-ref"
+   ],
+   "kind": "paired",
+   "result": {
+    "acceptable": true,
+    "ci": [
+     30.502880374716934,
+     34.69953345330381
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 32.60120691401037,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "runtime"
+  },
+  {
+   "created_at": 1795820447.5076072,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [
+     "int-82ed2e36c8f0"
+    ],
+    "isolated": true,
+    "metrics": [
+     "seconds_per_step"
+    ],
+    "notes": "candidate vs current best (frozen benchmark)"
+   },
+   "evidence_id": "ev-c1881065c136",
+   "experiment_ids": [
+    "torch-gpu-p4real-20261127-170903-936b-it3-r0",
+    "torch-gpu-p4real-20261127-170903-936b-it3-r0-L4-p0-ref"
+   ],
+   "kind": "paired",
+   "result": {
+    "acceptable": true,
+    "ci": [
+     4.887680959395163,
+     9.084334037982035
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 6.986007498688599,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "runtime"
+  },
+  {
+   "created_at": 1795817573.4613185,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [
+     "int-551c8ce8b559"
+    ],
+    "isolated": true,
+    "metrics": [
+     "seconds_per_step"
+    ],
+    "notes": "candidate vs current best (frozen benchmark)"
+   },
+   "evidence_id": "ev-f6599c58e61c",
+   "experiment_ids": [
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p0-ref",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p1-cand",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p1-ref",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p2-cand",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p2-ref",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p3-cand",
+    "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p3-ref"
+   ],
+   "kind": "paired",
+   "result": {
+    "acceptable": true,
+    "ci": [
+     66.25172494580472,
+     68.35005148509815
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 67.30088821545144,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "runtime"
+  },
+  {
+   "created_at": 1795820637.8676617,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [],
+    "isolated": true,
+    "metrics": [],
+    "notes": ""
+   },
+   "evidence_id": "ev-hw-6e931f4e38a9",
+   "experiment_ids": [],
+   "kind": "prediction",
+   "result": {
+    "changes": {},
+    "error": "candidate changes no modelled workload parameter"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "model"
+  },
+  {
+   "created_at": 1795820892.5107424,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [],
+    "isolated": true,
+    "metrics": [],
+    "notes": ""
+   },
+   "evidence_id": "ev-hw-71cd9878dfc6",
+   "experiment_ids": [],
+   "kind": "prediction",
+   "result": {
+    "baseline_s": 0.007476021057955677,
+    "bottleneck": "compute",
+    "candidate_bottleneck": "compute",
+    "candidate_s": 0.007476021057955677,
+    "changes": {
+     "tf32": false
+    },
+    "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "high": 22.476504899725924,
+    "low": -28.993152167163405,
+    "mean": 0.0,
+    "model_version": "hwm-3.1",
+    "ood": false,
+    "recommended": "measure at full fidelity (interval straddles the minimum)",
+    "sd": 15.0
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "model"
+  },
+  {
+   "created_at": 1795817429.011692,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [],
+    "isolated": true,
+    "metrics": [],
+    "notes": ""
+   },
+   "evidence_id": "ev-hw-8f828ad6d843",
+   "experiment_ids": [],
+   "kind": "prediction",
+   "result": {
+    "baseline_s": 0.03462632460768327,
+    "bottleneck": "compute",
+    "candidate_bottleneck": "compute",
+    "candidate_s": 0.01162216404453223,
+    "changes": {
+     "tf32": true
+    },
+    "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "high": 73.97960113962098,
+    "low": 56.70405126464312,
+    "mean": 66.43546730352844,
+    "model_version": "hwm-3.1",
+    "ood": false,
+    "recommended": "measure at full fidelity to confirm (predicted to pass the minimum)",
+    "sd": 5.0346799044707335
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "model"
+  },
+  {
+   "created_at": 1795817620.8508842,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [],
+    "isolated": true,
+    "metrics": [],
+    "notes": ""
+   },
+   "evidence_id": "ev-hw-afde321c6052",
+   "experiment_ids": [],
+   "kind": "prediction",
+   "result": {
+    "baseline_s": 0.01162216404453223,
+    "bottleneck": "compute",
+    "candidate_bottleneck": "compute",
+    "candidate_s": 0.007476021057955677,
+    "changes": {
+     "dtype": "float16"
+    },
+    "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "high": 50.13258463438775,
+    "low": 17.024444136332264,
+    "mean": 35.67444901560437,
+    "model_version": "hwm-3.1",
+    "ood": false,
+    "recommended": "measure at full fidelity to confirm (predicted to pass the minimum)",
+    "sd": 9.648832647659345
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "model"
+  },
+  {
+   "created_at": 1795820080.8435144,
+   "design": {
+    "blocks": null,
+    "confounders": [],
+    "interventions": [],
+    "isolated": true,
+    "metrics": [],
+    "notes": ""
+   },
+   "evidence_id": "ev-hw-e2cb8beda173",
+   "experiment_ids": [],
+   "kind": "prediction",
+   "result": {
+    "changes": {},
+    "error": "candidate changes no modelled workload parameter"
+   },
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "model"
+  }
+ ],
+ "nodes": [
+  {
+   "attrs": {
+    "experiment_ids": [
+     "torch-gpu-p4real-20261127-170903-936b-it5-r0",
+     "torch-gpu-p4real-20261127-170903-936b-it5-r0-L4-p0-ref"
+    ]
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "experiment",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it5",
+   "node_id": "exp-480ba35304d8",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "experiment_ids": []
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "experiment",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it4",
+   "node_id": "exp-6bd065e55bd3",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "experiment_ids": [
+     "torch-gpu-p4real-20261127-170903-936b-it3-r0",
+     "torch-gpu-p4real-20261127-170903-936b-it3-r0-L4-p0-ref"
+    ]
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "experiment",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it3",
+   "node_id": "exp-7a19ad56b2d9",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "experiment_ids": [
+     "torch-gpu-p4real-20261127-170903-936b-it2-r0",
+     "torch-gpu-p4real-20261127-170903-936b-it2-r0-L4-p0-ref"
+    ]
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "experiment",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it2",
+   "node_id": "exp-85adb558e89a",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "experiment_ids": [
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p0-ref",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p1-cand",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p1-ref",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p2-cand",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p2-ref",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p3-cand",
+     "torch-gpu-p4real-20261127-170903-936b-it1-r0-L4-p3-ref"
+    ]
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "experiment",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it1",
+   "node_id": "exp-e637d4a5210d",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "If the installed PyTorch build does not expose torch.backends.cuda.matmul.allow_fp16_accumulation, the compute change cannot be activated through that flag alone.",
+   "node_id": "hyp-073eed90d14a",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Remaining memory-bound input casting (`x.to(float16)`, `w.to(float16)`) and L2/shared-memory tile traffic (memory mechanism, 9.94% hardware-model share) could bound overall speedup if compute time drops significantly.",
+   "node_id": "hyp-0ff46ddf9ed4",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "FP32-to-FP16 input casting and FP16-to-FP32 output casting memory traffic could shift the bottleneck toward memory bandwidth and diminish the expected compute speedup.",
+   "node_id": "hyp-17858458d15b",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Laptop GPU power-cap (TGP) or thermal throttling on the NVIDIA RTX A2000 Laptop GPU (suggested by periodic ~8.4-8.6 ms spikes in best_metrics.seconds_per_step_samples vs ~6.3 ms steady state) may limit the realized speedup even when FP16 Tensor Core peak throughput doubles.",
+   "node_id": "hyp-30369857f9dc",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Output rounding in FP16 could violate max_rel_error <= 0.002 even if Tensor Core throughput improves, in which case a follow-up hypothesis would need FP16 inputs with FP32 output accumulation.",
+   "node_id": "hyp-34ae28b5b39f",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Per-step host overhead (such as repeatedly reading rl_candidate.json in kernel.forward if uncached) or kernel launch overhead could become a larger fraction of seconds_per_step once matmul compute time drops.",
+   "node_id": "hyp-385248bd9450",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Memory-bound cast kernels (x.to(float16), w.to(float16), and .float()) may represent a larger share of step time (~20%, extrapolating from iteration 3's +6.99% paired gain from removing one of the three casts) than the hardware model's 9.94% memory prior, bounding the speedup achievable by compute-only optimization.",
+   "node_id": "hyp-5bc7f017e9a4",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Eliminating the separate FP16->FP32 `.float()` output cast via the fused FP32 epilogue (memory mechanism, ~6.99% paired in ev-c1881065c136) could explain a modest speedup even if the Triton GEMM loop only matches cuBLAS HMMA.F32 compute throughput.",
+   "node_id": "hyp-5df4db657116",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Memory traffic from reading/writing 4096x4096 tensors could limit speedup if memory bandwidth rather than SM compute dominates effective GEMM time.",
+   "node_id": "hyp-841a0733fa51",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Per-step host overhead in `kernel.forward` (`config()` doing `os.path.exists`, `open`, and `json.load` on every call after `s.record()` on an idle GPU stream) contributes additional latency via the `launch` mechanism, which is left unchanged in this iteration for clean attribution.",
+   "node_id": "hyp-8e1514ecb8af",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Per-call host and launch overhead in kernel.forward (including reading rl_candidate.json from disk and setting torch.backends.cuda.matmul.allow_tf32 on every invocation) could limit observed speedup.",
+   "node_id": "hyp-9003353489a6",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Compute remains the dominant bottleneck (~89.4% share in the hardware model prior), and GPU boost-clock/power-limit variation on the RTX A2000 Laptop GPU (as seen in the ~8.5 ms tail samples of best_metrics) can shift measured step time independently of memory traffic.",
+   "node_id": "hyp-c0806fa860b7",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "Laptop GPU TGP/thermal power limits on the RTX A2000 may throttle SM clocks under HMMA.F16, preventing the theoretical 2x Tensor Core throughput gain from materializing end-to-end.",
+   "node_id": "hyp-d5a3dd4dce6f",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "FP16 inner accumulation over K=4096 may increase max_rel_error above the 0.002 ceiling, creating a speed-vs-accuracy constraint conflict that prevents accepting pure FP16 accumulation.",
+   "node_id": "hyp-e50738dc8706",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "hypothesis",
+   "label": "The remaining gap above pure FP16 Tensor Core GEMM time may be dominated by the two input casts (`x.to(float16)` and `w.to(float16)`, ~1.12 ms combined) rather than the single output cast (~0.56 ms), limiting the standalone output-cast removal to ~7-9%.",
+   "node_id": "hyp-f6c2bbc4a7d2",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "hw_prediction": {
+     "changes": {},
+     "error": "candidate changes no modelled workload parameter"
+    },
+    "hw_prediction_evidence": "ev-hw-e2cb8beda173",
+    "hypothesis_id": "h-drop-output-fp32-cast",
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it3"
+   },
+   "confidence": null,
+   "evidence_ids": [
+    "ev-c1881065c136"
+   ],
+   "kind": "hypothesis",
+   "label": "Edit kernel.py line 22 to remove the trailing `.float()` cast in `forward(x, w)`, changing `return (x.to(dtype) @ w.to(dtype)).float()` to `return x.to(dtype) @ w.to(dtype)`. Keep rl_candidate.json unchanged at `{\"dtype\": \"float16\", \"tf32\": true}` (already measured in iteration 2 under the previous commit scope) and make no other code changes so the effect is cleanly attributable solely to eliminating the output FP16->FP32 memory cast kernel and its 64 MiB FP32 allocation.",
+   "node_id": "hyp-h-drop-output-fp32-cast",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "hw_check": {
+     "error_pct_points": 0.8654209119229961,
+     "inside": true,
+     "interval": [
+      56.70405126464312,
+      73.97960113962098
+     ],
+     "measured_pct": 67.30088821545144,
+     "predicted_pct": 66.43546730352844
+    },
+    "hw_prediction": {
+     "baseline_s": 0.03462632460768327,
+     "bottleneck": "compute",
+     "candidate_bottleneck": "compute",
+     "candidate_s": 0.01162216404453223,
+     "changes": {
+      "tf32": true
+     },
+     "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+     "high": 73.97960113962098,
+     "low": 56.70405126464312,
+     "mean": 66.43546730352844,
+     "model_version": "hwm-3.1",
+     "ood": false,
+     "recommended": "measure at full fidelity to confirm (predicted to pass the minimum)",
+     "sd": 5.0346799044707335
+    },
+    "hw_prediction_evidence": "ev-hw-8f828ad6d843",
+    "hypothesis_id": "h-enable-tf32",
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it1"
+   },
+   "confidence": null,
+   "evidence_ids": [
+    "ev-f6599c58e61c"
+   ],
+   "kind": "hypothesis",
+   "label": "Enable TF32 matrix multiplication (tf32=true) while keeping dtype='float32' by writing rl_candidate.json with {\"dtype\": \"float32\", \"tf32\": true}. Keep kernel.py unchanged so the measured effect is cleanly attributable solely to enabling TF32 Tensor Core matmul without introducing dtype casting overhead or additional code changes.",
+   "node_id": "hyp-h-enable-tf32",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "hw_prediction": {
+     "changes": {},
+     "error": "candidate changes no modelled workload parameter"
+    },
+    "hw_prediction_evidence": "ev-hw-6e931f4e38a9",
+    "hypothesis_id": "h-fp16-accum",
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it4"
+   },
+   "confidence": null,
+   "evidence_ids": [
+    "ev-1b2f4e3a907e"
+   ],
+   "kind": "hypothesis",
+   "label": "Keep rl_candidate.json unchanged at {\"dtype\": \"float16\", \"tf32\": true} and preserve the float32 output contract of kernel.forward (retain the trailing .float() cast). In kernel.py, enable FP16 Tensor Core accumulation when dtype is float16 by setting torch.backends.cuda.matmul.allow_fp16_accumulation = True (and setting it to False when dtype != 'float16' to avoid side effects across dtypes). Make no other changes (do not remove .float(), do not alter caching/I/O or input casts) so any measured speedup and accuracy change is cleanly attributable solely to switching FP16 matmul accumulation from FP32 to FP16. Note: workspace read and shell tools were canceled by runtime permissions in this turn, so kernel.py and the installed PyTorch version could not be inspected directly; the implementer must verify kernel.py structure and hasattr(torch.backends.cuda.matmul, 'allow_fp16_accumulation') before applying the edit (if that PyTorch flag is absent in the installed build, report the incompatibility or test CUBLAS_COMPUTE_16F directly via cuBLAS without altering the float32 output contract).",
+   "node_id": "hyp-h-fp16-accum",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "llm",
+   "status": "inconclusive"
+  },
+  {
+   "attrs": {
+    "hw_check": {
+     "error_pct_points": -3.0732421015939977,
+     "inside": true,
+     "interval": [
+      17.024444136332264,
+      50.13258463438775
+     ],
+     "measured_pct": 32.60120691401037,
+     "predicted_pct": 35.67444901560437
+    },
+    "hw_prediction": {
+     "baseline_s": 0.01162216404453223,
+     "bottleneck": "compute",
+     "candidate_bottleneck": "compute",
+     "candidate_s": 0.007476021057955677,
+     "changes": {
+      "dtype": "float16"
+     },
+     "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+     "high": 50.13258463438775,
+     "low": 17.024444136332264,
+     "mean": 35.67444901560437,
+     "model_version": "hwm-3.1",
+     "ood": false,
+     "recommended": "measure at full fidelity to confirm (predicted to pass the minimum)",
+     "sd": 9.648832647659345
+    },
+    "hw_prediction_evidence": "ev-hw-afde321c6052",
+    "hypothesis_id": "h-fp16-matmul",
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it2"
+   },
+   "confidence": null,
+   "evidence_ids": [
+    "ev-9ae99db31473"
+   ],
+   "kind": "hypothesis",
+   "label": "Update rl_candidate.json to set dtype='float16' while keeping tf32=true (tunable_params: {\"dtype\": \"float16\", \"tf32\": true}) and leave kernel.py unchanged. Changing only dtype isolates the effect of switching from TF32 (float32) to FP16 Tensor Core matmul without confounding code edits. FP16 is chosen over bfloat16 first because its 10-bit mantissa (vs. 7-bit for bfloat16) gives a better chance of staying within max_rel_error <= 0.002. Note: workspace read/shell tools were canceled in this turn, so kernel.py was not inspected directly; restricting this iteration strictly to the declared tunable_params in rl_candidate.json avoids unverified code edits.",
+   "node_id": "hyp-h-fp16-matmul",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "d988df64760c5bbce93040b919a4dcbcfabac769",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "status": "supported"
+  },
+  {
+   "attrs": {
+    "hw_check": {
+     "error_pct_points": -17.14743377318448,
+     "inside": true,
+     "interval": [
+      -28.993152167163405,
+      22.476504899725924
+     ],
+     "measured_pct": -17.14743377318448,
+     "predicted_pct": 0.0
+    },
+    "hw_prediction": {
+     "baseline_s": 0.007476021057955677,
+     "bottleneck": "compute",
+     "candidate_bottleneck": "compute",
+     "candidate_s": 0.007476021057955677,
+     "changes": {
+      "tf32": false
+     },
+     "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+     "high": 22.476504899725924,
+     "low": -28.993152167163405,
+     "mean": 0.0,
+     "model_version": "hwm-3.1",
+     "ood": false,
+     "recommended": "measure at full fidelity (interval straddles the minimum)",
+     "sd": 15.0
+    },
+    "hw_prediction_evidence": "ev-hw-71cd9878dfc6",
+    "hypothesis_id": "h-triton-fp16-accum-fp32-promote",
+    "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it5"
+   },
+   "confidence": null,
+   "evidence_ids": [
+    "ev-7c97a8ccf459"
+   ],
+   "kind": "hypothesis",
+   "label": "Update rl_candidate.json to {\"dtype\": \"float16\", \"tf32\": false} (turning off the unused global allow_tf32 flag carried over from iteration 1's float32 TF32 run, which has no effect on FP16 matmul and gives an untried tunable_params intervention distinct from iteration 3's ev-c1881065c136). In kernel.py, when dtype is torch.float16, replace `(x.to(dtype) @ w.to(dtype)).float()` with a custom Triton GEMM kernel on contiguous FP16 inputs (`x.to(torch.float16)`, `w.to(torch.float16)`) that executes full-rate FP16-accumulated Tensor Core matmul (`tl.dot(..., out_dtype=tl.float16)`) over small K-chunks (e.g., 1-4 tiles of BLOCK_K=32 or 64) and periodically promotes each partial FP16 tile into an FP32 register accumulator (`acc_fp32 += acc_fp16.to(tl.float32)`), then stores the final output directly as a torch.float32 tensor from the epilogue. Keep the float32 output contract strictly intact, keep the standard PyTorch path for non-float16 dtypes, and do not cache input tensors or outputs across forward() calls. (If the Engineer verifies that `triton` is unavailable in the configured Python environment, fall back to PyTorch `torch.backends.cuda.matmul.allow_fp16_accumulation = True` with split-K FP32 summation only as needed to satisfy max_rel_error <= 2e-3 while preserving float32 output.)",
+   "node_id": "hyp-h-triton-fp16-accum-fp32-promote",
+   "scope": {
+    "device_profile": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+    "extra": {},
+    "model_hash": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+    "workload_signature": "b9aa23064def7be9"
+   },
+   "source": "llm",
+   "status": "refuted"
+  },
+  {
+   "attrs": {
+    "key": "params:{\"dtype\": \"float32\", \"tf32\": true}",
+    "params": {
+     "dtype": "float32",
+     "tf32": true
+    }
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "intervention",
+   "label": "dtype=float32, tf32=True",
+   "node_id": "int-551c8ce8b559",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "key": "params:{\"dtype\": \"float16\", \"tf32\": true}",
+    "params": {
+     "dtype": "float16",
+     "tf32": true
+    }
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "intervention",
+   "label": "dtype=float16, tf32=True",
+   "node_id": "int-82ed2e36c8f0",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "key": "params:{\"dtype\": \"float16\", \"tf32\": false}",
+    "params": {
+     "dtype": "float16",
+     "tf32": false
+    }
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "intervention",
+   "label": "dtype=float16, tf32=False",
+   "node_id": "int-a66a8901928e",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "mechanism",
+   "label": "compute",
+   "node_id": "mec-3fcfcce37d8d",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {},
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "mechanism",
+   "label": "memory",
+   "node_id": "mec-5a7ac5a67b16",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "acceptable": false,
+    "ci": [
+     -19.245760312477916,
+     -15.049107233891046
+    ],
+    "constraints_passed": true,
+    "improvement_pct": -17.14743377318448,
+    "significant": false,
+    "valid": true,
+    "verdict": "futile"
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "observation",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it5: -17.14743377318448",
+   "node_id": "obs-61b4e486e7c0",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "acceptable": null,
+    "ci": null,
+    "constraints_passed": null,
+    "improvement_pct": null,
+    "significant": null,
+    "valid": null,
+    "verdict": null
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "observation",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it4: None",
+   "node_id": "obs-85a384ba717e",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "acceptable": true,
+    "ci": [
+     30.502880374716934,
+     34.69953345330381
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 32.60120691401037,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "observation",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it2: 32.60120691401037",
+   "node_id": "obs-9964dd412944",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "acceptable": true,
+    "ci": [
+     4.887680959395163,
+     9.084334037982035
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 6.986007498688599,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "observation",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it3: 6.986007498688599",
+   "node_id": "obs-dfd5deeb3e14",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  },
+  {
+   "attrs": {
+    "acceptable": true,
+    "ci": [
+     66.25172494580472,
+     68.35005148509815
+    ],
+    "constraints_passed": true,
+    "improvement_pct": 67.30088821545144,
+    "significant": true,
+    "valid": true,
+    "verdict": "accept"
+   },
+   "confidence": null,
+   "evidence_ids": [],
+   "kind": "observation",
+   "label": "torch-gpu-p4real-20261127-170903-936b-it1: 67.30088821545144",
+   "node_id": "obs-e4fa4bd8ae32",
+   "scope": {
+    "device_profile": null,
+    "extra": {},
+    "model_hash": null,
+    "workload_signature": null
+   },
+   "source": "runtime",
+   "status": "proposed"
+  }
+ ],
+ "schema_version": "hg-4.0",
+ "versions": [
+  {
+   "commit": "7abae6eed738d6ece461fde5f0f1b045ad65c235",
+   "interventions": [
+    "int-82ed2e36c8f0"
+   ],
+   "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it2",
+   "measured": {
+    "graph_status": "supported",
+    "improvement_pct": 32.60120691401037
+   },
+   "params": {
+    "dtype": "float16",
+    "tf32": true
+   },
+   "parents": [
+    "d988df64760c5bbce93040b919a4dcbcfabac769"
+   ],
+   "requires_retest": false,
+   "status": "accepted"
+  },
+  {
+   "commit": "a41e27a8ef2e6f55f65027fabd30bbc073b92117",
+   "interventions": [
+    "int-82ed2e36c8f0"
+   ],
+   "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it3",
+   "measured": {
+    "graph_status": "supported",
+    "improvement_pct": 6.986007498688599
+   },
+   "params": {
+    "dtype": "float16",
+    "tf32": true
+   },
+   "parents": [
+    "7abae6eed738d6ece461fde5f0f1b045ad65c235"
+   ],
+   "requires_retest": false,
+   "status": "rejected"
+  },
+  {
+   "commit": "d988df64760c5bbce93040b919a4dcbcfabac769",
+   "interventions": [
+    "int-551c8ce8b559"
+   ],
+   "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it1",
+   "measured": {
+    "graph_status": "supported",
+    "improvement_pct": 67.30088821545144
+   },
+   "params": {
+    "dtype": "float32",
+    "tf32": true
+   },
+   "parents": [
+    "9c2d9ecdd0ad76c8b64b4fd2c992704fe8a4a803"
+   ],
+   "requires_retest": false,
+   "status": "accepted"
+  },
+  {
+   "commit": "df2b67d57ab78c7d061fa0c7c5312f57d7194b0c",
+   "interventions": [
+    "int-a66a8901928e"
+   ],
+   "iteration_id": "torch-gpu-p4real-20261127-170903-936b-it5",
+   "measured": {
+    "graph_status": "refuted",
+    "improvement_pct": -17.14743377318448
+   },
+   "params": {
+    "dtype": "float16",
+    "tf32": false
+   },
+   "parents": [
+    "7abae6eed738d6ece461fde5f0f1b045ad65c235"
+   ],
+   "requires_retest": false,
+   "status": "rejected"
+  }
+ ]
+}

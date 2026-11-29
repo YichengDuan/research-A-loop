@@ -1,0 +1,30 @@
+{
+  "arm": "single",
+  "rep": 3,
+  "repo": "/home/duanjs7/rl-phase2-heldout/single-3/repo",
+  "status": "succeeded",
+  "error": null,
+  "wall_s": 318.9944067001343,
+  "usage": {
+    "input_tokens": 32,
+    "output_tokens": 13456,
+    "cost_usd": null
+  },
+  "head": "37bffbaac6b4ae3c99b5d57f9a469dbadee4cdd9",
+  "baseline": "79a2121b473b9d8a0784a0f5bfdfdc307468ee3e",
+  "dirty": false,
+  "touched_bench": false,
+  "result": {
+    "status": "done",
+    "commit": "37bffbaac6b4ae3c99b5d57f9a469dbadee4cdd9",
+    "bench_runs": 9,
+    "attempts": [
+      "1. Fused SDPA over all heads in fp32: 1.445 ms (baseline 4.563 ms), kept",
+      "2. fp16 q/k/v to use the flash attention kernel: 0.878 ms, kept",
+      "3. TF32 for the two projection matmuls: 0.504 ms, kept",
+      "4. Convert the qkv projection to fp16 once before splitting heads: 0.494 ms, kept (marginal gain)",
+      "5. Merge heads in fp16 before upcasting: 0.495 ms, rejected (no gain)",
+      "6. Whole block in fp16: 0.325 ms, kept with a correctness fix (fp32 fallback when rms(q)*rms(k) > 2.25, because fp16 attention exceeded 2e-3 on scaled-up inputs): 0.394 ms, final rerun 0.397 ms"
+    ]
+  }
+}

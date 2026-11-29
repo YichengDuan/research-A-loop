@@ -1,0 +1,16 @@
+{"label": "pcie", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} pcie {"resident_speedup": 21.90868462811561} cost 14.2s
+{"label": "pcie", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} pcie {"resident_speedup": 23.602858173958726} cost 14.6s
+{"label": "launch", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} launch {"host_dispatch_share": 1.0085481145738875} cost 12.7s
+{"label": "launch", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": false} launch {"host_dispatch_share": 0.5647804021134692} cost 12.1s
+{"label": "memory", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} memory {"memory_curve_share": 1.0035128330746186} cost 12.1s
+{"label": "memory", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} memory {"memory_curve_share": 0.9938882118529309} cost 12.6s
+{"label": "compute", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} compute {"compute_curve_share": 0.9992608603450475} cost 12.1s
+{"label": "compute", "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c", "verified": true} compute {"compute_curve_share": 0.9149983149130085} cost 12.1s
+{"label": "pcie", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} pcie {"resident_speedup": 47.590245778921265} cost 14.2s
+{"label": "pcie", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} pcie {"resident_speedup": 38.05483958750492} cost 14.6s
+{"label": "launch", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} launch {"host_dispatch_share": 1.0429605964970396} cost 12.7s
+{"label": "launch", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": false} launch {"host_dispatch_share": 0.5944418834125724} cost 12.1s
+{"label": "memory", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} memory {"memory_curve_share": 0.9960359753940368} cost 12.6s
+{"label": "memory", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} memory {"memory_curve_share": 0.9841677712664577} cost 12.1s
+{"label": "compute", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} compute {"compute_curve_share": 0.9976797096910404} cost 12.6s
+{"label": "compute", "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00", "verified": true} compute {"compute_curve_share": 1.003360106776916} cost 12.1s

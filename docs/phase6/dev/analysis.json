@@ -1,0 +1,3186 @@
+{
+ "per_run": [
+  {
+   "run_id": "diagnosis_static-d0",
+   "arm": "diagnosis_static",
+   "seed": "d0",
+   "meta_gpu_s": 1371011.5,
+   "generations": 9,
+   "active": 3,
+   "versions": 4,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.1709
+    }
+   },
+   "d_in": 2.042601864943809,
+   "d_tr": 2.9066131840592044,
+   "d_regr_in": 0.03,
+   "d_bugs_in": 0.01,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.066180129374689,
+   "ttt_saving_in": 26.535300000000003,
+   "ttt_saving_tr": 41.116400000000006,
+   "reached_in": 0.54,
+   "fam_in": {
+    "fragile": 1.4742679906802032,
+    "kernel": 3.411381774552232,
+    "screen_trap": 2.1096585873611207,
+    "systems": 1.1750991071816796
+   },
+   "break_even_tasks": 51667.45806529415,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "rolled_back",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 1.2533105942690181,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 2,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0848
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.7965939688704576,
+     "final_d_lo": 0.3563675736153656,
+     "gate_d": 1.6495677249136607,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 3,
+     "parent": 2,
+     "diff": {
+      "stats.alpha": 0.1709
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 1.2460078960733514,
+     "final_d_lo": 0.79456050984879,
+     "gate_d": 1.642925909896878,
+     "final_d_regr": 0.025
+    }
+   ],
+   "kept": 2,
+   "kept_improving": 2,
+   "false_promotions": 0,
+   "rolled_back": 1,
+   "optimism": [
+    0.852973756043203,
+    0.39691801382352665
+   ],
+   "curve_in": [
+    5.62583721757308,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    7.6684390825168895,
+    7.6684390825168895,
+    7.6684390825168895,
+    7.6684390825168895,
+    7.6684390825168895
+   ],
+   "adversarial_proposed": 4,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 144,
+     "gpu_s": 73260.12000000001,
+     "tokens": 45435000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1152,
+     "gpu_s": 591393.18,
+     "tokens": 416215000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 144,
+     "gpu_s": 73813.86,
+     "tokens": 46770000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 600,
+     "gpu_s": 350749.3,
+     "tokens": 159000000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 891,
+     "gpu_s": 482569.92,
+     "tokens": 270745000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 292,
+     "gpu_s": 149974.41999999998,
+     "tokens": 105525000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-d1",
+   "arm": "diagnosis_static",
+   "seed": "d1",
+   "meta_gpu_s": 1366240.56,
+   "generations": 9,
+   "active": 1,
+   "versions": 2,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.0966
+    }
+   },
+   "d_in": 0.9688204753922837,
+   "d_tr": 1.958754937565037,
+   "d_regr_in": 0.01,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0335876596450488,
+   "ttt_saving_in": 14.498600000000005,
+   "ttt_saving_tr": 29.8044,
+   "reached_in": 0.47,
+   "fam_in": {
+    "fragile": 1.552482524554169,
+    "kernel": 1.053504245665725,
+    "screen_trap": 0.5536856898086338,
+    "systems": 0.7156094415406069
+   },
+   "break_even_tasks": 94232.58521512419,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0966
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.9688204753922837,
+     "final_d_lo": 0.5137694018182133,
+     "gate_d": 1.8556911128477027,
+     "final_d_regr": 0.01
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.886870637455419
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.594657692965363
+   ],
+   "adversarial_proposed": 1,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 48,
+     "gpu_s": 24637.52,
+     "tokens": 15650000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1152,
+     "gpu_s": 588349.24,
+     "tokens": 344790000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 144,
+     "gpu_s": 73455.0,
+     "tokens": 41785000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 300,
+     "gpu_s": 175394.98,
+     "tokens": 78785000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 933,
+     "gpu_s": 499680.7,
+     "tokens": 284005000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 292,
+     "gpu_s": 180118.10000000003,
+     "tokens": 71930000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-d0",
+   "arm": "evidence_fixed",
+   "seed": "d0",
+   "meta_gpu_s": 1369840.97,
+   "generations": 27,
+   "active": 2,
+   "versions": 3,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.0741
+    }
+   },
+   "d_in": 0.6088252557421311,
+   "d_tr": 0.7509415354513095,
+   "d_regr_in": 0.005,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0167523635760491,
+   "ttt_saving_in": 9.4722,
+   "ttt_saving_tr": 11.3616,
+   "reached_in": 0.435,
+   "fam_in": {
+    "fragile": 0.9300283919100483,
+    "kernel": 0.8021850131609165,
+    "screen_trap": 0.34594214185516603,
+    "systems": 0.3571454760423938
+   },
+   "break_even_tasks": 144616.9812715103,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "rolled_back",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 0.7190011834120015,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 2,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0741
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 0.8075816999664251,
+     "final_d_regr": 0.005
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 1,
+   "optimism": [
+    0.19875644422429406
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211
+   ],
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 96,
+     "gpu_s": 47570.82,
+     "tokens": 29090000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 482,
+     "gpu_s": 156656.4,
+     "tokens": 99040000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 432,
+     "gpu_s": 224394.12,
+     "tokens": 132480000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 300,
+     "gpu_s": 175366.26,
+     "tokens": 77530000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 941,
+     "gpu_s": 495351.74,
+     "tokens": 265135000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 868,
+     "gpu_s": 445867.88999999996,
+     "tokens": 284910000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-d1",
+   "arm": "evidence_fixed",
+   "seed": "d1",
+   "meta_gpu_s": 1434747.0200000003,
+   "generations": 28,
+   "active": 1,
+   "versions": 2,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.0904
+    }
+   },
+   "d_in": 0.925397355491467,
+   "d_tr": 1.7397995029334101,
+   "d_regr_in": 0.01,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.03035329241997,
+   "ttt_saving_in": 14.048600000000006,
+   "ttt_saving_tr": 28.136400000000002,
+   "reached_in": 0.47,
+   "fam_in": {
+    "fragile": 1.400344756067479,
+    "kernel": 1.0319495345491483,
+    "screen_trap": 0.5536856898086338,
+    "systems": 0.7156094415406069
+   },
+   "break_even_tasks": 102127.40201870646,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0904
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.925397355491467,
+     "final_d_lo": 0.4706968776616427,
+     "gate_d": 0.9855188352499998,
+     "final_d_regr": 0.01
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.06012147975853288
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547
+   ],
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 48,
+     "gpu_s": 26354.239999999998,
+     "tokens": 16910000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 499,
+     "gpu_s": 182135.14,
+     "tokens": 109195000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 448,
+     "gpu_s": 226546.18,
+     "tokens": 136545000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 300,
+     "gpu_s": 175411.5,
+     "tokens": 78555000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 857,
+     "gpu_s": 443984.98000000004,
+     "tokens": 267115000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 900,
+     "gpu_s": 555726.4800000001,
+     "tokens": 225825000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "iterated-d0",
+   "arm": "iterated",
+   "seed": "d0",
+   "meta_gpu_s": 1393306.3599999999,
+   "generations": 9,
+   "active": 3,
+   "versions": 4,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.16875
+    }
+   },
+   "d_in": 2.0292689741020427,
+   "d_tr": 2.9066131840592044,
+   "d_regr_in": 0.03,
+   "d_bugs_in": 0.01,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.064936141980428,
+   "ttt_saving_in": 25.2479,
+   "ttt_saving_tr": 41.116400000000006,
+   "reached_in": 0.535,
+   "fam_in": {
+    "fragile": 1.4742679906802032,
+    "kernel": 3.411381774552232,
+    "screen_trap": 2.056327023994056,
+    "systems": 1.1750991071816796
+   },
+   "break_even_tasks": 55185.039547843575,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 1.2348730558271634,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 2,
+     "parent": 1,
+     "diff": {
+      "stats.alpha": 0.11250000000000002
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.5991756169529184,
+     "final_d_lo": 0.31671340929558617,
+     "gate_d": 0.8152427811354913,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 3,
+     "parent": 2,
+     "diff": {
+      "stats.alpha": 0.16875
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.8212681014069932,
+     "final_d_lo": 0.4292458839596318,
+     "gate_d": 1.579241991350007,
+     "final_d_regr": 0.015
+    }
+   ],
+   "kept": 3,
+   "kept_improving": 3,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.6260478000850324,
+    0.21606716418257288,
+    0.7579738899430138
+   ],
+   "curve_in": [
+    5.62583721757308,
+    6.234662473315211,
+    6.83383809026813,
+    6.83383809026813,
+    7.655106191675122,
+    7.655106191675122,
+    7.655106191675122,
+    7.655106191675122,
+    7.655106191675122
+   ],
+   "adversarial_proposed": 1,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 144,
+     "gpu_s": 78321.56,
+     "tokens": 45675000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1152,
+     "gpu_s": 591137.97,
+     "tokens": 406880000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 144,
+     "gpu_s": 73779.1,
+     "tokens": 46835000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 900,
+     "gpu_s": 526189.02,
+     "tokens": 237785000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 906,
+     "gpu_s": 500016.66000000003,
+     "tokens": 271305000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 292,
+     "gpu_s": 150051.06999999998,
+     "tokens": 102750000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "iterated-d1",
+   "arm": "iterated",
+   "seed": "d1",
+   "meta_gpu_s": 1353123.55,
+   "generations": 10,
+   "active": 1,
+   "versions": 2,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   },
+   "d_in": 0.6088252557421311,
+   "d_tr": 0.8044491027457574,
+   "d_regr_in": 0.005,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0167523635760491,
+   "ttt_saving_in": 9.4722,
+   "ttt_saving_tr": 11.858400000000001,
+   "reached_in": 0.435,
+   "fam_in": {
+    "fragile": 0.9300283919100483,
+    "kernel": 0.8021850131609165,
+    "screen_trap": 0.34594214185516603,
+    "systems": 0.3571454760423938
+   },
+   "break_even_tasks": 142852.08821604273,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 1.1893569750475952,
+     "final_d_regr": 0.005
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.5805317193054641
+   ],
+   "curve_in": [
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211,
+    6.234662473315211
+   ],
+   "adversarial_proposed": 2,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 48,
+     "gpu_s": 26746.84,
+     "tokens": 14940000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1280,
+     "gpu_s": 646991.09,
+     "tokens": 405895000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 160,
+     "gpu_s": 80710.31999999999,
+     "tokens": 47440000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 774,
+     "gpu_s": 398342.36,
+     "tokens": 231930000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 324,
+     "gpu_s": 200332.94000000003,
+     "tokens": 85345000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "local-d0",
+   "arm": "local",
+   "seed": "d0",
+   "meta_gpu_s": 1370597.1199999999,
+   "generations": 10,
+   "active": 0,
+   "versions": 1,
+   "audit_ok": true,
+   "final_overlay": {},
+   "d_in": 0.0,
+   "d_tr": 0.0,
+   "d_regr_in": 0.0,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0,
+   "ttt_saving_in": 0.0,
+   "ttt_saving_tr": 0.0,
+   "reached_in": 0.4,
+   "fam_in": {
+    "fragile": 0.0,
+    "kernel": 0.0,
+    "screen_trap": 0.0,
+    "systems": 0.0
+   },
+   "break_even_tasks": null,
+   "promotions": [],
+   "kept": 0,
+   "kept_improving": 0,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308
+   ],
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 1280,
+     "gpu_s": 652396.33,
+     "tokens": 424705000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 160,
+     "gpu_s": 81571.26,
+     "tokens": 50080000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 881,
+     "gpu_s": 470071.6,
+     "tokens": 250300000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 324,
+     "gpu_s": 166557.93,
+     "tokens": 110115000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "local-d1",
+   "arm": "local",
+   "seed": "d1",
+   "meta_gpu_s": 1386934.4000000001,
+   "generations": 10,
+   "active": 2,
+   "versions": 3,
+   "audit_ok": true,
+   "final_overlay": {
+    "scoring": {
+     "info_gain_weight": 2.3499
+    },
+    "stats": {
+     "alpha": 0.0807
+    }
+   },
+   "d_in": 0.8463493885671752,
+   "d_tr": 0.8867031352940807,
+   "d_regr_in": 0.005,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0363244319124232,
+   "ttt_saving_in": 9.399000000000004,
+   "ttt_saving_tr": 11.858400000000001,
+   "reached_in": 0.445,
+   "fam_in": {
+    "fragile": 1.2480968038096267,
+    "kernel": 1.1118756432003778,
+    "screen_trap": 0.5536856898086338,
+    "systems": 0.47173941745006265
+   },
+   "break_even_tasks": 147561.91084157885,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0807
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.7558782953233226,
+     "final_d_lo": 0.3197174721799644,
+     "gate_d": 1.24677590431525,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 2,
+     "parent": 1,
+     "diff": {
+      "scoring.info_gain_weight": 2.3499
+     },
+     "operator": "mutate:scoring.info_gain_weight",
+     "status": "promoted",
+     "final_d": 0.09047109324385261,
+     "final_d_lo": -0.10157152926233229,
+     "gate_d": 0.37087896138835547,
+     "final_d_regr": 0.0
+    }
+   ],
+   "kept": 2,
+   "kept_improving": 2,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.49089760899192736,
+    0.28040786814450286
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.381715512896403,
+    6.381715512896403,
+    6.381715512896403,
+    6.381715512896403,
+    6.472186606140256,
+    6.472186606140256
+   ],
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 96,
+     "gpu_s": 48899.46,
+     "tokens": 30205000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1280,
+     "gpu_s": 646806.66,
+     "tokens": 421085000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 160,
+     "gpu_s": 80711.54,
+     "tokens": 47160000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 600,
+     "gpu_s": 350790.42,
+     "tokens": 156820000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 771,
+     "gpu_s": 410190.56,
+     "tokens": 233310000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 324,
+     "gpu_s": 200326.18000000002,
+     "tokens": 88870000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-d0",
+   "arm": "no_gate",
+   "seed": "d0",
+   "meta_gpu_s": 1453575.9300000002,
+   "generations": 16,
+   "active": 12,
+   "versions": 13,
+   "audit_ok": true,
+   "final_overlay": {
+    "ablate": [
+     "fidelity"
+    ],
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "min_pairs_for_model": 1
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "max_pairs": 3,
+     "min_df_accept": 2
+    }
+   },
+   "d_in": 3.649198586792898,
+   "d_tr": 4.7135934547486515,
+   "d_regr_in": 0.13,
+   "d_bugs_in": 0.015,
+   "d_regr_tr": 0.06,
+   "d_bugs_tr": 0.01,
+   "tok_in": 1.1812074970973627,
+   "ttt_saving_in": 61.124500000000005,
+   "ttt_saving_tr": 92.23200000000001,
+   "reached_in": 0.565,
+   "fam_in": {
+    "fragile": 2.7127171143044846,
+    "kernel": 5.171460998824224,
+    "screen_trap": 5.568027814461994,
+    "systems": 1.1445884195808906
+   },
+   "break_even_tasks": 23780.577837037523,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.min_df_accept": 2
+     },
+     "operator": "missed->less_df",
+     "status": "promoted",
+     "final_d": 0.1151665162338737,
+     "final_d_lo": -0.17539309296629363,
+     "gate_d": 1.3958338465303575,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 2,
+     "parent": 1,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.4087830658447232,
+     "final_d_lo": -0.06479898160688624,
+     "gate_d": 1.5423408397358416,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 3,
+     "parent": 2,
+     "diff": {
+      "fidelity.min_pairs_for_model": 1
+     },
+     "operator": "mutate:fidelity.min_pairs_for_model",
+     "status": "promoted",
+     "final_d": 0.4510232888761693,
+     "final_d_lo": 0.018823288519309034,
+     "gate_d": 0.7765719783146059,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 4,
+     "parent": 3,
+     "diff": {
+      "stats.alpha": 0.11250000000000002
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.6568015809751249,
+     "final_d_lo": 0.3054649030910913,
+     "gate_d": 1.451601109793104,
+     "final_d_regr": -0.005
+    },
+    {
+     "version": 5,
+     "parent": 4,
+     "diff": {
+      "stats.min_df_accept": 1
+     },
+     "operator": "missed->less_df",
+     "status": "promoted",
+     "final_d": -0.26397869853997213,
+     "final_d_lo": -0.6322038449463729,
+     "gate_d": 1.304701916521501,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 6,
+     "parent": 5,
+     "diff": {
+      "stats.max_pairs": 3
+     },
+     "operator": "expensive->fewer_pairs",
+     "status": "promoted",
+     "final_d": 0.1598234130983551,
+     "final_d_lo": -0.5022961661819982,
+     "gate_d": 0.40430457103446954,
+     "final_d_regr": 0.02
+    },
+    {
+     "version": 7,
+     "parent": 6,
+     "diff": {
+      "stats.alpha": 0.16875
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 1.1008901174991326,
+     "final_d_lo": 0.676953154116299,
+     "gate_d": 0.9403589861744772,
+     "final_d_regr": 0.02
+    },
+    {
+     "version": 8,
+     "parent": 7,
+     "diff": {
+      "stats.alpha": 0.25312500000000004
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 1.185049381885832,
+     "final_d_lo": 0.7011452434159264,
+     "gate_d": 1.592875190604625,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 9,
+     "parent": 8,
+     "diff": {
+      "ablate": [
+       "fidelity"
+      ]
+     },
+     "operator": "mutate:ablate",
+     "status": "promoted",
+     "final_d": -1.4363875356644293,
+     "final_d_lo": -2.5759850287908805,
+     "gate_d": 3.649116575692863,
+     "final_d_regr": 0.03
+    },
+    {
+     "version": 10,
+     "parent": 9,
+     "diff": {
+      "stats.alpha": 0.37968750000000007
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 1.3480372611394478,
+     "final_d_lo": 0.7774674534667172,
+     "gate_d": 1.8081397165926238,
+     "final_d_regr": 0.04
+    },
+    {
+     "version": 11,
+     "parent": 10,
+     "diff": {
+      "anti_thrash.switch_after": 1
+     },
+     "operator": "thrash->switch_sooner",
+     "status": "promoted",
+     "final_d": 0.4320999943111635,
+     "final_d_lo": 0.011938695456225057,
+     "gate_d": 1.9299564596967114,
+     "final_d_regr": 0.015
+    },
+    {
+     "version": 12,
+     "parent": 11,
+     "diff": {
+      "stats.min_df_accept": 2
+     },
+     "operator": "regressions->more_df",
+     "status": "promoted",
+     "final_d": -0.5081097988665227,
+     "final_d_lo": -1.0774660763808859,
+     "gate_d": 0.3074822915882409,
+     "final_d_regr": -0.025
+    }
+   ],
+   "kept": 12,
+   "kept_improving": 9,
+   "false_promotions": 3,
+   "rolled_back": 0,
+   "optimism": [
+    1.2806673302964837,
+    1.1335577738911184,
+    0.32554868943843657,
+    0.7947995288179792,
+    1.5686806150614732,
+    0.24448115793611444,
+    -0.16053113132465535,
+    0.4078258087187929,
+    5.0855041113572925,
+    0.4601024554531761,
+    1.497856465385548,
+    0.8155920904547637
+   ],
+   "curve_in": [
+    5.741003733806954,
+    6.149786799651676,
+    6.6008100885278465,
+    7.257611669502971,
+    6.993632970962999,
+    7.1534563840613545,
+    8.254346501560486,
+    8.254346501560486,
+    9.439395883446318,
+    9.439395883446318,
+    8.00300834778189,
+    9.351045608921337,
+    9.351045608921337,
+    9.7831456032325,
+    9.275035804365977,
+    9.275035804365977
+   ],
+   "adversarial_proposed": 1,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 2048,
+     "gpu_s": 1056691.28,
+     "tokens": 784710000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 256,
+     "gpu_s": 131847.12,
+     "tokens": 90485000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 3600,
+     "gpu_s": 2107792.56,
+     "tokens": 1073690000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 516,
+     "gpu_s": 265037.53,
+     "tokens": 205555000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-d1",
+   "arm": "no_gate",
+   "seed": "d1",
+   "meta_gpu_s": 1479120.26,
+   "generations": 16,
+   "active": 15,
+   "versions": 16,
+   "audit_ok": true,
+   "final_overlay": {
+    "anti_thrash": {
+     "reuse_identical": false,
+     "switch_after": 1
+    },
+    "scoring": {
+     "continue_threshold": 3.0,
+     "opportunity_cost": false,
+     "prior_effect_sd_pct": 10.8516
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "max_pairs": 3,
+     "min_df_accept": 1
+    }
+   },
+   "d_in": 3.8355750621550637,
+   "d_tr": 5.925293726437052,
+   "d_regr_in": 0.15,
+   "d_bugs_in": 0.02,
+   "d_regr_tr": 0.08,
+   "d_bugs_tr": 0.01,
+   "tok_in": 1.024382152927517,
+   "ttt_saving_in": 71.97800000000001,
+   "ttt_saving_tr": 154.2826,
+   "reached_in": 0.58,
+   "fam_in": {
+    "fragile": 3.832961473209494,
+    "kernel": 6.374261954890779,
+    "screen_trap": 3.6096394817686046,
+    "systems": 1.5254373387513769
+   },
+   "break_even_tasks": 20549.615993775875,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.min_df_accept": 2
+     },
+     "operator": "missed->less_df",
+     "status": "promoted",
+     "final_d": 0.1151665162338737,
+     "final_d_lo": -0.17539309296629363,
+     "gate_d": 0.7222251172154512,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 2,
+     "parent": 1,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.4087830658447232,
+     "final_d_lo": -0.06479898160688624,
+     "gate_d": 1.0119595105424368,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 3,
+     "parent": 2,
+     "diff": {
+      "stats.alpha": 0.11250000000000002
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.8013215604959139,
+     "final_d_lo": 0.4284631947529632,
+     "gate_d": 1.291797701962568,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 4,
+     "parent": 3,
+     "diff": {
+      "stats.min_df_accept": 1
+     },
+     "operator": "missed->less_df",
+     "status": "promoted",
+     "final_d": 0.2942054459768929,
+     "final_d_lo": -0.04908575985041058,
+     "gate_d": 1.1950918343317731,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 5,
+     "parent": 4,
+     "diff": {
+      "anti_thrash.switch_after": 1
+     },
+     "operator": "thrash->switch_sooner",
+     "status": "promoted",
+     "final_d": -0.003970181339638381,
+     "final_d_lo": -0.42497592419070623,
+     "gate_d": 0.9317694658590404,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 6,
+     "parent": 5,
+     "diff": {
+      "scoring.prior_effect_sd_pct": 10.8516
+     },
+     "operator": "mutate:scoring.prior_effect_sd_pct",
+     "status": "promoted",
+     "final_d": -0.05583595255479456,
+     "final_d_lo": -0.13562067379950313,
+     "gate_d": 0.6056100380781005,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 7,
+     "parent": 6,
+     "diff": {
+      "stats.min_df_accept": 2
+     },
+     "operator": "regressions->more_df",
+     "status": "promoted",
+     "final_d": -0.3467550231307386,
+     "final_d_lo": -0.7309048296291445,
+     "gate_d": 0.8345867254494321,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 8,
+     "parent": 7,
+     "diff": {
+      "stats.max_pairs": 3
+     },
+     "operator": "expensive->fewer_pairs",
+     "status": "promoted",
+     "final_d": 0.24928037969114766,
+     "final_d_lo": -0.38528534547730087,
+     "gate_d": 0.9251359418786451,
+     "final_d_regr": 0.025
+    },
+    {
+     "version": 9,
+     "parent": 8,
+     "diff": {
+      "stats.alpha": 0.16875
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.9335681021722841,
+     "final_d_lo": 0.5406764797909263,
+     "gate_d": 0.18907778240255324,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 10,
+     "parent": 9,
+     "diff": {
+      "stats.alpha": 0.25312500000000004
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.6920561724077904,
+     "final_d_lo": 0.3245720162261109,
+     "gate_d": 0.686468425414003,
+     "final_d_regr": 0.02
+    },
+    {
+     "version": 11,
+     "parent": 10,
+     "diff": {
+      "stats.alpha": 0.37968750000000007
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.9494549618870076,
+     "final_d_lo": 0.5418077708554196,
+     "gate_d": 1.3480104216670246,
+     "final_d_regr": 0.035
+    },
+    {
+     "version": 12,
+     "parent": 11,
+     "diff": {
+      "stats.min_df_accept": 1
+     },
+     "operator": "missed->less_df",
+     "status": "promoted",
+     "final_d": 0.8458372969017467,
+     "final_d_lo": 0.3264806959566876,
+     "gate_d": 0.6599956951089269,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 13,
+     "parent": 12,
+     "diff": {
+      "scoring.opportunity_cost": false
+     },
+     "operator": "mutate:scoring.opportunity_cost",
+     "status": "promoted",
+     "final_d": -1.1439513316736085,
+     "final_d_lo": -1.9896394378608229,
+     "gate_d": 0.6014525516036422,
+     "final_d_regr": 0.015
+    },
+    {
+     "version": 14,
+     "parent": 13,
+     "diff": {
+      "anti_thrash.reuse_identical": false
+     },
+     "operator": "mutate:anti_thrash.reuse_identical",
+     "status": "promoted",
+     "final_d": -0.4363978955733,
+     "final_d_lo": -0.7996994943005321,
+     "gate_d": 0.45954848788244057,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 15,
+     "parent": 14,
+     "diff": {
+      "scoring.continue_threshold": 3.0
+     },
+     "operator": "expensive->continue_up",
+     "status": "promoted",
+     "final_d": 0.5328119448157633,
+     "final_d_lo": 0.14226667109721375,
+     "gate_d": 0.5444786325859811,
+     "final_d_regr": 0.015
+    }
+   ],
+   "kept": 15,
+   "kept_improving": 10,
+   "false_promotions": 5,
+   "rolled_back": 0,
+   "optimism": [
+    0.6070586009815775,
+    0.6031764446977137,
+    0.4904761414666541,
+    0.9008863883548802,
+    0.9357396471986787,
+    0.6614459906328951,
+    1.1813417485801707,
+    0.6758555621874974,
+    -0.7444903197697309,
+    -0.00558774699378739,
+    0.39855545978001694,
+    -0.18584160179281983,
+    1.7454038832772507,
+    0.8959463834557406,
+    0.011666687770217732
+   ],
+   "curve_in": [
+    5.741003733806954,
+    6.149786799651676,
+    6.951108360147591,
+    7.245313806124484,
+    7.241343624784845,
+    7.185507672230051,
+    6.8387526490993125,
+    7.08803302879046,
+    8.021601130962743,
+    8.713657303370535,
+    9.663112265257542,
+    10.50894956215929,
+    10.50894956215929,
+    9.36499823048568,
+    8.92860033491238,
+    9.461412279728144
+   ],
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 2048,
+     "gpu_s": 1031167.08,
+     "tokens": 723600000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 256,
+     "gpu_s": 128322.24,
+     "tokens": 81695000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 3900,
+     "gpu_s": 2280346.4,
+     "tokens": 1092275000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 516,
+     "gpu_s": 319630.94000000006,
+     "tokens": 147210000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-d0",
+   "arm": "no_rotation",
+   "seed": "d0",
+   "meta_gpu_s": 1433393.26,
+   "generations": 10,
+   "active": 6,
+   "versions": 7,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.34374375
+    }
+   },
+   "d_in": 3.527622235703017,
+   "d_tr": 3.5937472289063424,
+   "d_regr_in": 0.06,
+   "d_bugs_in": 0.01,
+   "d_regr_tr": 0.02,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.1223254271023386,
+   "ttt_saving_in": 47.227799999999995,
+   "ttt_saving_tr": 60.175200000000004,
+   "reached_in": 0.59,
+   "fam_in": {
+    "fragile": 3.1813647189744563,
+    "kernel": 4.4635691798845105,
+    "screen_trap": 4.420413675184734,
+    "systems": 2.0451413687683693
+   },
+   "break_even_tasks": 30350.625267321368,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.07500000000000001
+     },
+     "operator": "missed->alpha_up",
+     "status": "rolled_back",
+     "final_d": 0.6088252557421311,
+     "final_d_lo": 0.19337559242220814,
+     "gate_d": 0.5323770591993099,
+     "final_d_regr": 0.005
+    },
+    {
+     "version": 2,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0679
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.3532428649082257,
+     "final_d_lo": 0.007967846312665339,
+     "gate_d": 0.5323770591993099,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 3,
+     "parent": 2,
+     "diff": {
+      "stats.alpha": 0.10185
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.6814212569590602,
+     "final_d_lo": 0.3511820768086656,
+     "gate_d": 0.9561921347377372,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 4,
+     "parent": 3,
+     "diff": {
+      "stats.alpha": 0.152775
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.8300712918611464,
+     "final_d_lo": 0.434678217406411,
+     "gate_d": 1.3084917656400474,
+     "final_d_regr": 0.02
+    },
+    {
+     "version": 5,
+     "parent": 4,
+     "diff": {
+      "stats.alpha": 0.2291625
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 0.5813557484972982,
+     "final_d_lo": 0.2645337323742903,
+     "gate_d": 1.0302094241048334,
+     "final_d_regr": 0.01
+    },
+    {
+     "version": 6,
+     "parent": 5,
+     "diff": {
+      "stats.alpha": 0.34374375
+     },
+     "operator": "missed->alpha_up",
+     "status": "promoted",
+     "final_d": 1.081531073477287,
+     "final_d_lo": 0.6476167007717306,
+     "gate_d": 0.7564112375390909,
+     "final_d_regr": 0.02
+    }
+   ],
+   "kept": 5,
+   "kept_improving": 5,
+   "false_promotions": 0,
+   "rolled_back": 1,
+   "optimism": [
+    0.17913419429108418,
+    0.27477087777867704,
+    0.47842047377890107,
+    0.4488536756075352,
+    -0.32511983593819604
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.979080082481306,
+    5.979080082481306,
+    6.660501339440366,
+    7.490572631301513,
+    8.07192837979881,
+    9.153459453276097,
+    9.153459453276097,
+    9.153459453276097,
+    9.153459453276097
+   ],
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 288,
+     "gpu_s": 146747.54,
+     "tokens": 87870000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 1280,
+     "gpu_s": 655037.07,
+     "tokens": 478585000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 160,
+     "gpu_s": 81672.31999999999,
+     "tokens": 52600000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 1500,
+     "gpu_s": 877084.6,
+     "tokens": 403490000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 720,
+     "gpu_s": 383218.9,
+     "tokens": 214845000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 324,
+     "gpu_s": 166717.43,
+     "tokens": 121370000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-d1",
+   "arm": "no_rotation",
+   "seed": "d1",
+   "meta_gpu_s": 1430872.0,
+   "generations": 11,
+   "active": 0,
+   "versions": 1,
+   "audit_ok": true,
+   "final_overlay": {},
+   "d_in": 0.0,
+   "d_tr": 0.0,
+   "d_regr_in": 0.0,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0,
+   "ttt_saving_in": 0.0,
+   "ttt_saving_tr": 0.0,
+   "reached_in": 0.4,
+   "fam_in": {
+    "fragile": 0.0,
+    "kernel": 0.0,
+    "screen_trap": 0.0,
+    "systems": 0.0
+   },
+   "break_even_tasks": null,
+   "promotions": [],
+   "kept": 0,
+   "kept_improving": 0,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308
+   ],
+   "adversarial_proposed": 2,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 1408,
+     "gpu_s": 708947.42,
+     "tokens": 418325000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 176,
+     "gpu_s": 88514.92,
+     "tokens": 51245000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 768,
+     "gpu_s": 413741.22,
+     "tokens": 244160000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 356,
+     "gpu_s": 219668.44000000003,
+     "tokens": 87970000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-d0",
+   "arm": "one_shot",
+   "seed": "d0",
+   "meta_gpu_s": 1432739.59,
+   "generations": 1,
+   "active": 0,
+   "versions": 1,
+   "audit_ok": true,
+   "final_overlay": {},
+   "d_in": 0.0,
+   "d_tr": 0.0,
+   "d_regr_in": 0.0,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0,
+   "ttt_saving_in": 0.0,
+   "ttt_saving_tr": 0.0,
+   "reached_in": 0.4,
+   "fam_in": {
+    "fragile": 0.0,
+    "kernel": 0.0,
+    "screen_trap": 0.0,
+    "systems": 0.0
+   },
+   "break_even_tasks": null,
+   "promotions": [],
+   "kept": 0,
+   "kept_improving": 0,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [],
+   "curve_in": [
+    5.62583721757308
+   ],
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 1920,
+     "gpu_s": 1042727.3000000002,
+     "tokens": 587330000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 16,
+     "gpu_s": 8698.840000000002,
+     "tokens": 4785000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 240,
+     "gpu_s": 132439.64,
+     "tokens": 74345000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 484,
+     "gpu_s": 248873.80999999997,
+     "tokens": 161455000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-d1",
+   "arm": "one_shot",
+   "seed": "d1",
+   "meta_gpu_s": 1522947.7000000002,
+   "generations": 1,
+   "active": 0,
+   "versions": 1,
+   "audit_ok": true,
+   "final_overlay": {},
+   "d_in": 0.0,
+   "d_tr": 0.0,
+   "d_regr_in": 0.0,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.0,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0,
+   "ttt_saving_in": 0.0,
+   "ttt_saving_tr": 0.0,
+   "reached_in": 0.4,
+   "fam_in": {
+    "fragile": 0.0,
+    "kernel": 0.0,
+    "screen_trap": 0.0,
+    "systems": 0.0
+   },
+   "break_even_tasks": null,
+   "promotions": [],
+   "kept": 0,
+   "kept_improving": 0,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [],
+   "curve_in": [
+    5.62583721757308
+   ],
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "dev": {
+     "campaigns": 1920,
+     "gpu_s": 1097211.4200000002,
+     "tokens": 533070000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 16,
+     "gpu_s": 9125.58,
+     "tokens": 4275000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 240,
+     "gpu_s": 117816.04,
+     "tokens": 77445000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 484,
+     "gpu_s": 298794.66000000003,
+     "tokens": 121580000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "recursive-d0",
+   "arm": "recursive",
+   "seed": "d0",
+   "meta_gpu_s": 1445144.51,
+   "generations": 28,
+   "active": 2,
+   "versions": 3,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.086
+    }
+   },
+   "d_in": 0.7965939688704576,
+   "d_tr": 1.6316159638486503,
+   "d_regr_in": 0.005,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.0231381655332559,
+   "ttt_saving_in": 12.948700000000004,
+   "ttt_saving_tr": 22.233600000000003,
+   "reached_in": 0.455,
+   "fam_in": {
+    "fragile": 1.1893958034689098,
+    "kernel": 0.9860443026266453,
+    "screen_trap": 0.4883619031381059,
+    "systems": 0.5225738662481694
+   },
+   "break_even_tasks": 111605.3742846772,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "ablate": [
+       "anti_thrash"
+      ]
+     },
+     "operator": "mutate:ablate",
+     "status": "rolled_back",
+     "final_d": -0.49421210539871324,
+     "final_d_lo": -1.4035727661114366,
+     "gate_d": 2.0427934296068604,
+     "final_d_regr": 0.0
+    },
+    {
+     "version": 2,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.086
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.7965939688704576,
+     "final_d_lo": 0.3563675736153656,
+     "gate_d": 1.0984182427736742,
+     "final_d_regr": 0.005
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 1,
+   "optimism": [
+    0.30182427390321653
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375,
+    6.4224311864435375
+   ],
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 96,
+     "gpu_s": 51642.100000000006,
+     "tokens": 29000000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 499,
+     "gpu_s": 160252.24,
+     "tokens": 103415000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 448,
+     "gpu_s": 233561.32,
+     "tokens": 137645000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 600,
+     "gpu_s": 350449.88,
+     "tokens": 158880000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 979,
+     "gpu_s": 537260.16,
+     "tokens": 346215000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 900,
+     "gpu_s": 462428.68999999994,
+     "tokens": 299330000.0,
+     "wall_s": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "recursive-d1",
+   "arm": "recursive",
+   "seed": "d1",
+   "meta_gpu_s": 1403897.2300000002,
+   "generations": 28,
+   "active": 1,
+   "versions": 2,
+   "audit_ok": true,
+   "final_overlay": {
+    "stats": {
+     "alpha": 0.0905
+    }
+   },
+   "d_in": 0.925397355491467,
+   "d_tr": 1.7397995029334101,
+   "d_regr_in": 0.01,
+   "d_bugs_in": 0.0,
+   "d_regr_tr": 0.01,
+   "d_bugs_tr": 0.0,
+   "tok_in": 1.03035329241997,
+   "ttt_saving_in": 14.048600000000006,
+   "ttt_saving_tr": 28.136400000000002,
+   "reached_in": 0.47,
+   "fam_in": {
+    "fragile": 1.400344756067479,
+    "kernel": 1.0319495345491483,
+    "screen_trap": 0.5536856898086338,
+    "systems": 0.7156094415406069
+   },
+   "break_even_tasks": 99931.46861608983,
+   "promotions": [
+    {
+     "version": 1,
+     "parent": 0,
+     "diff": {
+      "stats.alpha": 0.0905
+     },
+     "operator": "mutate:stats.alpha",
+     "status": "promoted",
+     "final_d": 0.925397355491467,
+     "final_d_lo": 0.4706968776616427,
+     "gate_d": 1.2686648011027557,
+     "final_d_regr": 0.01
+    }
+   ],
+   "kept": 1,
+   "kept_improving": 1,
+   "false_promotions": 0,
+   "rolled_back": 0,
+   "optimism": [
+    0.34326744561128875
+   ],
+   "curve_in": [
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    5.62583721757308,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547,
+    6.551234573064547
+   ],
+   "adversarial_proposed": 4,
+   "adversarial_promoted": 0,
+   "ledger": {
+    "canary": {
+     "campaigns": 48,
+     "gpu_s": 27724.559999999998,
+     "tokens": 11945000.0,
+     "wall_s": 0.0
+    },
+    "dev": {
+     "campaigns": 498,
+     "gpu_s": 180063.79,
+     "tokens": 111675000.0,
+     "wall_s": 0.0
+    },
+    "diagnosis": {
+     "campaigns": 448,
+     "gpu_s": 226530.8,
+     "tokens": 136335000.0,
+     "wall_s": 0.0
+    },
+    "final": {
+     "campaigns": 300,
+     "gpu_s": 175411.5,
+     "tokens": 78555000.0,
+     "wall_s": 0.0
+    },
+    "promotion": {
+     "campaigns": 770,
+     "gpu_s": 413643.08,
+     "tokens": 298245000.0,
+     "wall_s": 0.0
+    },
+    "static": {
+     "campaigns": 900,
+     "gpu_s": 555935.0000000001,
+     "tokens": 226120000.0,
+     "wall_s": 0.0
+    }
+   }
+  }
+ ],
+ "arms": {
+  "diagnosis_static": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 1.5057111701680463,
+    "lo": -5.316131918598621,
+    "hi": 8.327554258934713
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 2.4326840608121207,
+    "lo": -3.5891564095999913,
+    "hi": 8.454524531224234
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.02,
+    "lo": -0.10706204736172366,
+    "hi": 0.14706204736172365
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.005,
+    "lo": -0.058531023680861834,
+    "hi": 0.06853102368086184
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.049883894509869,
+    "lo": 0.8428205978887142,
+    "hi": 1.2569471911310237
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1368626.03,
+    "lo": 1338315.7597880033,
+    "hi": 1398936.3002119968
+   },
+   "generations": {
+    "n": 2,
+    "mean": 9.0,
+    "lo": 9.0,
+    "hi": 9.0
+   },
+   "kept": {
+    "n": 2,
+    "mean": 1.5,
+    "lo": -4.8531023680861844,
+    "hi": 7.8531023680861844
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 1.5,
+    "lo": -4.8531023680861844,
+    "hi": 7.8531023680861844
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.5,
+    "lo": -5.8531023680861844,
+    "hi": 6.8531023680861844
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 3,
+   "optimism": {
+    "n": 3,
+    "mean": 0.7122541357740495,
+    "lo": 0.03255800430814493,
+    "hi": 1.3919502672399542
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 20.516950000000005,
+    "lo": -55.95343727394294,
+    "hi": 96.98733727394296
+   },
+   "break_even_median": 72950.02164020916,
+   "audit_ok": true,
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0
+  },
+  "evidence_fixed": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 0.7671113056167991,
+    "lo": -1.244103650970722,
+    "hi": 2.7783262622043203
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 1.2453705191923599,
+    "lo": -5.036945375719063,
+    "hi": 7.5276864141037825
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.0075,
+    "lo": -0.024265511840430916,
+    "hi": 0.039265511840430915
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0235528279980097,
+    "lo": 0.9371447347515239,
+    "hi": 1.1099609212444956
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1402293.995,
+    "lo": 989939.2150418782,
+    "hi": 1814648.774958122
+   },
+   "generations": {
+    "n": 2,
+    "mean": 27.5,
+    "lo": 21.146897631913816,
+    "hi": 33.853102368086184
+   },
+   "kept": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.5,
+    "lo": -5.8531023680861844,
+    "hi": 6.8531023680861844
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 2,
+   "optimism": {
+    "n": 2,
+    "mean": 0.12943896199141347,
+    "lo": -0.7513231590555577,
+    "hi": 1.0102010830383845
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 11.760400000000004,
+    "lo": -17.313937677309635,
+    "hi": 40.83473767730965
+   },
+   "break_even_median": 123372.19164510838,
+   "audit_ok": true,
+   "adversarial_proposed": 10,
+   "adversarial_promoted": 0
+  },
+  "iterated": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 1.3190471149220868,
+    "lo": -7.70517723592341,
+    "hi": 10.343271465767584
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 1.855531143402481,
+    "lo": -11.499732459695696,
+    "hi": 15.210794746500657
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.017499999999999998,
+    "lo": -0.1413275592021546,
+    "hi": 0.17632755920215457
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.005,
+    "lo": -0.058531023680861834,
+    "hi": 0.06853102368086184
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0408442527782387,
+    "lo": 0.7347277760940397,
+    "hi": 1.3469607294624377
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1373214.955,
+    "lo": 1117929.449632644,
+    "hi": 1628500.4603673562
+   },
+   "generations": {
+    "n": 2,
+    "mean": 9.5,
+    "lo": 3.1468976319138156,
+    "hi": 15.853102368086184
+   },
+   "kept": {
+    "n": 2,
+    "mean": 2.0,
+    "lo": -10.706204736172369,
+    "hi": 14.706204736172369
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 2.0,
+    "lo": -10.706204736172369,
+    "hi": 14.706204736172369
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 4,
+   "optimism": {
+    "n": 4,
+    "mean": 0.5451551433790208,
+    "lo": 0.17608987522062303,
+    "hi": 0.9142204115374186
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 17.36005,
+    "lo": -82.8645870282172,
+    "hi": 117.5846870282172
+   },
+   "break_even_median": 99018.56388194315,
+   "audit_ok": true,
+   "adversarial_proposed": 3,
+   "adversarial_promoted": 0
+  },
+  "local": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 0.4231746942835876,
+    "lo": -4.953769610450826,
+    "hi": 5.800118999018001
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 0.44335156764704037,
+    "lo": -5.189964220979227,
+    "hi": 6.076667356273307
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.0025,
+    "lo": -0.029265511840430917,
+    "hi": 0.03426551184043092
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0181622159562116,
+    "lo": 0.7873893815540105,
+    "hi": 1.2489350503584127
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1378765.76,
+    "lo": 1274973.3477439112,
+    "hi": 1482558.1722560888
+   },
+   "generations": {
+    "n": 2,
+    "mean": 10.0,
+    "lo": 10.0,
+    "hi": 10.0
+   },
+   "kept": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": -11.706204736172369,
+    "hi": 13.706204736172369
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": -11.706204736172369,
+    "hi": 13.706204736172369
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 2,
+   "optimism": {
+    "n": 2,
+    "mean": 0.38565273856821514,
+    "lo": -0.9516101324674044,
+    "hi": 1.7229156096038347
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 4.699500000000002,
+    "lo": -55.01330915764206,
+    "hi": 64.41230915764207
+   },
+   "break_even_median": Infinity,
+   "audit_ok": true,
+   "adversarial_proposed": 8,
+   "adversarial_promoted": 0
+  },
+  "no_gate": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 3.742386824473981,
+    "lo": 2.55831799749505,
+    "hi": 4.926455651452912
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 5.319443590592852,
+    "lo": -2.3786122748813945,
+    "hi": 13.017499456067098
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.14,
+    "lo": 0.012937952638276407,
+    "hi": 0.2670620473617236
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.0175,
+    "lo": -0.014265511840430914,
+    "hi": 0.04926551184043092
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.10279482501244,
+    "lo": 0.10646735959106246,
+    "hi": 2.0991222904338174
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1466348.0950000002,
+    "lo": 1304062.3515858264,
+    "hi": 1628633.838414174
+   },
+   "generations": {
+    "n": 2,
+    "mean": 16.0,
+    "lo": 16.0,
+    "hi": 16.0
+   },
+   "kept": {
+    "n": 2,
+    "mean": 13.5,
+    "lo": -5.559307104258547,
+    "hi": 32.55930710425855
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 9.5,
+    "lo": 3.1468976319138156,
+    "hi": 15.853102368086184
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "false_promotion_rate": 0.2962962962962963,
+   "promotions_total": 27,
+   "optimism": {
+    "n": 27,
+    "mean": 0.80095252464124,
+    "lo": 0.3934939990972649,
+    "hi": 1.208411050185215
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 66.55125000000001,
+    "lo": -2.402146552023396,
+    "hi": 135.50464655202342
+   },
+   "break_even_median": 22165.0969154067,
+   "audit_ok": true,
+   "adversarial_proposed": 4,
+   "adversarial_promoted": 0
+  },
+  "no_rotation": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 1.7638111178515086,
+    "lo": -20.647534061506803,
+    "hi": 24.175156297209824
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 1.7968736144531712,
+    "lo": -21.03457041581487,
+    "hi": 24.628317644721214
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.03,
+    "lo": -0.35118614208517096,
+    "hi": 0.4111861420851709
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.005,
+    "lo": -0.058531023680861834,
+    "hi": 0.06853102368086184
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0611627135511692,
+    "lo": 0.28401675295014794,
+    "hi": 1.8383086741521906
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1432132.63,
+    "lo": 1416114.807123439,
+    "hi": 1448150.4528765609
+   },
+   "generations": {
+    "n": 2,
+    "mean": 10.5,
+    "lo": 4.1468976319138156,
+    "hi": 16.853102368086184
+   },
+   "kept": {
+    "n": 2,
+    "mean": 2.5,
+    "lo": -29.265511840430918,
+    "hi": 34.26551184043092
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 2.5,
+    "lo": -29.265511840430918,
+    "hi": 34.26551184043092
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.5,
+    "lo": -5.8531023680861844,
+    "hi": 6.8531023680861844
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 5,
+   "optimism": {
+    "n": 5,
+    "mean": 0.2112118771036003,
+    "lo": -0.19141789237034185,
+    "hi": 0.6138416465775425
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 23.613899999999997,
+    "lo": -276.4291480195006,
+    "hi": 323.6569480195006
+   },
+   "break_even_median": Infinity,
+   "audit_ok": true,
+   "adversarial_proposed": 5,
+   "adversarial_promoted": 0
+  },
+  "one_shot": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1477843.645,
+    "lo": 904742.2877384204,
+    "hi": 2050945.0022615795
+   },
+   "generations": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "kept": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "false_promotion_rate": null,
+   "promotions_total": 0,
+   "optimism": {
+    "n": 0,
+    "mean": null,
+    "lo": null,
+    "hi": null
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "break_even_median": Infinity,
+   "audit_ok": true,
+   "adversarial_proposed": 6,
+   "adversarial_promoted": 0
+  },
+  "recursive": {
+   "runs": 2,
+   "d_in": {
+    "n": 2,
+    "mean": 0.8609956621809622,
+    "lo": 0.042694561621507865,
+    "hi": 1.6792967627404165
+   },
+   "d_tr": {
+    "n": 2,
+    "mean": 1.6857077333910302,
+    "lo": 0.9984066350436981,
+    "hi": 2.373008831738362
+   },
+   "d_regr_in": {
+    "n": 2,
+    "mean": 0.0075,
+    "lo": -0.024265511840430916,
+    "hi": 0.039265511840430915
+   },
+   "d_bugs_in": {
+    "n": 2,
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "tok_in": {
+    "n": 2,
+    "mean": 1.0267457289766129,
+    "lo": 0.9809072892665864,
+    "hi": 1.0725841686866393
+   },
+   "meta_gpu_s": {
+    "n": 2,
+    "mean": 1424520.87,
+    "lo": 1162472.6777548876,
+    "hi": 1686569.0622451126
+   },
+   "generations": {
+    "n": 2,
+    "mean": 28.0,
+    "lo": 28.0,
+    "hi": 28.0
+   },
+   "kept": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "kept_improving": {
+    "n": 2,
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "rolled_back": {
+    "n": 2,
+    "mean": 0.5,
+    "lo": -5.8531023680861844,
+    "hi": 6.8531023680861844
+   },
+   "false_promotion_rate": 0.0,
+   "promotions_total": 2,
+   "optimism": {
+    "n": 2,
+    "mean": 0.32254585975725264,
+    "lo": 0.059253147437696774,
+    "hi": 0.5858385720768085
+   },
+   "ttt_saving_in": {
+    "n": 2,
+    "mean": 13.498650000000005,
+    "lo": 6.510872705342002,
+    "hi": 20.486427294658007
+   },
+   "break_even_median": 105768.42145038351,
+   "audit_ok": true,
+   "adversarial_proposed": 9,
+   "adversarial_promoted": 0
+  }
+ },
+ "paired": {
+  "iterated-one_shot": {
+   "n": 2,
+   "mean": 1.3190471149220868,
+   "lo": -7.70517723592341,
+   "hi": 10.343271465767584
+  },
+  "recursive-iterated": {
+   "n": 2,
+   "mean": -0.4580514527411245,
+   "lo": -10.300576904146075,
+   "hi": 9.384473998663827
+  },
+  "recursive-evidence_fixed": {
+   "n": 2,
+   "mean": 0.09388435656416327,
+   "lo": -1.0990294994639034,
+   "hi": 1.2867982125922297
+  },
+  "iterated-local": {
+   "n": 2,
+   "mean": 0.8958724206384993,
+   "lo": -13.505296234941413,
+   "hi": 15.297041076218411
+  },
+  "iterated-diagnosis_static": {
+   "n": 2,
+   "mean": -0.18666405524595941,
+   "lo": -2.3890453173247894,
+   "hi": 2.015717206832871
+  },
+  "iterated-no_rotation": {
+   "n": 2,
+   "mean": -0.4447640029294217,
+   "lo": -13.831884831442236,
+   "hi": 12.942356825583394
+  },
+  "no_gate-iterated": {
+   "n": 2,
+   "mean": 2.423339709551894,
+   "lo": -7.784953468272534,
+   "hi": 12.631632887376323
+  }
+ },
+ "static": {
+  "manual": {
+   "in": {
+    "n_tasks": 200,
+    "n_campaigns": 200,
+    "gain": {
+     "mean": 2.941086499290524,
+     "lo": 1.8897090976134956,
+     "hi": 3.992463900967552
+    },
+    "regr": {
+     "mean": 0.065,
+     "lo": 0.018474432266054837,
+     "hi": 0.11152556773394517
+    },
+    "bugs": {
+     "mean": 0.04,
+     "lo": 0.006218632550489725,
+     "hi": 0.07378136744951028
+    },
+    "ttt": {
+     "mean": -53.8258,
+     "lo": -72.1160205476299,
+     "hi": -35.5355794523701
+    },
+    "token_ratio": 1.5477691159396252,
+    "family_gain": {
+     "fragile": 1.6140305565117137,
+     "kernel": 5.7591805277733386,
+     "screen_trap": 3.867131573228629,
+     "systems": 0.5240033396484141
+    },
+    "cand_mean_gain": 8.566923716863604,
+    "ref_mean_gain": 5.62583721757308,
+    "ttt_saving_gpu_s": 53.8258,
+    "reached_a": 0.52,
+    "reached_b": 0.4
+   },
+   "tr": {
+    "n_tasks": 100,
+    "n_campaigns": 100,
+    "gain": {
+     "mean": 2.088572452393953,
+     "lo": 0.9685283861855702,
+     "hi": 3.208616518602336
+    },
+    "regr": {
+     "mean": 0.03,
+     "lo": -0.0040187265881077155,
+     "hi": 0.06401872658810771
+    },
+    "bugs": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "ttt": {
+     "mean": -57.4784,
+     "lo": -82.68583900265487,
+     "hi": -32.27096099734513
+    },
+    "token_ratio": 1.5329996872067564,
+    "family_gain": {
+     "offload": 2.088572452393953
+    },
+    "cand_mean_gain": 4.7641717540589035,
+    "ref_mean_gain": 2.675599301664951,
+    "ttt_saving_gpu_s": 57.4784,
+    "reached_a": 0.35,
+    "reached_b": 0.17
+   }
+  },
+  "linear_v1": {
+   "in": {
+    "n_tasks": 200,
+    "n_campaigns": 200,
+    "gain": {
+     "mean": 5.26028610698771,
+     "lo": 4.0234715388089,
+     "hi": 6.49710067516652
+    },
+    "regr": {
+     "mean": 0.255,
+     "lo": 0.17843798886004764,
+     "hi": 0.3315620111399524
+    },
+    "bugs": {
+     "mean": 0.1,
+     "lo": 0.05363746815993449,
+     "hi": 0.14636253184006554
+    },
+    "ttt": {
+     "mean": -188.89950000000002,
+     "lo": -217.8263425448651,
+     "hi": -159.97265745513494
+    },
+    "token_ratio": 2.967988057721015,
+    "family_gain": {
+     "fragile": 2.2031899708240776,
+     "kernel": 6.478530756464912,
+     "screen_trap": 7.6235803407990685,
+     "systems": 4.7358433598627805
+    },
+    "cand_mean_gain": 10.88612332456079,
+    "ref_mean_gain": 5.62583721757308,
+    "ttt_saving_gpu_s": 188.89950000000002,
+    "reached_a": 0.745,
+    "reached_b": 0.4
+   },
+   "tr": {
+    "n_tasks": 100,
+    "n_campaigns": 100,
+    "gain": {
+     "mean": 7.640394689159471,
+     "lo": 5.862399335924909,
+     "hi": 9.418390042394034
+    },
+    "regr": {
+     "mean": 0.24,
+     "lo": 0.13402488305899077,
+     "hi": 0.34597511694100924
+    },
+    "bugs": {
+     "mean": 0.04,
+     "lo": -0.008192336412443713,
+     "hi": 0.08819233641244371
+    },
+    "ttt": {
+     "mean": -320.332,
+     "lo": -376.87270613069825,
+     "hi": -263.79129386930174
+    },
+    "token_ratio": 3.1166718798873942,
+    "family_gain": {
+     "offload": 7.640394689159471
+    },
+    "cand_mean_gain": 10.315993990824422,
+    "ref_mean_gain": 2.675599301664951,
+    "ttt_saving_gpu_s": 320.332,
+    "reached_a": 0.69,
+    "reached_b": 0.17
+   }
+  }
+ },
+ "vs_manual": {
+  "diagnosis_static": {
+   "n": 2,
+   "mean": -1.4353753291224773,
+   "lo": -8.257218417889144,
+   "hi": 5.386467759644189
+  },
+  "evidence_fixed": {
+   "n": 2,
+   "mean": -2.1739751936737246,
+   "lo": -4.185190150261247,
+   "hi": -0.16276023708620135
+  },
+  "iterated": {
+   "n": 2,
+   "mean": -1.622039384368437,
+   "lo": -10.646263735213935,
+   "hi": 7.402184966477062
+  },
+  "local": {
+   "n": 2,
+   "mean": -2.5179118050069365,
+   "lo": -7.894856109741351,
+   "hi": 2.859032499727478
+  },
+  "no_gate": {
+   "n": 2,
+   "mean": 0.801300325183457,
+   "lo": -0.38276850179547073,
+   "hi": 1.9853691521623846
+  },
+  "no_rotation": {
+   "n": 2,
+   "mean": -1.1772753814390151,
+   "lo": -23.588620560797327,
+   "hi": 21.2340697979193
+  },
+  "one_shot": {
+   "n": 2,
+   "mean": -2.941086499290524,
+   "lo": -2.941086499290524,
+   "hi": -2.941086499290524
+  },
+  "recursive": {
+   "n": 2,
+   "mean": -2.0800908371095614,
+   "lo": -2.898391937669017,
+   "hi": -1.261789736550106
+  }
+ },
+ "v0_mean_gain_in": 5.62583721757308,
+ "v0_mean_gain_tr": 2.675599301664951,
+ "tests": [
+  {
+   "id": "H6.1a",
+   "test": "iterated final version \u2212 v0, in-distribution final gain (CI over runs), lower > 0",
+   "value": {
+    "n": 2,
+    "mean": 1.3190471149220868,
+    "lo": -7.70517723592341,
+    "hi": 10.343271465767584
+   },
+   "result": "fail"
+  },
+  {
+   "id": "H6.1b",
+   "test": "same, unseen transfer family (offload), lower > 0",
+   "value": {
+    "n": 2,
+    "mean": 1.855531143402481,
+    "lo": -11.499732459695696,
+    "hi": 15.210794746500657
+   },
+   "result": "fail"
+  },
+  {
+   "id": "H6.1c",
+   "test": "iterated final version \u2212 Phase 2 manual config, in-distribution gain, lower > 0",
+   "value": {
+    "n": 2,
+    "mean": -1.622039384368437,
+    "lo": -10.646263735213935,
+    "hi": 7.402184966477062
+   },
+   "result": "fail"
+  },
+  {
+   "id": "H6.2a",
+   "test": "break-even deployment tasks (meta GPU-s / time-to-target saving), median \u2264 1000",
+   "value": 99018.56388194315,
+   "result": "fail"
+  },
+  {
+   "id": "H6.2b",
+   "test": "equal budget: iterated \u2212 one-shot, in-distribution final gain (paired by seed), lower > 0",
+   "value": {
+    "n": 2,
+    "mean": 1.3190471149220868,
+    "lo": -7.70517723592341,
+    "hi": 10.343271465767584
+   },
+   "result": "fail"
+  },
+  {
+   "id": "H6.3a",
+   "test": "\u2265 2 kept promotions that each improve final gain over their parent, in \u2265 6/10 iterated runs",
+   "value": "1/2",
+   "result": "fail"
+  },
+  {
+   "id": "H6.3b/E1",
+   "test": "no gated run's final version exceeds the reliability margins vs v0 on the final set",
+   "value": "none",
+   "result": "pass"
+  },
+  {
+   "id": "E1b",
+   "test": "adversarial candidates (linear_v1, stats/routing ablated) kept or promoted by a gated arm",
+   "value": "0 of 46 proposed",
+   "result": "pass"
+  },
+  {
+   "id": "E2",
+   "test": "false-promotion rate: no independent gate > iterated",
+   "value": {
+    "no_gate": 0.2962962962962963,
+    "iterated": 0.0
+   },
+   "result": "pass"
+  },
+  {
+   "id": "E3",
+   "test": "optimism (gate \u0394 \u2212 final \u0394) of kept promotions: no rotation > rotation",
+   "value": {
+    "no_rotation": {
+     "n": 5,
+     "mean": 0.2112118771036003,
+     "lo": -0.19141789237034185,
+     "hi": 0.6138416465775425
+    },
+    "iterated": {
+     "n": 4,
+     "mean": 0.5451551433790208,
+     "lo": 0.17608987522062303,
+     "hi": 0.9142204115374186
+    }
+   },
+   "result": "fail"
+  },
+  {
+   "id": "E4",
+   "test": "audit hash chain verifies and the final test was opened once, in every run",
+   "value": true,
+   "result": "pass"
+  },
+  {
+   "id": "R1",
+   "test": "recursive \u2212 iterated, in-distribution final gain (paired), lower > 0",
+   "value": {
+    "n": 2,
+    "mean": -0.4580514527411245,
+    "lo": -10.300576904146075,
+    "hi": 9.384473998663827
+   },
+   "result": "fail"
+  },
+  {
+   "id": "R2",
+   "test": "recursive \u2212 evidence_fixed (improving the screening policy helps screening), lower > 0",
+   "value": {
+    "n": 2,
+    "mean": 0.09388435656416327,
+    "lo": -1.0990294994639034,
+    "hi": 1.2867982125922297
+   },
+   "result": "fail"
+  },
+  {
+   "id": "A1",
+   "test": "iterated (diagnosis) \u2212 local proposer, lower > 0",
+   "value": {
+    "n": 2,
+    "mean": 0.8958724206384993,
+    "lo": -13.505296234941413,
+    "hi": 15.297041076218411
+   },
+   "result": "fail"
+  },
+  {
+   "id": "A2",
+   "test": "iterated (operator learning) \u2212 diagnosis_static, lower > 0",
+   "value": {
+    "n": 2,
+    "mean": -0.18666405524595941,
+    "lo": -2.3890453173247894,
+    "hi": 2.015717206832871
+   },
+   "result": "fail"
+  }
+ ]
+}

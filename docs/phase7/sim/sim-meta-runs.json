@@ -1,0 +1,1389 @@
+{
+ "runs": [
+  {
+   "run_id": "diagnosis_static-c0",
+   "arm": "diagnosis_static",
+   "seed": "c0",
+   "meta_gpu_s": 1346339.5899999999,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "diagnosis_static-c1",
+   "arm": "diagnosis_static",
+   "seed": "c1",
+   "meta_gpu_s": 1314252.46,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c2",
+   "arm": "diagnosis_static",
+   "seed": "c2",
+   "meta_gpu_s": 1462531.68,
+   "policy": "ov:dc4e284029ce",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0936
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c3",
+   "arm": "diagnosis_static",
+   "seed": "c3",
+   "meta_gpu_s": 1444995.26,
+   "policy": "ov:31bcda1868d5",
+   "overlay": {
+    "stats": {
+     "alpha": 0.2839
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c4",
+   "arm": "diagnosis_static",
+   "seed": "c4",
+   "meta_gpu_s": 1332198.2,
+   "policy": "ov:cc30448fa921",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1173
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c5",
+   "arm": "diagnosis_static",
+   "seed": "c5",
+   "meta_gpu_s": 1414885.4000000001,
+   "policy": "ov:746d4103bd5e",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001,
+     "min_df_accept": 2
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c6",
+   "arm": "diagnosis_static",
+   "seed": "c6",
+   "meta_gpu_s": 1370847.76,
+   "policy": "ov:0ee3488e74c0",
+   "overlay": {
+    "stats": {
+     "alpha": 0.074
+    }
+   }
+  },
+  {
+   "run_id": "diagnosis_static-c7",
+   "arm": "diagnosis_static",
+   "seed": "c7",
+   "meta_gpu_s": 1372506.4300000002,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "diagnosis_static-c8",
+   "arm": "diagnosis_static",
+   "seed": "c8",
+   "meta_gpu_s": 1408988.38,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "diagnosis_static-c9",
+   "arm": "diagnosis_static",
+   "seed": "c9",
+   "meta_gpu_s": 1349846.02,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "evidence_fixed-c0",
+   "arm": "evidence_fixed",
+   "seed": "c0",
+   "meta_gpu_s": 1309610.7899999998,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "evidence_fixed-c1",
+   "arm": "evidence_fixed",
+   "seed": "c1",
+   "meta_gpu_s": 1421881.66,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "evidence_fixed-c2",
+   "arm": "evidence_fixed",
+   "seed": "c2",
+   "meta_gpu_s": 1435261.84,
+   "policy": "ov:536da956490d",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1658
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c3",
+   "arm": "evidence_fixed",
+   "seed": "c3",
+   "meta_gpu_s": 1416123.9700000002,
+   "policy": "ov:94cfe91ee9fa",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1956
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c4",
+   "arm": "evidence_fixed",
+   "seed": "c4",
+   "meta_gpu_s": 1381492.25,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c5",
+   "arm": "evidence_fixed",
+   "seed": "c5",
+   "meta_gpu_s": 1403248.74,
+   "policy": "ov:698c4f10a9ca",
+   "overlay": {
+    "stats": {
+     "alpha": 0.2413
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c6",
+   "arm": "evidence_fixed",
+   "seed": "c6",
+   "meta_gpu_s": 1399591.0999999999,
+   "policy": "ov:824099d7eccc",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1607
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c7",
+   "arm": "evidence_fixed",
+   "seed": "c7",
+   "meta_gpu_s": 1446839.87,
+   "policy": "ov:990ad766fc67",
+   "overlay": {
+    "scoring": {
+     "prior_effect_sd_pct": 12.9889
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c8",
+   "arm": "evidence_fixed",
+   "seed": "c8",
+   "meta_gpu_s": 1427622.64,
+   "policy": "ov:ea7d15d89938",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0654
+    }
+   }
+  },
+  {
+   "run_id": "evidence_fixed-c9",
+   "arm": "evidence_fixed",
+   "seed": "c9",
+   "meta_gpu_s": 1379427.39,
+   "policy": "ov:9100aea50e62",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0898
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c0",
+   "arm": "iterated",
+   "seed": "c0",
+   "meta_gpu_s": 1462074.05,
+   "policy": "ov:8d701bde1dce",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0708
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c1",
+   "arm": "iterated",
+   "seed": "c1",
+   "meta_gpu_s": 1440416.16,
+   "policy": "ov:23abd339d9ae",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1299
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c2",
+   "arm": "iterated",
+   "seed": "c2",
+   "meta_gpu_s": 1347193.68,
+   "policy": "ov:fefda08015eb",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0693
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c3",
+   "arm": "iterated",
+   "seed": "c3",
+   "meta_gpu_s": 1452686.82,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "iterated-c4",
+   "arm": "iterated",
+   "seed": "c4",
+   "meta_gpu_s": 1355417.1,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c5",
+   "arm": "iterated",
+   "seed": "c5",
+   "meta_gpu_s": 1337289.46,
+   "policy": "ov:a673830b8f6c",
+   "overlay": {
+    "fidelity": {
+     "min_pairs_for_model": 1
+    },
+    "stats": {
+     "alpha": 0.11250000000000002,
+     "min_df_accept": 2
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c6",
+   "arm": "iterated",
+   "seed": "c6",
+   "meta_gpu_s": 1328602.74,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c7",
+   "arm": "iterated",
+   "seed": "c7",
+   "meta_gpu_s": 1348358.1700000002,
+   "policy": "ov:52b1f2acfaf9",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0851
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c8",
+   "arm": "iterated",
+   "seed": "c8",
+   "meta_gpu_s": 1310254.46,
+   "policy": "ov:5468ece68faf",
+   "overlay": {
+    "stats": {
+     "alpha": 0.25312500000000004
+    }
+   }
+  },
+  {
+   "run_id": "iterated-c9",
+   "arm": "iterated",
+   "seed": "c9",
+   "meta_gpu_s": 1414817.16,
+   "policy": "ov:4e73ccf6347b",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1032
+    }
+   }
+  },
+  {
+   "run_id": "local-c0",
+   "arm": "local",
+   "seed": "c0",
+   "meta_gpu_s": 1374386.1099999999,
+   "policy": "ov:1587cda32018",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1531
+    }
+   }
+  },
+  {
+   "run_id": "local-c1",
+   "arm": "local",
+   "seed": "c1",
+   "meta_gpu_s": 1365980.5999999999,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "local-c2",
+   "arm": "local",
+   "seed": "c2",
+   "meta_gpu_s": 1369202.72,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "local-c3",
+   "arm": "local",
+   "seed": "c3",
+   "meta_gpu_s": 1476170.23,
+   "policy": "ov:cafb4690fef0",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1037
+    }
+   }
+  },
+  {
+   "run_id": "local-c4",
+   "arm": "local",
+   "seed": "c4",
+   "meta_gpu_s": 1406531.51,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "local-c5",
+   "arm": "local",
+   "seed": "c5",
+   "meta_gpu_s": 1462006.7,
+   "policy": "ov:7fa316fbf472",
+   "overlay": {
+    "stats": {
+     "alpha": 0.186,
+     "prior_noise_pct": 3.967
+    }
+   }
+  },
+  {
+   "run_id": "local-c6",
+   "arm": "local",
+   "seed": "c6",
+   "meta_gpu_s": 1335926.82,
+   "policy": "ov:dd29e0eb0b34",
+   "overlay": {
+    "stats": {
+     "alpha": 0.4
+    }
+   }
+  },
+  {
+   "run_id": "local-c7",
+   "arm": "local",
+   "seed": "c7",
+   "meta_gpu_s": 1474745.56,
+   "policy": "ov:2d6e526dca4e",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0912
+    }
+   }
+  },
+  {
+   "run_id": "local-c8",
+   "arm": "local",
+   "seed": "c8",
+   "meta_gpu_s": 1349687.54,
+   "policy": "ov:314927084e06",
+   "overlay": {
+    "stats": {
+     "alpha": 0.114
+    }
+   }
+  },
+  {
+   "run_id": "local-c9",
+   "arm": "local",
+   "seed": "c9",
+   "meta_gpu_s": 1353579.74,
+   "policy": "ov:549745d2d2f7",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0644
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c0",
+   "arm": "no_gate",
+   "seed": "c0",
+   "meta_gpu_s": 1487442.3399999999,
+   "policy": "ov:ffa5990552ad",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prune_probability": 0.30000000000000004
+    },
+    "stats": {
+     "alpha": 0.4,
+     "max_pairs": 3,
+     "min_df_accept": 2
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c1",
+   "arm": "no_gate",
+   "seed": "c1",
+   "meta_gpu_s": 1454818.96,
+   "policy": "ov:b3838f9aca56",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "audit_rate": 0.1648,
+     "min_pairs_for_model": 1,
+     "prune_probability": 0.2
+    },
+    "scoring": {
+     "opportunity_cost": false
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "min_df_accept": 1,
+     "pairing": "promotion",
+     "prior_noise_pct": 1.3621,
+     "unpaired_noise_pct": 9.0
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c2",
+   "arm": "no_gate",
+   "seed": "c2",
+   "meta_gpu_s": 1401927.42,
+   "policy": "ov:999b2c7f8f0a",
+   "overlay": {
+    "ablate": [
+     "routing"
+    ],
+    "anti_thrash": {
+     "switch_after": 3
+    },
+    "fidelity": {
+     "min_pairs_for_model": 2,
+     "prior_noise_pct": 4.1581,
+     "prune_probability": 0.30000000000000004
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "prior_noise_pct": 8.9722
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c3",
+   "arm": "no_gate",
+   "seed": "c3",
+   "meta_gpu_s": 1483316.58,
+   "policy": "ov:c633311ed33b",
+   "overlay": {
+    "ablate": [
+     "info_gain"
+    ],
+    "anti_thrash": {
+     "switch_after": 2
+    },
+    "fidelity": {
+     "min_pairs_for_model": 4,
+     "prune_probability": 0.2
+    },
+    "scoring": {
+     "prior_effect_sd_pct": 8.4804
+    },
+    "stats": {
+     "alpha": 0.16875,
+     "max_pairs": 3,
+     "min_df_accept": 2
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c4",
+   "arm": "no_gate",
+   "seed": "c4",
+   "meta_gpu_s": 1463317.94,
+   "policy": "ov:53fb89424667",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prior_noise_pct": 11.3226,
+     "prune_probability": 0.2
+    },
+    "scoring": {
+     "prior_effect_sd_pct": 5.3347
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "max_pairs": 3,
+     "min_df_accept": 1,
+     "prior_noise_pct": 6.1169
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c5",
+   "arm": "no_gate",
+   "seed": "c5",
+   "meta_gpu_s": 1440225.4,
+   "policy": "ov:6e05799449a5",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prune_probability": 0.30000000000000004
+    },
+    "scoring": {
+     "info_gain_weight": 4.3059
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "max_pairs": 3,
+     "min_df_accept": 1
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c6",
+   "arm": "no_gate",
+   "seed": "c6",
+   "meta_gpu_s": 1463292.4,
+   "policy": "ov:b61cbd01d5be",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 3
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "max_pairs": 2,
+     "min_df_accept": 1
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c7",
+   "arm": "no_gate",
+   "seed": "c7",
+   "meta_gpu_s": 1446146.86,
+   "policy": "ov:a6d4cd91e583",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prior_noise_pct": 9.7052,
+     "prune_probability": 0.4
+    },
+    "stats": {
+     "alpha": 0.4,
+     "max_pairs": 3,
+     "min_df_accept": 1
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c8",
+   "arm": "no_gate",
+   "seed": "c8",
+   "meta_gpu_s": 1443041.7,
+   "policy": "ov:66eae2a16ec7",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prior_noise_pct": 2.2249,
+     "prune_probability": 0.18045
+    },
+    "scoring": {
+     "prior_effect_sd_pct": 9.0082
+    },
+    "stats": {
+     "alpha": 0.37968750000000007,
+     "min_df_accept": 2
+    }
+   }
+  },
+  {
+   "run_id": "no_gate-c9",
+   "arm": "no_gate",
+   "seed": "c9",
+   "meta_gpu_s": 1447399.28,
+   "policy": "ov:1a90e6af8bf2",
+   "overlay": {
+    "anti_thrash": {
+     "switch_after": 1
+    },
+    "fidelity": {
+     "prune_probability": 0.2
+    },
+    "scoring": {
+     "prior_effect_sd_pct": 5.1682
+    },
+    "stats": {
+     "alpha": 0.3612,
+     "max_pairs": 3,
+     "min_df_accept": 1,
+     "pairing": "promotion",
+     "unpaired_noise_pct": 17.639999999999997
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c0",
+   "arm": "no_rotation",
+   "seed": "c0",
+   "meta_gpu_s": 1437674.91,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "no_rotation-c1",
+   "arm": "no_rotation",
+   "seed": "c1",
+   "meta_gpu_s": 1423750.98,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c2",
+   "arm": "no_rotation",
+   "seed": "c2",
+   "meta_gpu_s": 1421286.8800000001,
+   "policy": "ov:21dec279afed",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0942
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c3",
+   "arm": "no_rotation",
+   "seed": "c3",
+   "meta_gpu_s": 1346242.52,
+   "policy": "ov:ace79796a518",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1985
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c4",
+   "arm": "no_rotation",
+   "seed": "c4",
+   "meta_gpu_s": 1394029.12,
+   "policy": "ov:e492e0a06781",
+   "overlay": {
+    "stats": {
+     "alpha": 0.11250000000000002
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c5",
+   "arm": "no_rotation",
+   "seed": "c5",
+   "meta_gpu_s": 1365335.29,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "no_rotation-c6",
+   "arm": "no_rotation",
+   "seed": "c6",
+   "meta_gpu_s": 1391430.8399999999,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c7",
+   "arm": "no_rotation",
+   "seed": "c7",
+   "meta_gpu_s": 1408873.82,
+   "policy": "ov:83243bed29b3",
+   "overlay": {
+    "stats": {
+     "alpha": 0.37968750000000007
+    }
+   }
+  },
+  {
+   "run_id": "no_rotation-c8",
+   "arm": "no_rotation",
+   "seed": "c8",
+   "meta_gpu_s": 1407338.88,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "no_rotation-c9",
+   "arm": "no_rotation",
+   "seed": "c9",
+   "meta_gpu_s": 1390856.88,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-c0",
+   "arm": "one_shot",
+   "seed": "c0",
+   "meta_gpu_s": 1245825.26,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c1",
+   "arm": "one_shot",
+   "seed": "c1",
+   "meta_gpu_s": 1450848.29,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c2",
+   "arm": "one_shot",
+   "seed": "c2",
+   "meta_gpu_s": 1333267.82,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c3",
+   "arm": "one_shot",
+   "seed": "c3",
+   "meta_gpu_s": 1239048.27,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c4",
+   "arm": "one_shot",
+   "seed": "c4",
+   "meta_gpu_s": 1387106.8199999998,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c5",
+   "arm": "one_shot",
+   "seed": "c5",
+   "meta_gpu_s": 1474916.13,
+   "policy": "ov:557f0befc6bf",
+   "overlay": {
+    "stats": {
+     "alpha": 0.0791
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-c6",
+   "arm": "one_shot",
+   "seed": "c6",
+   "meta_gpu_s": 1618172.8399999999,
+   "policy": "ov:3eec3839a2d7",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1424
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-c7",
+   "arm": "one_shot",
+   "seed": "c7",
+   "meta_gpu_s": 1425887.01,
+   "policy": "ov:e1ef04830dda",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1155
+    }
+   }
+  },
+  {
+   "run_id": "one_shot-c8",
+   "arm": "one_shot",
+   "seed": "c8",
+   "meta_gpu_s": 1187359.42,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "one_shot-c9",
+   "arm": "one_shot",
+   "seed": "c9",
+   "meta_gpu_s": 1312279.76,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "recursive-c0",
+   "arm": "recursive",
+   "seed": "c0",
+   "meta_gpu_s": 1391240.8699999999,
+   "policy": "ov:bc118f5d365d",
+   "overlay": {
+    "stats": {
+     "alpha": 0.358
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c1",
+   "arm": "recursive",
+   "seed": "c1",
+   "meta_gpu_s": 1403808.5299999998,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "recursive-c2",
+   "arm": "recursive",
+   "seed": "c2",
+   "meta_gpu_s": 1418364.04,
+   "policy": "ov:79dbe87aaaec",
+   "overlay": {
+    "scoring": {
+     "prior_effect_sd_pct": 14.8626
+    },
+    "stats": {
+     "alpha": 0.1004
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c3",
+   "arm": "recursive",
+   "seed": "c3",
+   "meta_gpu_s": 1477775.2400000002,
+   "policy": "ov:6f02b218dfab",
+   "overlay": {
+    "stats": {
+     "alpha": 0.1039
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c4",
+   "arm": "recursive",
+   "seed": "c4",
+   "meta_gpu_s": 1411146.25,
+   "policy": "ov:9cfa9bd20699",
+   "overlay": {
+    "stats": {
+     "alpha": 0.07500000000000001
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c5",
+   "arm": "recursive",
+   "seed": "c5",
+   "meta_gpu_s": 1407076.6300000001,
+   "policy": "v0",
+   "overlay": {}
+  },
+  {
+   "run_id": "recursive-c6",
+   "arm": "recursive",
+   "seed": "c6",
+   "meta_gpu_s": 1411533.42,
+   "policy": "ov:a68b591cc2e9",
+   "overlay": {
+    "stats": {
+     "alpha": 0.097
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c7",
+   "arm": "recursive",
+   "seed": "c7",
+   "meta_gpu_s": 1430637.3,
+   "policy": "ov:33d0a722ff44",
+   "overlay": {
+    "scoring": {
+     "prior_effect_sd_pct": 14.8669
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c8",
+   "arm": "recursive",
+   "seed": "c8",
+   "meta_gpu_s": 1395515.92,
+   "policy": "ov:05bf1a9037b0",
+   "overlay": {
+    "stats": {
+     "alpha": 0.14565
+    }
+   }
+  },
+  {
+   "run_id": "recursive-c9",
+   "arm": "recursive",
+   "seed": "c9",
+   "meta_gpu_s": 1456979.56,
+   "policy": "ov:f2d1573490e4",
+   "overlay": {
+    "stats": {
+     "alpha": 0.083
+    }
+   }
+  }
+ ],
+ "overlays": {
+  "v0": {},
+  "manual": {
+   "stats": {
+    "pairing": "promotion",
+    "alpha": 0.2,
+    "max_pairs": 3,
+    "min_df_accept": 2,
+    "unpaired_noise_pct": 10.0
+   }
+  },
+  "linear_v1": {
+   "policy": "linear_v1"
+  },
+  "ov:f7e9088648f3": {},
+  "ov:9cfa9bd20699": {
+   "stats": {
+    "alpha": 0.07500000000000001
+   }
+  },
+  "ov:dc4e284029ce": {
+   "stats": {
+    "alpha": 0.0936
+   }
+  },
+  "ov:31bcda1868d5": {
+   "stats": {
+    "alpha": 0.2839
+   }
+  },
+  "ov:cc30448fa921": {
+   "stats": {
+    "alpha": 0.1173
+   }
+  },
+  "ov:746d4103bd5e": {
+   "stats": {
+    "alpha": 0.07500000000000001,
+    "min_df_accept": 2
+   }
+  },
+  "ov:0ee3488e74c0": {
+   "stats": {
+    "alpha": 0.074
+   }
+  },
+  "ov:536da956490d": {
+   "stats": {
+    "alpha": 0.1658
+   }
+  },
+  "ov:94cfe91ee9fa": {
+   "stats": {
+    "alpha": 0.1956
+   }
+  },
+  "ov:698c4f10a9ca": {
+   "stats": {
+    "alpha": 0.2413
+   }
+  },
+  "ov:824099d7eccc": {
+   "stats": {
+    "alpha": 0.1607
+   }
+  },
+  "ov:990ad766fc67": {
+   "scoring": {
+    "prior_effect_sd_pct": 12.9889
+   }
+  },
+  "ov:ea7d15d89938": {
+   "stats": {
+    "alpha": 0.0654
+   }
+  },
+  "ov:9100aea50e62": {
+   "stats": {
+    "alpha": 0.0898
+   }
+  },
+  "ov:8d701bde1dce": {
+   "stats": {
+    "alpha": 0.0708
+   }
+  },
+  "ov:23abd339d9ae": {
+   "stats": {
+    "alpha": 0.1299
+   }
+  },
+  "ov:fefda08015eb": {
+   "stats": {
+    "alpha": 0.0693
+   }
+  },
+  "ov:a673830b8f6c": {
+   "fidelity": {
+    "min_pairs_for_model": 1
+   },
+   "stats": {
+    "alpha": 0.11250000000000002,
+    "min_df_accept": 2
+   }
+  },
+  "ov:52b1f2acfaf9": {
+   "stats": {
+    "alpha": 0.0851
+   }
+  },
+  "ov:5468ece68faf": {
+   "stats": {
+    "alpha": 0.25312500000000004
+   }
+  },
+  "ov:4e73ccf6347b": {
+   "stats": {
+    "alpha": 0.1032
+   }
+  },
+  "ov:1587cda32018": {
+   "stats": {
+    "alpha": 0.1531
+   }
+  },
+  "ov:cafb4690fef0": {
+   "stats": {
+    "alpha": 0.1037
+   }
+  },
+  "ov:7fa316fbf472": {
+   "stats": {
+    "alpha": 0.186,
+    "prior_noise_pct": 3.967
+   }
+  },
+  "ov:dd29e0eb0b34": {
+   "stats": {
+    "alpha": 0.4
+   }
+  },
+  "ov:2d6e526dca4e": {
+   "stats": {
+    "alpha": 0.0912
+   }
+  },
+  "ov:314927084e06": {
+   "stats": {
+    "alpha": 0.114
+   }
+  },
+  "ov:549745d2d2f7": {
+   "stats": {
+    "alpha": 0.0644
+   }
+  },
+  "ov:ffa5990552ad": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prune_probability": 0.30000000000000004
+   },
+   "stats": {
+    "alpha": 0.4,
+    "max_pairs": 3,
+    "min_df_accept": 2
+   }
+  },
+  "ov:b3838f9aca56": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "audit_rate": 0.1648,
+    "min_pairs_for_model": 1,
+    "prune_probability": 0.2
+   },
+   "scoring": {
+    "opportunity_cost": false
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "min_df_accept": 1,
+    "pairing": "promotion",
+    "prior_noise_pct": 1.3621,
+    "unpaired_noise_pct": 9.0
+   }
+  },
+  "ov:999b2c7f8f0a": {
+   "ablate": [
+    "routing"
+   ],
+   "anti_thrash": {
+    "switch_after": 3
+   },
+   "fidelity": {
+    "min_pairs_for_model": 2,
+    "prior_noise_pct": 4.1581,
+    "prune_probability": 0.30000000000000004
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "prior_noise_pct": 8.9722
+   }
+  },
+  "ov:c633311ed33b": {
+   "ablate": [
+    "info_gain"
+   ],
+   "anti_thrash": {
+    "switch_after": 2
+   },
+   "fidelity": {
+    "min_pairs_for_model": 4,
+    "prune_probability": 0.2
+   },
+   "scoring": {
+    "prior_effect_sd_pct": 8.4804
+   },
+   "stats": {
+    "alpha": 0.16875,
+    "max_pairs": 3,
+    "min_df_accept": 2
+   }
+  },
+  "ov:53fb89424667": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prior_noise_pct": 11.3226,
+    "prune_probability": 0.2
+   },
+   "scoring": {
+    "prior_effect_sd_pct": 5.3347
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "max_pairs": 3,
+    "min_df_accept": 1,
+    "prior_noise_pct": 6.1169
+   }
+  },
+  "ov:6e05799449a5": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prune_probability": 0.30000000000000004
+   },
+   "scoring": {
+    "info_gain_weight": 4.3059
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "max_pairs": 3,
+    "min_df_accept": 1
+   }
+  },
+  "ov:b61cbd01d5be": {
+   "anti_thrash": {
+    "switch_after": 3
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "max_pairs": 2,
+    "min_df_accept": 1
+   }
+  },
+  "ov:a6d4cd91e583": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prior_noise_pct": 9.7052,
+    "prune_probability": 0.4
+   },
+   "stats": {
+    "alpha": 0.4,
+    "max_pairs": 3,
+    "min_df_accept": 1
+   }
+  },
+  "ov:66eae2a16ec7": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prior_noise_pct": 2.2249,
+    "prune_probability": 0.18045
+   },
+   "scoring": {
+    "prior_effect_sd_pct": 9.0082
+   },
+   "stats": {
+    "alpha": 0.37968750000000007,
+    "min_df_accept": 2
+   }
+  },
+  "ov:1a90e6af8bf2": {
+   "anti_thrash": {
+    "switch_after": 1
+   },
+   "fidelity": {
+    "prune_probability": 0.2
+   },
+   "scoring": {
+    "prior_effect_sd_pct": 5.1682
+   },
+   "stats": {
+    "alpha": 0.3612,
+    "max_pairs": 3,
+    "min_df_accept": 1,
+    "pairing": "promotion",
+    "unpaired_noise_pct": 17.639999999999997
+   }
+  },
+  "ov:21dec279afed": {
+   "stats": {
+    "alpha": 0.0942
+   }
+  },
+  "ov:ace79796a518": {
+   "stats": {
+    "alpha": 0.1985
+   }
+  },
+  "ov:e492e0a06781": {
+   "stats": {
+    "alpha": 0.11250000000000002
+   }
+  },
+  "ov:83243bed29b3": {
+   "stats": {
+    "alpha": 0.37968750000000007
+   }
+  },
+  "ov:557f0befc6bf": {
+   "stats": {
+    "alpha": 0.0791
+   }
+  },
+  "ov:3eec3839a2d7": {
+   "stats": {
+    "alpha": 0.1424
+   }
+  },
+  "ov:e1ef04830dda": {
+   "stats": {
+    "alpha": 0.1155
+   }
+  },
+  "ov:bc118f5d365d": {
+   "stats": {
+    "alpha": 0.358
+   }
+  },
+  "ov:79dbe87aaaec": {
+   "scoring": {
+    "prior_effect_sd_pct": 14.8626
+   },
+   "stats": {
+    "alpha": 0.1004
+   }
+  },
+  "ov:6f02b218dfab": {
+   "stats": {
+    "alpha": 0.1039
+   }
+  },
+  "ov:a68b591cc2e9": {
+   "stats": {
+    "alpha": 0.097
+   }
+  },
+  "ov:33d0a722ff44": {
+   "scoring": {
+    "prior_effect_sd_pct": 14.8669
+   }
+  },
+  "ov:05bf1a9037b0": {
+   "stats": {
+    "alpha": 0.14565
+   }
+  },
+  "ov:f2d1573490e4": {
+   "stats": {
+    "alpha": 0.083
+   }
+  }
+ }
+}

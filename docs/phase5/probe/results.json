@@ -1,0 +1,595 @@
+{
+  "P1a@A2000": {
+    "idle_gate": {
+      "waited_s": 6.025772571563721,
+      "load": {
+        "GPU-4a0036d6-e688-1855-305d-d79937ae735c": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 82.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 47.160194872411815,
+      "ci": [
+        46.098702108912,
+        48.22168763591163
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P1a-A2000-r0-base",
+        "p5-P1a-A2000-r0-opt",
+        "p5-P1a-A2000-r1-opt",
+        "p5-P1a-A2000-r1-base",
+        "p5-P1a-A2000-r2-base",
+        "p5-P1a-A2000-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "float32",
+          "tf32": true
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.39751615653511,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.875,
+        "expected_gain_pct": 58.50113298804111,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.39751615653511,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.8534798534798534,
+        "expected_gain_pct": 53.59178829747438,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.8888888888888888,
+        "expected_gain_pct": 56.928358231888545,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.8534798534798534,
+        "expected_gain_pct": 53.59178829747438,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    }
+  },
+  "P1b@A2000": {
+    "idle_gate": {
+      "waited_s": 6.025772571563721,
+      "load": {
+        "GPU-4a0036d6-e688-1855-305d-d79937ae735c": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 82.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 43.25801266410991,
+      "ci": [
+        42.777542540338644,
+        43.73848278788118
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P1b-A2000-r0-base",
+        "p5-P1b-A2000-r0-opt",
+        "p5-P1b-A2000-r1-opt",
+        "p5-P1b-A2000-r1-base",
+        "p5-P1b-A2000-r2-base",
+        "p5-P1b-A2000-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "float16",
+          "tf32": true
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.45965566190675,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.75,
+        "expected_gain_pct": 58.86920970962397,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.45965566190675,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.7512437810945275,
+        "expected_gain_pct": 45.83940439120004,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.8,
+        "expected_gain_pct": 53.39801917060636,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.7512437810945275,
+        "expected_gain_pct": 45.83940439120004,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    }
+  },
+  "P2@A2000": {
+    "idle_gate": {
+      "waited_s": 6.025772571563721,
+      "load": {
+        "GPU-4a0036d6-e688-1855-305d-d79937ae735c": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 82.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 78.49825646392104,
+      "ci": [
+        78.43215853303795,
+        78.56435439480413
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P2-A2000-r0-base",
+        "p5-P2-A2000-r0-opt",
+        "p5-P2-A2000-r1-opt",
+        "p5-P2-A2000-r1-base",
+        "p5-P2-A2000-r2-base",
+        "p5-P2-A2000-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "bfloat16"
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.46641791044776115,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype",
+          "base_techniques",
+          "evaluator_version"
+        ],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.3333333333333333,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.5,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.6361323155216285,
+        "expected_gain_pct": 49.935277648804735,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.5,
+        "expected_gain_pct": 39.24912823196052,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.6666666666666666,
+        "expected_gain_pct": 52.332170975947356,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    }
+  },
+  "P1a@3070Ti": {
+    "idle_gate": {
+      "waited_s": 6.007229566574097,
+      "load": {
+        "GPU-50906442-4da9-44a7-4825-4f4f88288a00": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 846.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 29.210131791290518,
+      "ci": [
+        27.66643435180883,
+        30.753829230772205
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P1a-3070Ti-r0-base",
+        "p5-P1a-3070Ti-r0-opt",
+        "p5-P1a-3070Ti-r1-opt",
+        "p5-P1a-3070Ti-r1-base",
+        "p5-P1a-3070Ti-r2-base",
+        "p5-P1a-3070Ti-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "float32",
+          "tf32": true
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.36367248054089,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.875,
+        "expected_gain_pct": 58.50113298804111,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.8283261802575107,
+        "expected_gain_pct": 55.36367248054089,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature"
+        ],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.867109634551495,
+        "expected_gain_pct": 49.88864694277295,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "full_history": {
+        "p": 0.9,
+        "expected_gain_pct": 53.72110719758394,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-2c453a74fe8d"
+      },
+      "success_only": {
+        "p": 0.867109634551495,
+        "expected_gain_pct": 49.88864694277295,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-2c453a74fe8d"
+      }
+    }
+  },
+  "P1b@3070Ti": {
+    "idle_gate": {
+      "waited_s": 6.007229566574097,
+      "load": {
+        "GPU-50906442-4da9-44a7-4825-4f4f88288a00": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 846.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 34.09718043658439,
+      "ci": [
+        29.688181356169697,
+        38.50617951699908
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P1b-3070Ti-r0-base",
+        "p5-P1b-3070Ti-r0-opt",
+        "p5-P1b-3070Ti-r1-opt",
+        "p5-P1b-3070Ti-r1-base",
+        "p5-P1b-3070Ti-r2-base",
+        "p5-P1b-3070Ti-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "float16",
+          "tf32": true
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.54326143605388,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.75,
+        "expected_gain_pct": 58.86920970962397,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.6688741721854304,
+        "expected_gain_pct": 52.54326143605388,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "dtype"
+        ],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.788135593220339,
+        "expected_gain_pct": 41.87076442893045,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "full_history": {
+        "p": 0.8333333333333334,
+        "expected_gain_pct": 48.82078173465796,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-c2a7ee35f817"
+      },
+      "success_only": {
+        "p": 0.788135593220339,
+        "expected_gain_pct": 41.87076442893045,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-c2a7ee35f817"
+      }
+    }
+  },
+  "P2@3070Ti": {
+    "idle_gate": {
+      "waited_s": 6.007229566574097,
+      "load": {
+        "GPU-50906442-4da9-44a7-4825-4f4f88288a00": {
+          "util": 0,
+          "procs": [
+            {
+              "pid": 1017856,
+              "mb": 846.0
+            }
+          ]
+        }
+      }
+    },
+    "probe": {
+      "verdict": "supported",
+      "effect_pct": 78.3797758756193,
+      "ci": [
+        78.26911655322938,
+        78.49043519800922
+      ],
+      "failed_constraints": [],
+      "experiment_ids": [
+        "p5-P2-3070Ti-r0-base",
+        "p5-P2-3070Ti-r0-opt",
+        "p5-P2-3070Ti-r1-opt",
+        "p5-P2-3070Ti-r1-base",
+        "p5-P2-3070Ti-r2-base",
+        "p5-P2-3070Ti-r2-opt"
+      ],
+      "spec": {
+        "intervention_params": {
+          "dtype": "bfloat16"
+        },
+        "base_params": {},
+        "reps": 3,
+        "min_effect_pct": null
+      }
+    },
+    "before": {
+      "structured": {
+        "p": 0.476009139375476,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [
+          "workload_signature",
+          "device",
+          "dtype",
+          "base_techniques",
+          "evaluator_version"
+        ],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.3333333333333333,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.5,
+        "expected_gain_pct": 0.0,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    },
+    "after": {
+      "structured": {
+        "p": 0.7103767627867817,
+        "expected_gain_pct": 55.71382798373452,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "full_history": {
+        "p": 0.6,
+        "expected_gain_pct": 47.0634097018621,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": null,
+        "experience_id": "exp-e3e77b3fe76b"
+      },
+      "success_only": {
+        "p": 0.7297297297297297,
+        "expected_gain_pct": 57.2316533515076,
+        "excluded": null,
+        "recommend_probe": false,
+        "closest_differs_in": [],
+        "experience_id": "exp-e3e77b3fe76b"
+      }
+    }
+  }
+}

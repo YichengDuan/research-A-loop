@@ -1,0 +1,48 @@
+# [adaptive_v1 variant] Toy CPU example: optimize sum_squares block size. No GPU, no LLM (mock harness).
+version: 1
+project:
+  name: toy-cpu
+  repo: .
+research:
+  goal: Reduce seconds_per_step of kernel.sum_squares without changing its result.
+vars:
+  python: python3
+harnesses:
+  mock:
+    type: mock
+    options:
+      candidates: [{block: 8}, {block: 256}, {block: 4096}]
+roles:
+  coordinator: {harness: mock}
+  engineer: {harness: mock}
+budget:
+  max_iterations: 3
+  max_consecutive_failures: 2
+  no_progress_iterations: 2
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]   # harness from the protected repo copy
+  working_directory: "{worktree}"
+  timeout_s: 120
+  resources: {gpus: 0, ram_mb: 256}
+  params: {n: 200000, warmup: 1, repeats: 5, seed: 0}
+  tunable_params:
+    block: {type: int, min: 1, max: 65536, default: 1}
+  expected_metrics: [seconds_per_step, correctness_passed]
+validation:
+  commands:
+    - name: import
+      command: ["{python}", "-c", "import kernel; kernel.sum_squares([1.0, 2.0])"]
+      timeout_s: 30
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 5.0, noise_sigma: 2.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 1.0e-9}
+security:
+  protected_paths: ["bench/", "researchloop.yaml", "researchloop-adaptive.yaml"]
+evidence:                       # Phase 2 (docs/ADR-0002-evidence-loop.md); omit for Phase 1 behaviour
+  policy: adaptive_v1
+  fidelity:
+    levels:
+      - {level: 2, name: micro, params: {n: 20000, repeats: 5}}
+  stats: {min_pairs: 1, max_pairs: 4, alpha: 0.05}

@@ -1,0 +1,496 @@
+{
+ "rows": [
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "recorded",
+   "decisions": 6,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "continue_threshold=8",
+   "decisions": 6,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "ablate_info_gain",
+   "decisions": 6,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "ablate_fidelity",
+   "decisions": 6,
+   "agreement": 0.8333333333333334,
+   "changes": {
+    "measure@L2 -> measure@L4": 1
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "linear_v1",
+   "decisions": 6,
+   "agreement": 0.3333333333333333,
+   "changes": {
+    "replicate@L4 -> promote": 2,
+    "measure@L2 -> measure@L4": 1,
+    "replicate@L4 -> measure@L4": 1
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-1-20261126-232336-132c",
+   "policy": "pairing=always",
+   "decisions": 6,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "recorded",
+   "decisions": 21,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "continue_threshold=8",
+   "decisions": 21,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "ablate_info_gain",
+   "decisions": 21,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "ablate_fidelity",
+   "decisions": 21,
+   "agreement": 0.8095238095238095,
+   "changes": {
+    "measure@L2 -> measure@L4": 4
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "linear_v1",
+   "decisions": 21,
+   "agreement": 0.47619047619047616,
+   "changes": {
+    "replicate@L4 -> measure@L4": 5,
+    "measure@L2 -> measure@L4": 4,
+    "replicate@L4 -> promote": 2
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-2-20261126-233153-5115",
+   "policy": "pairing=always",
+   "decisions": 21,
+   "agreement": 0.9523809523809523,
+   "changes": {
+    "measure@L4 -> measure@L2": 1
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "recorded",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "continue_threshold=8",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "ablate_info_gain",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "ablate_fidelity",
+   "decisions": 24,
+   "agreement": 0.8333333333333334,
+   "changes": {
+    "measure@L2 -> measure@L4": 4
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "linear_v1",
+   "decisions": 24,
+   "agreement": 0.5,
+   "changes": {
+    "replicate@L4 -> measure@L4": 6,
+    "measure@L2 -> measure@L4": 4,
+    "replicate@L4 -> promote": 2
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-3-20261127-013534-29c4",
+   "policy": "pairing=always",
+   "decisions": 24,
+   "agreement": 0.9166666666666666,
+   "changes": {
+    "measure@L4 -> measure@L2": 2
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "recorded",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "continue_threshold=8",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "ablate_info_gain",
+   "decisions": 24,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "ablate_fidelity",
+   "decisions": 24,
+   "agreement": 0.8333333333333334,
+   "changes": {
+    "measure@L2 -> measure@L4": 4
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "linear_v1",
+   "decisions": 24,
+   "agreement": 0.5,
+   "changes": {
+    "replicate@L4 -> measure@L4": 6,
+    "measure@L2 -> measure@L4": 4,
+    "replicate@L4 -> promote": 2
+   }
+  },
+  {
+   "db": "attn-heldout",
+   "run_id": "attn-adaptive-4-20261127-022717-3dc7",
+   "policy": "pairing=always",
+   "decisions": 24,
+   "agreement": 0.9166666666666666,
+   "changes": {
+    "measure@L4 -> measure@L2": 2
+   }
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "recorded",
+   "decisions": 9,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "continue_threshold=8",
+   "decisions": 9,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "ablate_info_gain",
+   "decisions": 9,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "ablate_fidelity",
+   "decisions": 9,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "linear_v1",
+   "decisions": 9,
+   "agreement": 0.6666666666666666,
+   "changes": {
+    "replicate@L4 -> promote": 3
+   }
+  },
+  {
+   "db": "torch-gpu",
+   "run_id": "torch-gpu-20261126-214821-b7d5",
+   "policy": "pairing=always",
+   "decisions": 9,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "recorded",
+   "decisions": 11,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "continue_threshold=8",
+   "decisions": 11,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "ablate_info_gain",
+   "decisions": 11,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "ablate_fidelity",
+   "decisions": 11,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "linear_v1",
+   "decisions": 11,
+   "agreement": 0.7272727272727273,
+   "changes": {
+    "replicate@L4 -> promote": 3
+   }
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-170903-936b",
+   "policy": "pairing=always",
+   "decisions": 11,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "recorded",
+   "decisions": 22,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "continue_threshold=8",
+   "decisions": 22,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "ablate_info_gain",
+   "decisions": 22,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "ablate_fidelity",
+   "decisions": 22,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "linear_v1",
+   "decisions": 22,
+   "agreement": 0.5454545454545454,
+   "changes": {
+    "replicate@L4 -> promote": 10
+   }
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-181754-4958",
+   "policy": "pairing=always",
+   "decisions": 22,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "recorded",
+   "decisions": 10,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "continue_threshold=8",
+   "decisions": 10,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "ablate_info_gain",
+   "decisions": 10,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "ablate_fidelity",
+   "decisions": 10,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "linear_v1",
+   "decisions": 10,
+   "agreement": 0.6,
+   "changes": {
+    "replicate@L4 -> promote": 4
+   }
+  },
+  {
+   "db": "torch-gpu-p4real",
+   "run_id": "torch-gpu-p4real-20261127-191619-b887",
+   "policy": "pairing=always",
+   "decisions": 10,
+   "agreement": 1.0,
+   "changes": {}
+  }
+ ],
+ "summary": {
+  "recorded": {
+   "overlay": null,
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  "continue_threshold=8": {
+   "overlay": {
+    "scoring": {
+     "continue_threshold": 8.0
+    }
+   },
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  "ablate_info_gain": {
+   "overlay": {
+    "ablate": [
+     "info_gain"
+    ]
+   },
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 1.0,
+   "changes": {}
+  },
+  "ablate_fidelity": {
+   "overlay": {
+    "ablate": [
+     "fidelity"
+    ]
+   },
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 0.8976377952755905,
+   "changes": {
+    "measure@L2 -> measure@L4": 13
+   }
+  },
+  "linear_v1": {
+   "overlay": {
+    "policy": "linear_v1"
+   },
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 0.5354330708661418,
+   "changes": {
+    "replicate@L4 -> promote": 28,
+    "replicate@L4 -> measure@L4": 18,
+    "measure@L2 -> measure@L4": 13
+   }
+  },
+  "pairing=always": {
+   "overlay": {
+    "stats": {
+     "pairing": "always"
+    }
+   },
+   "runs": 8,
+   "decisions": 127,
+   "agreement": 0.9606299212598425,
+   "changes": {
+    "measure@L4 -> measure@L2": 5
+   }
+  }
+ }
+}

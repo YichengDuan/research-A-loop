@@ -1,0 +1,26 @@
+name: Offline CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Run runtime & benchmark unit tests (0 tokens, no GPU)
+        run: uv run pytest -q -m "not gpu and not harness"
+      - name: Run standalone Trace Viewer tests
+        run: uv run pytest tools/traceview -q
+      - name: Validate rlbench-1 and rlbench-2 contracts
+        run: |
+          uv run python scripts/phase7_contracts.py --check
+          uv run python scripts/phase9_contracts.py --check
+      - name: Verify Phase 8 frozen hashes
+        run: grep -v '~/' docs/phase8/prereg-hashes.txt | sha256sum -c --quiet

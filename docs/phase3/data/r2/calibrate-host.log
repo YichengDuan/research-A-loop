@@ -1,0 +1,3 @@
+GPU-4a0036d6-e688-1855-305d-d79937ae735c (NVIDIA RTX A2000 Laptop GPU): 30 curves -> docs/phase3/data/r2/profiles/GPU-4a0036d6-e688-1855-305d-d79937ae735c.profile.json
+waiting for idle GPU(s) ['GPU-50906442-4da9-44a7-4825-4f4f88288a00']: {'GPU-50906442-4da9-44a7-4825-4f4f88288a00': {'util': 19, 'procs': []}}
+GPU-50906442-4da9-44a7-4825-4f4f88288a00 (NVIDIA GeForce RTX 3070 Ti): 28 curves -> docs/phase3/data/r2/profiles/GPU-50906442-4da9-44a7-4825-4f4f88288a00.profile.json

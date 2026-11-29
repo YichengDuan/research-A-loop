@@ -1,0 +1,14 @@
+# Phase 6 pre-registration freeze, 2026-11-28T03:24:23Z (before any confirmatory meta-seed c0-c9 ran)
+# base commit e7eca5d69c4ecb9b1e768692c5afd26054889cc1 + uncommitted Phase 6 work
+5731223981b77199ad78d056eaa335ff548a3142bed93729ecd8351dcb096963  docs/phase6/PREREGISTRATION.md
+8b0db9bcc17f061d0e397d01be1e9994dd7357fa458c1531b21e9829181b3a13  scripts/phase6_study.py
+9fa8575492c6b7739eb037a680273edc749cd10568752a12ce17cd6ebaace9ac  src/researchloop/rsi/evaluate.py
+89ef79e410d41ad2d06f5c69d52a8908e2d95917c16d5ba05f203a8a5abbc94e  src/researchloop/rsi/gate.py
+1abb564d27933959fb47dc8024621c0c63dd050475b12d100b53b4fd4fbf858d  src/researchloop/rsi/__init__.py
+54aff68044c1ede7b10bd6db3c69e776e92136d8b3367843ae6e7f944522e95f  src/researchloop/rsi/meta.py
+7168c0f2b08ca5b0a595f19979f8a34ac37bf616f3900204dad6fe08bc028fcd  src/researchloop/rsi/propose.py
+6b59361a799f795439a8dbf0faf244923612b6c0f43bc7736d2c88900d7eee92  src/researchloop/rsi/registry.py
+daa67fc94e04ac8b339566eee45e5adc181d9605a4f698964359ace679009ee2  src/researchloop/rsi/screen.py
+ac48144848f5dfbb6a7094dc1296bde77dec12ee197dde2a25eba1d9ee4278b1  src/researchloop/rsi/surface.py
+541123b9e32fe685b0746ba0d971896e366c5480b212b036f6b6c4a9c71632a8  src/researchloop/rsi/tasks.py
+31751e5ce4afe8280c26845254ea4c0136cf3868d1b10d74ed5271dd360d03ca  src/researchloop/evidence/sim.py

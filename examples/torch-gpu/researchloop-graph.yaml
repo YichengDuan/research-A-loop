@@ -1,0 +1,91 @@
+# [Phase 4 real test] GPU example with real agents over ACP, adaptive evidence (Phase 2), the Phase 3
+# hardware model and the Phase 4 hypothesis graph. Coordinator: Antigravity; engineer: Claude Code; reviewer:
+# Codex (runs 1-2 of the Phase 4 real test used Antigravity as reviewer while Codex had no balance). Pinned to the RTX A2000.
+version: 1
+project:
+  name: torch-gpu
+  repo: .
+research:
+  goal: Reduce seconds_per_step of kernel.forward while keeping max_rel_error <= 2e-3.
+vars:
+  python: python3   # set to your PyTorch+CUDA interpreter (e.g. /path/to/conda/envs/torch/bin/python)
+harnesses:
+  coord:        # Antigravity (Gemini), ACP only
+    type: acp
+    options: {command: [agy, acp], session_config: {mode: default}}
+  eng:          # Claude Code (Sonnet) via the ACP bridge
+    type: acp
+    options:
+      command: [claude-agent-acp]
+      session_config: {mode: default}
+      effort_config_id: effort
+      env_unset: [CLAUDECODE, "CLAUDE_CODE_*", "CLAUDE_AGENT_SDK_*", ANTHROPIC_BASE_URL]
+  rev:          # Codex (ChatGPT login) in read-only mode; every write is asked over ACP
+    type: acp
+    options:
+      command: [codex-acp]
+      session_config: {mode: read-only}
+      harness_sandbox: read-only
+      prompt_suffix: >-
+        Write the result file with your file-editing tool (apply_patch), never with a shell command or
+        redirect; shell writes are denied.
+roles:
+  coordinator: {harness: coord, timeout_s: 600}
+  engineer:
+    harness: eng
+    model: sonnet
+    timeout_s: 1200
+    permissions: {mode: policy, write_scope: worktree, allow_execute: true}
+  reviewer:
+    harness: rev        # Codex: independent of the Claude engineer (Antigravity: `harness: coord`)
+    timeout_s: 600
+    triggers: [candidate_accept, anomaly]
+agents:
+  max_concurrent: 4
+budget:
+  max_iterations: 5
+  max_gpu_seconds: 1200
+  max_agent_calls: 40
+scheduler:
+  busy_vram_threshold_mb: 3000       # desktop + an idle model server hold ~2.3 GiB
+  # allowed_gpu_uuids: [GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]  # optional: pin specific GPU UUID(s)
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]
+  working_directory: "{worktree}"
+  timeout_s: 300
+  resources: {gpus: 1, min_free_vram_mb: 2000, ram_mb: 2000}   # pin with gpu_uuids to compare runs
+  params: {m: 4096, k: 4096, n: 4096, warmup: 5, repeats: 20, seed: 0}
+  tunable_params:
+    dtype: {type: str, choices: [float32, float16, bfloat16]}
+    tf32: {type: bool}
+  expected_metrics: [seconds_per_step, max_rel_error]
+validation:
+  commands:
+    - name: import
+      command: ["{python}", "-c", "import kernel"]
+      timeout_s: 60
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 3.0, noise_sigma: 3.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 2.0e-3}
+  max_peak_vram_mb: 7000
+security:
+  protected_paths: ["bench/", "researchloop.yaml", "researchloop-adaptive.yaml", "researchloop-hwmodel.yaml",
+                    "researchloop-graph.yaml", "hw-model.json"]
+evidence:                       # Phase 2 (docs/ADR-0002-evidence-loop.md); omit for Phase 1 behaviour
+  policy: adaptive_v1
+  fidelity:
+    levels:
+      - {level: 2, name: micro, params: {m: 1024, k: 1024, n: 1024, warmup: 3, repeats: 10}}
+  stats: {min_pairs: 1, max_pairs: 4, alpha: 0.05}
+  hardware_model:               # Phase 3 (docs/ADR-0003-hardware-world-model.md); predictions never ACCEPT
+    enabled: true
+    model_path: hw-model.json   # copy of a fitted model: docs/phase3/data/r2/model-r2dev-schedule.json (hwm-3.1, residual off; protected path)
+    workload: {kind: linear_cast, m: "{m}", k: "{k}", n: "{n}", dtype: "{dtype}", tf32: "{tf32}"}
+    defaults: {dtype: float32, tf32: false}
+    allow_prune: false
+hypothesis_graph:               # Phase 4 (docs/ADR-0004-causal-hypothesis-graph.md); claims need measured evidence
+  enabled: true
+  mechanisms: [pcie, launch, memory, compute]
+  skip_duplicates: true         # hardware model: evidence.hardware_model (priors + predictions, never promoting)

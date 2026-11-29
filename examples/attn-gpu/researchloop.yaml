@@ -1,0 +1,74 @@
+# Held-out real task (Phase 2 round 3): speed up a causal multi-head attention block on the GPU.
+# Real agents over ACP. This is the linear_v1 (Phase 1) arm; researchloop-adaptive.yaml is the adaptive arm.
+version: 1
+project:
+  name: attn-gpu
+  repo: .
+research:
+  goal: >-
+    Reduce seconds_per_step of kernel.forward (a causal multi-head self-attention block) on the GPU,
+    keeping the output float32 with max_rel_error <= 2e-3 against the float64 reference.
+vars:
+  python: python3   # set to your PyTorch+CUDA interpreter (e.g. /path/to/conda/envs/torch/bin/python)
+harnesses:
+  coord:        # Antigravity (Gemini), ACP only
+    type: acp
+    options: {command: [agy, acp], session_config: {mode: default}}
+  eng:          # Claude Code (Sonnet) via the ACP bridge
+    type: acp
+    options:
+      command: [claude-agent-acp]
+      session_config: {mode: default}
+      effort_config_id: effort
+      env_unset: [CLAUDECODE, "CLAUDE_CODE_*", "CLAUDE_AGENT_SDK_*", ANTHROPIC_BASE_URL]
+  rev:          # Codex (ChatGPT login) in its read-only mode; every write is asked over ACP (amendment A)
+    type: acp
+    options:
+      command: [codex-acp]
+      session_config: {mode: read-only}
+      harness_sandbox: read-only
+      prompt_suffix: >-
+        Write the result file with your file-editing tool (apply_patch), never with a shell command or
+        redirect; shell writes are denied.
+roles:
+  coordinator: {harness: coord, timeout_s: 600}
+  engineer:
+    harness: eng
+    model: sonnet
+    timeout_s: 1200
+    permissions: {mode: policy, write_scope: worktree, allow_execute: true}
+  reviewer:
+    harness: rev        # fixed reviewer: Codex (independent of the Claude engineer)
+    timeout_s: 600
+    triggers: [candidate_accept, anomaly]
+agents:
+  max_concurrent: 4
+budget:
+  max_iterations: 6
+  max_gpu_seconds: 1200
+  max_agent_calls: 40
+scheduler:
+  busy_vram_threshold_mb: 2048
+  # allowed_gpu_uuids: [GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]  # optional: pin specific GPU UUID(s)
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]
+  working_directory: "{worktree}"
+  timeout_s: 300
+  resources: {gpus: 1, min_free_vram_mb: 2000, ram_mb: 2000}
+  params: {batch: 4, seq: 1024, dim: 512, heads: 8, warmup: 5, repeats: 20, seed: 0}
+  expected_metrics: [seconds_per_step, max_rel_error]
+validation:
+  commands:
+    - name: check
+      command: ["{python}", "{repo}/bench/check.py"]
+      timeout_s: 120
+      resources: {gpus: 1, min_free_vram_mb: 1000, ram_mb: 2000}
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 3.0, noise_sigma: 1.5}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: output_dtype_float32, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 2.0e-3}
+  max_peak_vram_mb: 7000
+security:
+  protected_paths: ["bench/", "researchloop.yaml", "researchloop-adaptive.yaml"]

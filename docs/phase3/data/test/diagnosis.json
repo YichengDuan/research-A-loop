@@ -1,0 +1,670 @@
+[
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 128,
+   "d": 1536,
+   "layers": 3,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": false
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 14.192012310028076,
+   "summary": {
+    "window_ops": 15,
+    "graph_gpu_nodes": 15,
+    "aligned": true,
+    "span_s": 0.02010141600000015,
+    "kernel_share": 0.04516791254905545,
+    "copy_share": 0.9232115289788669,
+    "gap_share": 0.031620558472077565,
+    "compute_kernel_s": 0.0008623710000000001,
+    "memory_kernel_s": 4.556800000000001e-05
+   },
+   "outcome": "pcie",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.020146175384521483,
+    "resident": 0.0009195520281791687
+   },
+   "resident_speedup": 21.90868462811561
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 64,
+   "d": 2048,
+   "layers": 2,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": true
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 14.635709047317505,
+   "summary": {
+    "window_ops": 10,
+    "graph_gpu_nodes": 10,
+    "aligned": true,
+    "span_s": 0.022726036000000782,
+    "kernel_share": 0.04132581678563693,
+    "copy_share": 0.9570182851069844,
+    "gap_share": 0.0016558981073786505,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.000939172
+   },
+   "outcome": "pcie",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.022715391159057616,
+    "resident": 0.0009624000191688538
+   },
+   "resident_speedup": 23.602858173958726
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "elementwise",
+   "n": 1024,
+   "layers": 200,
+   "dtype": "float32"
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.664945602416992,
+   "summary": {
+    "window_ops": 200,
+    "graph_gpu_nodes": 200,
+    "aligned": true,
+    "span_s": 0.0023994970000003057,
+    "kernel_share": 0.1988566770517204,
+    "copy_share": 0.0,
+    "gap_share": 0.8011433229482796,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.00047715600000000034
+   },
+   "outcome": "launch",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0013218560218811034
+   },
+   "host_dispatch_share": 1.0085481145738875
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "transformer_block",
+   "batch": 1,
+   "seq": 64,
+   "d": 128,
+   "heads": 2,
+   "dtype": "float32",
+   "attn": "sdpa"
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.126845598220825,
+   "summary": {
+    "window_ops": 14,
+    "graph_gpu_nodes": 14,
+    "aligned": true,
+    "span_s": 0.0003345930000002717,
+    "kernel_share": 0.2561231107663572,
+    "copy_share": 0.0,
+    "gap_share": 0.7438768892336428,
+    "compute_kernel_s": 3.5072000000000006e-05,
+    "memory_kernel_s": 5.0625e-05
+   },
+   "outcome": "launch",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.00021913599967956544
+   },
+   "host_dispatch_share": 0.5647804021134692
+  },
+  "verified": false,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 33554432,
+   "layers": 4,
+   "dtype": "float32"
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.122108459472656,
+   "summary": {
+    "window_ops": 4,
+    "graph_gpu_nodes": 4,
+    "aligned": true,
+    "span_s": 0.006026615999999763,
+    "kernel_share": 0.999527429655336,
+    "copy_share": 0.0,
+    "gap_share": 0.0004725703446639695,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.0060237680000000005
+   },
+   "outcome": "memory",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.006020095825195313
+   },
+   "memory_curve_share": 1.0035128330746186
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 16777216,
+   "layers": 8,
+   "dtype": "float16"
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.633570909500122,
+   "summary": {
+    "window_ops": 8,
+    "graph_gpu_nodes": 8,
+    "aligned": true,
+    "span_s": 0.0030460280000004225,
+    "kernel_share": 0.9978883976113777,
+    "copy_share": 0.0,
+    "gap_share": 0.002111602388622291,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.0030395960000000003
+   },
+   "outcome": "memory",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0030512640476226807
+   },
+   "memory_curve_share": 0.9938882118529309
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "gemm",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "dtype": "float32",
+   "tf32": false
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.125563859939575,
+   "summary": {
+    "window_ops": 1,
+    "graph_gpu_nodes": 1,
+    "aligned": true,
+    "span_s": 0.034609765999999986,
+    "kernel_share": 1.0,
+    "copy_share": 0.0,
+    "gap_share": 0.0,
+    "compute_kernel_s": 0.034609766,
+    "memory_kernel_s": 0.0
+   },
+   "outcome": "compute",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.03463372802734375
+   },
+   "compute_curve_share": 0.9992608603450475
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "mlp",
+   "tokens": 4096,
+   "d": 2048,
+   "layers": 1,
+   "dtype": "float16"
+  },
+  "device": "GPU-4a0036d6-e688-1855-305d-d79937ae735c",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.124616622924805,
+   "summary": {
+    "window_ops": 3,
+    "graph_gpu_nodes": 3,
+    "aligned": true,
+    "span_s": 0.012597391000000346,
+    "kernel_share": 0.9996316697639835,
+    "copy_share": 0.0,
+    "gap_share": 0.0003683302360164564,
+    "compute_kernel_s": 0.011844204,
+    "memory_kernel_s": 0.000748547
+   },
+   "outcome": "compute",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.012646143913269042
+   },
+   "compute_curve_share": 0.9149983149130085
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 128,
+   "d": 1536,
+   "layers": 3,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": false
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 14.154314279556274,
+   "summary": {
+    "window_ops": 15,
+    "graph_gpu_nodes": 15,
+    "aligned": false,
+    "span_s": 0.009672876999999858,
+    "kernel_share": 0.025698558970795454,
+    "copy_share": 0.9063011966346731,
+    "gap_share": 0.06800024439453134,
+    "compute_kernel_s": 0.00022038600000000001,
+    "memory_kernel_s": 2.8193e-05
+   },
+   "outcome": "pcie",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.014334943771362305,
+    "resident": 0.0003012160062789917
+   },
+   "resident_speedup": 47.590245778921265
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "pcie",
+  "workload": {
+   "kind": "offload_mlp",
+   "tokens": 64,
+   "d": 2048,
+   "layers": 2,
+   "dtype": "float16",
+   "mode": "serial",
+   "pinned": true
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 14.642377376556396,
+   "summary": {
+    "window_ops": 10,
+    "graph_gpu_nodes": 10,
+    "aligned": true,
+    "span_s": 0.01117153900000023,
+    "kernel_share": 0.025020814052601672,
+    "copy_share": 0.9731805080750018,
+    "gap_share": 0.0017986778723965147,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.000279521
+   },
+   "outcome": "pcie",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.011169247627258301,
+    "resident": 0.000293503999710083
+   },
+   "resident_speedup": 38.05483958750492
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "elementwise",
+   "n": 1024,
+   "layers": 200,
+   "dtype": "float32"
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.68366003036499,
+   "summary": {
+    "window_ops": 200,
+    "graph_gpu_nodes": 200,
+    "aligned": true,
+    "span_s": 0.0023458610000002267,
+    "kernel_share": 0.1499978046414044,
+    "copy_share": 0.0,
+    "gap_share": 0.8500021953585957,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.00035187400000000045
+   },
+   "outcome": "launch",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0013254079818725585
+   },
+   "host_dispatch_share": 1.0429605964970396
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "launch",
+  "workload": {
+   "kind": "transformer_block",
+   "batch": 1,
+   "seq": 64,
+   "d": 128,
+   "heads": 2,
+   "dtype": "float32",
+   "attn": "sdpa"
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.138355016708374,
+   "summary": {
+    "window_ops": 14,
+    "graph_gpu_nodes": 14,
+    "aligned": true,
+    "span_s": 0.0002888319999998501,
+    "kernel_share": 0.18923111012519933,
+    "copy_share": 0.0,
+    "gap_share": 0.8107688898748007,
+    "compute_kernel_s": 2.3105000000000003e-05,
+    "memory_kernel_s": 3.1551e-05
+   },
+   "outcome": "launch",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0002147520035505295
+   },
+   "host_dispatch_share": 0.5944418834125724
+  },
+  "verified": false,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 33554432,
+   "layers": 4,
+   "dtype": "float32"
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.64150881767273,
+   "summary": {
+    "window_ops": 4,
+    "graph_gpu_nodes": 4,
+    "aligned": true,
+    "span_s": 0.001963685000000215,
+    "kernel_share": 0.9988266957276145,
+    "copy_share": 0.0,
+    "gap_share": 0.0011733042723854892,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.001961381
+   },
+   "outcome": "memory",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.001966495990753174
+   },
+   "memory_curve_share": 0.9960359753940368
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "memory",
+  "workload": {
+   "kind": "elementwise",
+   "n": 16777216,
+   "layers": 8,
+   "dtype": "float16"
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.134331464767456,
+   "summary": {
+    "window_ops": 8,
+    "graph_gpu_nodes": 8,
+    "aligned": true,
+    "span_s": 0.0010086099999999654,
+    "kernel_share": 0.9951130764123799,
+    "copy_share": 0.0,
+    "gap_share": 0.004886923587620107,
+    "compute_kernel_s": 0.0,
+    "memory_kernel_s": 0.001003681
+   },
+   "outcome": "memory",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0010105279684066773
+   },
+   "memory_curve_share": 0.9841677712664577
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "gemm",
+   "m": 4096,
+   "k": 4096,
+   "n": 4096,
+   "dtype": "float32",
+   "tf32": false
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.635604619979858,
+   "summary": {
+    "window_ops": 1,
+    "graph_gpu_nodes": 1,
+    "aligned": true,
+    "span_s": 0.010389341000000218,
+    "kernel_share": 1.0,
+    "copy_share": 0.0,
+    "gap_share": 0.0,
+    "compute_kernel_s": 0.010389341,
+    "memory_kernel_s": 0.0
+   },
+   "outcome": "compute",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.010201120376586914
+   },
+   "compute_curve_share": 0.9976797096910404
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ },
+ {
+  "label": "compute",
+  "workload": {
+   "kind": "mlp",
+   "tokens": 4096,
+   "d": 2048,
+   "layers": 1,
+   "dtype": "float16"
+  },
+  "device": "GPU-50906442-4da9-44a7-4825-4f4f88288a00",
+  "observation": {
+   "schema_version": "3.0",
+   "action": "timeline",
+   "available": true,
+   "degraded_from": null,
+   "profiled_timing": true,
+   "cost_s": 12.135735750198364,
+   "summary": {
+    "window_ops": 3,
+    "graph_gpu_nodes": 3,
+    "aligned": true,
+    "span_s": 0.0033979289999996887,
+    "kernel_share": 0.9987945598627679,
+    "copy_share": 0.0,
+    "gap_share": 0.0012054401372321166,
+    "compute_kernel_s": 0.003148104,
+    "memory_kernel_s": 0.00024572900000000003
+   },
+   "outcome": "compute",
+   "error": null,
+   "raw_path": null
+  },
+  "verification": {
+   "measured_s": {
+    "case": 0.0034284160137176512
+   },
+   "compute_curve_share": 1.003360106776916
+  },
+  "verified": true,
+  "experiment": "succeeded"
+ }
+]

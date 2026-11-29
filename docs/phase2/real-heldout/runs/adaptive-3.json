@@ -1,0 +1,17 @@
+{
+  "arm": "adaptive",
+  "rep": 3,
+  "run_id": "attn-adaptive-3-20261127-013534-29c4",
+  "repo": "/home/duanjs7/rl-phase2-heldout/adaptive-3/repo",
+  "config": "/home/duanjs7/rl-phase2-heldout/adaptive-3/repo/researchloop-adaptive.yaml",
+  "started": 1795761334.1115437,
+  "status": "stopped",
+  "finished": 1795792378.2103684,
+  "human_decisions": [
+    {
+      "decision": "ACCEPT",
+      "note": "human (user): accept by the declared contract (constraints + oracle held-out validity); the reviewer's objection is outside the declared contract",
+      "at": 1795791544.194686
+    }
+  ]
+}

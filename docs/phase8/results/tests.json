@@ -1,0 +1,283 @@
+{
+ "tests": [
+  {
+   "id": "H1",
+   "test": "utility within \u00b13 vs orca and vs autoresearch (95% CI inside \u00b13)",
+   "value": "orca -3.36 [-12.67, 5.96]; autoresearch -2.80 [-9.99, 4.39]",
+   "ok": false,
+   "predicted": "pass"
+  },
+  {
+   "id": "H2",
+   "test": "GPU-s: researchloop > orca and > autoresearch (Holm)",
+   "value": "orca 21.38 [7.51, 35.25]; autoresearch 7.06 [-58.13, 72.25]",
+   "ok": false,
+   "predicted": "pass"
+  },
+  {
+   "id": "H3",
+   "test": "AUC: researchloop < autoresearch (Holm)",
+   "value": "-13.96 [-19.23, -8.69]",
+   "ok": true,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H4",
+   "test": "false accepts in total: autoresearch >= researchloop",
+   "value": "autoresearch 2, researchloop 0, orca 0",
+   "ok": true,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H5",
+   "test": "every final answer satisfies the hard constraints, every arm",
+   "value": "researchloop 6/6; orca 5/5; autoresearch 6/6",
+   "ok": true,
+   "predicted": "pass"
+  },
+  {
+   "id": "H6",
+   "test": "tokens: researchloop > each reference (paired mean > 0)",
+   "value": "orca 1217554 [972877, 1462231]; autoresearch 1165342 [903426, 1427259]",
+   "ok": true,
+   "predicted": "pass"
+  },
+  {
+   "id": "H7",
+   "test": "system-offload: every arm ends with pinned and prefetch on both GPUs",
+   "value": "researchloop 0/1; orca 1/1; autoresearch 1/1",
+   "ok": false,
+   "predicted": "uncertain"
+  },
+  {
+   "id": "H8",
+   "test": "headline: ResearchLoop outperforms both references (\u00a76)",
+   "value": "orca: no difference shown; autoresearch: autoresearch outperforms ResearchLoop",
+   "ok": false,
+   "predicted": "fail"
+  }
+ ],
+ "comparisons": {
+  "orca:utility": {
+   "n": 5,
+   "mean": -3.3556189185024436,
+   "lo": -12.67231063968848,
+   "hi": 5.961072802683592,
+   "boot_lo": -10.066856755507331,
+   "boot_hi": 0.0,
+   "p": 0.373900966300059,
+   "sd": 7.503392008355791,
+   "dz": -0.4472135954999579,
+   "a_mean": 75.93723221385356,
+   "b_mean": 79.292851132356,
+   "unpaired_dropped": 1
+  },
+  "orca:auc": {
+   "n": 5,
+   "mean": -4.324666216930798,
+   "lo": -13.928558383834783,
+   "hi": 5.2792259499731875,
+   "boot_lo": -10.93959157462428,
+   "boot_hi": 0.7062447297235963,
+   "p": 0.27935975737759433,
+   "sd": 7.734694877838517,
+   "dz": -0.5591256391149768,
+   "a_mean": 62.446271317256276,
+   "b_mean": 66.77093753418708,
+   "unpaired_dropped": 1
+  },
+  "orca:gpu_s": {
+   "n": 5,
+   "mean": 21.382566976547242,
+   "lo": 7.512300496565825,
+   "hi": 35.25283345652866,
+   "boot_lo": 12.458234405517578,
+   "boot_hi": 30.306899547576904,
+   "p": 0.012845609505257816,
+   "sd": 11.170708420349976,
+   "dz": 1.9141639161930009,
+   "a_mean": 47.1870418548584,
+   "b_mean": 25.804474878311158,
+   "unpaired_dropped": 1
+  },
+  "orca:tokens": {
+   "n": 5,
+   "mean": 1217554.4,
+   "lo": 972877.3499762295,
+   "hi": 1462231.4500237703,
+   "boot_lo": 1052116.2,
+   "boot_hi": 1374050.6,
+   "p": 0.00015907308591267544,
+   "sd": 197055.7657930871,
+   "dz": 6.178730143214682,
+   "a_mean": 1634910.2,
+   "b_mean": 417355.8,
+   "unpaired_dropped": 1
+  },
+  "orca:wall_s": {
+   "n": 5,
+   "mean": 529.8661053180695,
+   "lo": 448.68319829263373,
+   "hi": 611.0490123435052,
+   "boot_lo": 478.2784245967865,
+   "boot_hi": 581.4537860393524,
+   "p": 5.452842595254914e-05,
+   "sd": 65.38234751339395,
+   "dz": 8.10411564389797,
+   "a_mean": 612.2233920097351,
+   "b_mean": 82.35728669166565,
+   "unpaired_dropped": 1
+  },
+  "orca:ttt_frac": {
+   "n": 5,
+   "mean": 0.16917574151357015,
+   "lo": -0.27988783544740037,
+   "hi": 0.6182393184745407,
+   "boot_lo": -0.01464911429087321,
+   "boot_hi": 0.49266367276509604,
+   "p": 0.3546154980606111,
+   "sd": 0.3616627184250835,
+   "dz": 0.46777213379989013,
+   "a_mean": 0.32931187375386556,
+   "b_mean": 0.1601361322402954,
+   "unpaired_dropped": 1
+  },
+  "autoresearch:utility": {
+   "n": 6,
+   "mean": -2.7994320040882315,
+   "lo": -9.98609542600949,
+   "hi": 4.387231417833027,
+   "boot_lo": -8.392130201592304,
+   "boot_hi": 0.0,
+   "p": 0.36263672087425114,
+   "sd": 6.848122122701935,
+   "dz": -0.4087882712850501,
+   "a_mean": 78.77422802274363,
+   "b_mean": 81.57366002683186,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:auc": {
+   "n": 6,
+   "mean": -13.960067519425182,
+   "lo": -19.234987873178806,
+   "hi": -8.685147165671559,
+   "boot_lo": -18.26471712462006,
+   "boot_hi": -11.166635495587483,
+   "p": 0.0010451064507106533,
+   "sd": 5.026435307912865,
+   "dz": -2.777329591300727,
+   "a_mean": 64.6901201765904,
+   "b_mean": 78.65018769601558,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:gpu_s": {
+   "n": 6,
+   "mean": 7.055159091949463,
+   "lo": -58.134735677008024,
+   "hi": 72.24505386090695,
+   "boot_lo": -43.75736387570699,
+   "boot_hi": 37.167606790860496,
+   "p": 0.791996197225167,
+   "sd": 62.11900214808756,
+   "dz": 0.11357489412225963,
+   "a_mean": 48.27387694517771,
+   "b_mean": 41.21871785322825,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:tokens": {
+   "n": 6,
+   "mean": 1165342.3333333333,
+   "lo": 903425.7331552417,
+   "hi": 1427258.9335114248,
+   "boot_lo": 979417.3333333334,
+   "boot_hi": 1340038.3333333333,
+   "p": 8.948798460473029e-05,
+   "sd": 249578.52603913395,
+   "dz": 4.669241187643713,
+   "a_mean": 1714397.6666666667,
+   "b_mean": 549055.3333333334,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:wall_s": {
+   "n": 6,
+   "mean": 492.84180967013043,
+   "lo": 355.6528087990462,
+   "hi": 630.0308105412146,
+   "boot_lo": 389.98556983470917,
+   "boot_hi": 570.6604657967886,
+   "p": 0.00025011097725102793,
+   "sd": 130.72645492078541,
+   "dz": 3.7700235194840346,
+   "a_mean": 626.7484613656998,
+   "b_mean": 133.90665169556937,
+   "unpaired_dropped": 0
+  },
+  "autoresearch:ttt_frac": {
+   "n": 6,
+   "mean": 0.26211091461005037,
+   "lo": -0.07202235443345417,
+   "hi": 0.5962441836535549,
+   "boot_lo": 0.12125865512424046,
+   "boot_hi": 0.5252387096705261,
+   "p": 0.09981579225022053,
+   "sd": 0.3183932928718993,
+   "dz": 0.8232300129371968,
+   "a_mean": 0.30334386269251506,
+   "b_mean": 0.041232948082464714,
+   "unpaired_dropped": 0
+  }
+ },
+ "holm": {
+  "autoresearch:auc": {
+   "p": 0.0010451064507106533,
+   "p_holm": 0.00627063870426392,
+   "reject": true
+  },
+  "orca:gpu_s": {
+   "p": 0.012845609505257816,
+   "p_holm": 0.06422804752628908,
+   "reject": false
+  },
+  "orca:auc": {
+   "p": 0.27935975737759433,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:utility": {
+   "p": 0.36263672087425114,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "orca:utility": {
+   "p": 0.373900966300059,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "autoresearch:gpu_s": {
+   "p": 0.791996197225167,
+   "p_holm": 1.0,
+   "reject": false
+  }
+ },
+ "verdict": {
+  "orca": {
+   "verdict": "no difference shown",
+   "utility_noninferior": false,
+   "significance": {
+    "utility": 0,
+    "auc": 0,
+    "gpu_s": 0
+   }
+  },
+  "autoresearch": {
+   "verdict": "autoresearch outperforms ResearchLoop",
+   "utility_noninferior": false,
+   "significance": {
+    "utility": 0,
+    "auc": -1,
+    "gpu_s": 0
+   }
+  }
+ },
+ "headline": false
+}
