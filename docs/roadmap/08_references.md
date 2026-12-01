@@ -1,15 +1,18 @@
 # References — 相关工作与源码阅读路线
 
+[English](08_references_en.md) | [简体中文](08_references.md)
+
 以下链接和项目来自此前讨论与公开资料调研，**本次打包没有重新联网验证全部链接、最新版本、论文数据或许可证**。开工各阶段时应核对原始论文、官方仓库、版本/commit、许可证及真实复现条件。仅将相关工作作为技术参考，不以未经复现的公开结果证明本项目领先。
 
 | 参考 | 链接 | 阅读重点 | 对应阶段 |
 |---|---|---|---|
-| Orca | https://github.com/stablyai/orca | Harness 集成、Worker、Worktree、Orchestration | 1 |
+| Agent Client Protocol (ACP) | https://agentclientprotocol.com | JSON-RPC stdio 协议、会话模式、工具权限中介 | 1 |
+| Orca | https://github.com/stablyai/orca | Harness 集成、Worker、Worktree、Orchestration | 1, 8–9 |
 | Orca orchestration | https://orca.dev/docs/cli/orchestration | CLI capability、任务生命周期 | 1 |
 | Outerloop | https://github.com/outerloop-science/outerloop | 可信科研 Kernel、独立评价、预算、syscall | 1–2 |
 | Outerloop site | https://outerloop.science/ | 系统架构与研究定位 | 1–2 |
-| pi-autoresearch | https://github.com/davebcn87/pi-autoresearch | hooks、backpressure、anti-thrash、上下文轮换 | 2 |
-| autoresearch | https://github.com/karpathy/autoresearch | 简洁 Keep-or-Revert 与固定实验预算 | 2 |
+| pi-autoresearch | https://github.com/davebcn87/pi-autoresearch | hooks、backpressure、anti-thrash、上下文轮换 | 2, 8 |
+| autoresearch | https://github.com/karpathy/autoresearch | 简洁 Keep-or-Revert 与固定实验预算 | 2, 8–9 |
 | KernelAgent | https://github.com/meta-pytorch/KernelAgent | 硬件反馈、多 Agent 优化与正确性 | 3 |
 | KernelAgent blog | https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/ | 硬件性能反馈设计 | 3 |
 | AutoKernel | https://github.com/RightNow-AI/autokernel | 模型级 profiling 与算子优化 | 3 |
@@ -21,6 +24,8 @@
 | Recovering Wasted Compute in Autoresearch Agents | https://arxiv.org/abs/2608.10424 | 重复失败、搜索预算、低效分析 | 2, 4, 5 |
 | Compute recovery code | https://github.com/tingtang2/autoresearch-compute-recovery | 可复现机制与消融 | 2, 4 |
 | Recursive Self-Improvement of AI Research Agents (AIDE²) | https://arxiv.org/abs/2609.26457 | 自我改进、独立任务评估 | 6 |
+| Darwin Gödel Machine | https://arxiv.org/abs/2505.22954 | 自修改 Agent 归档与实证验证 | 6 |
+| When AI Builds Itself (Anthropic) | https://www.anthropic.com/institute/recursive-self-improvement | 递归自改进的安全边界与风险分析 | 6 |
 | NVIDIA NVML | https://docs.nvidia.com/deploy/nvml-api/ | GPU 探测与监控 | 1, 3 |
 | Nsight Systems | https://docs.nvidia.com/nsight-systems/ | Timeline、计算通信重叠 | 3 |
 | Nsight Compute | https://docs.nvidia.com/nsight-compute/ | Kernel metrics、计数器 | 3 |

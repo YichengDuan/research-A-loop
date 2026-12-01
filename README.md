@@ -312,7 +312,7 @@ GitHub automatically exposes one-click **APA** and **BibTeX** export in the righ
 
 ## Acknowledgments
 
-ResearchLoop is an independent open-source project that builds upon open protocols and tooling while drawing architectural inspiration from — or evaluating directly against — prior work across autonomous experimentation, GPU kernel optimization, and agent self-improvement. Full phase-by-phase reading notes and prior-art matrices are maintained in [`docs/roadmap/08_references.md`](docs/roadmap/08_references.md).
+ResearchLoop is an independent open-source project that builds upon open protocols and tooling while drawing architectural inspiration from — or evaluating directly against — prior work across autonomous experimentation, GPU kernel optimization, and agent self-improvement. Full phase-by-phase reading notes and prior-art matrices are maintained in [`docs/roadmap/08_references_en.md`](docs/roadmap/08_references_en.md).
 
 - **Autonomous Research Loops & Trusted Experiment Kernels (Phases 1–2, 8–9):**
   - [autoresearch](https://github.com/karpathy/autoresearch) (Andrej Karpathy) — minimalist `program.md` keep-or-revert loop and fixed experiment budgets, reproduced at protocol level as a head-to-head benchmark arm in Phases 8–9.
