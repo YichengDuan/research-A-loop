@@ -28,6 +28,8 @@
 - [CLI 命令速查](#cli-命令速查)
 - [测试方法](#测试方法)
 - [仓库结构](#仓库结构)
+- [引用方式](#引用方式)
+- [致谢与参考来源](#致谢与参考来源)
 - [许可证](#许可证)
 
 ---
@@ -286,6 +288,48 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # 真实 Orca
 ├── tests/                  # 运行时、调度器、端到端、基准契约与 v2 改进测试
 └── tools/traceview/        # Phase N1 独立只读 Trace Viewer UI 与测试
 ```
+
+---
+
+## 引用方式
+
+仓库根目录包含 [`CITATION.cff`](CITATION.cff)，GitHub 页面右侧栏会自动生成 **"Cite this repository"** 一键 **APA / BibTeX** 引用按钮。如果您在学术研究或工程实践中使用了 ResearchLoop、`rlbench-1` / `rlbench-2` 基准套件或 Trace Viewer，欢迎使用以下格式引用：
+
+```bibtex
+@software{duan2026researchloop,
+  author       = {Duan, Yicheng},
+  title        = {{ResearchLoop}: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops},
+  year         = {2026},
+  version      = {0.1.0},
+  license      = {MIT},
+  url          = {https://github.com/YichengDuan/research-A-loop}
+}
+```
+
+> 纯文本格式：Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.1.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
+
+---
+
+## 致谢与参考来源
+
+ResearchLoop 是一个独立的开源项目，依托开放协议与基础软件生态构建，并在设计思路或基准对比上受益于以下先驱工作、系统与论文。各阶段的完整文献阅读笔记与新颖性对照见 [`docs/roadmap/08_references.md`](docs/roadmap/08_references.md)。
+
+- **自主科研循环与可信实验 Kernel（Phase 1–2、8–9）：**
+  - [autoresearch](https://github.com/karpathy/autoresearch)（Andrej Karpathy）—— 极简 `program.md` Keep-or-Revert 循环与固定实验预算设计，并在 Phase 8–9 中按协议级忠实复现作为核心对比基线。
+  - [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) —— 轻量实验循环机制、反压（backpressure）、防震荡控制与校验门控保留规则，启发了 Phase 2 的证据控制与 Phase 8 对照设计。
+  - [Outerloop](https://github.com/outerloop-science/outerloop) —— 可信科研 Kernel 隔离、独立评测边界与预算治理理念，直接促成了本项目“LLM 提案权与 Runtime 裁决权分离”的架构。
+  - *Recovering Wasted Compute in Autoresearch Agents*（[arXiv:2608.10424](https://arxiv.org/abs/2608.10424)，[代码](https://github.com/tingtang2/autoresearch-compute-recovery)）—— 关于重复失败与搜索预算浪费的实证分析，为 Phase 2、4、5 提供了重要参考。
+- **Agent 互操作协议与执行底座（Phase 1、8–9）：**
+  - [Agent Client Protocol (ACP)](https://agentclientprotocol.com)（[GitHub](https://github.com/agentclientprotocol)）—— 开放的 JSON-RPC stdio 协议，使 ResearchLoop 的通用 `AcpAdapter` 与按角色权限中介能够无缝驱动 Antigravity（`agy acp`）、Claude Code（`@agentclientprotocol/claude-agent-acp`）、Codex（`@agentclientprotocol/codex-acp`）、OpenCode（`opencode-cli acp`）与 DeepSeek Harness（`dsh --profile acp`）。
+  - [Stably Orca](https://github.com/stablyai/orca) —— 无头 Worker 监督与 worktree 编排能力，通过 `OrcaAdapter` 接入系统并在 Phase 8–9 中作为单兵参考基线参与实测。
+- **硬件反馈优化、假设搜索与受控递归自改进（Phase 3–6）：**
+  - [KernelAgent](https://github.com/meta-pytorch/KernelAgent) 与 [AutoKernel](https://github.com/RightNow-AI/autokernel)（[arXiv:2603.21331](https://arxiv.org/abs/2603.21331)）—— 面向硬件性能反馈的 GPU Kernel 优化与 Profiling 瓶颈诊断（Phase 3）。
+  - [Arbor](https://arxiv.org/abs/2606.11926)、[ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve)（[arXiv:2509.19349](https://arxiv.org/abs/2509.19349)）与 [AlphaEvolve](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/developer-guide/architecture-and-workflows) —— 假设树精化、父代采样及多阶段候选评估机制（Phase 2、4、6）。
+  - *Recursive Self-Improvement of AI Research Agents*（[AIDE²](https://arxiv.org/abs/2609.26457)）、[Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) 及 Anthropic 的 [*When AI Builds Itself*](https://www.anthropic.com/institute/recursive-self-improvement) —— 留出集晋升验证与防止自指过拟合的安全边界（Phase 6；详见 [ADR-0006](docs/ADR-0006-recursive-self-improvement.md)）。
+- **核心开源基础设施：**
+  - 基于 [uv](https://github.com/astral-sh/uv)、[Pydantic](https://github.com/pydantic/pydantic)、[Typer](https://github.com/fastapi/typer)、[PyYAML](https://github.com/yaml/pyyaml)、[psutil](https://github.com/giampaolo/psutil)、[SQLite](https://www.sqlite.org/)、[PyTorch](https://pytorch.org/) 及 [NVIDIA NVML](https://docs.nvidia.com/deploy/nvml-api/)（`nvidia-ml-py`）构建。
+
+> **独立性声明：** 上述外部项目、协议与学术论文仅作为本项目的技术参考、互操作对接对象或实验对比基线而致谢与引用。ResearchLoop 为独立开发项目，与上述作者或机构不存在隶属或背书关系。
 
 ---
 

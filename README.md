@@ -28,6 +28,8 @@
 - [CLI Reference](#cli-reference)
 - [Testing](#testing)
 - [Repository Structure](#repository-structure)
+- [Citation](#citation)
+- [Acknowledgments](#acknowledgments)
 - [License](#license)
 
 ---
@@ -286,6 +288,48 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # Real Orca w
 ├── tests/                  # Runtime, scheduler, e2e, benchmark & v2 improvement tests
 └── tools/traceview/        # Phase N1 standalone read-only Trace Viewer UI & tests
 ```
+
+---
+
+## Citation
+
+GitHub automatically exposes one-click **APA** and **BibTeX** export in the right-hand **"Cite this repository"** sidebar via [`CITATION.cff`](CITATION.cff). If you use ResearchLoop, `rlbench-1` / `rlbench-2`, or the Trace Viewer in academic or engineering work, please cite:
+
+```bibtex
+@software{duan2026researchloop,
+  author       = {Duan, Yicheng},
+  title        = {{ResearchLoop}: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops},
+  year         = {2026},
+  version      = {0.1.0},
+  license      = {MIT},
+  url          = {https://github.com/YichengDuan/research-A-loop}
+}
+```
+
+> Plain text: Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.1.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
+
+---
+
+## Acknowledgments
+
+ResearchLoop is an independent open-source project that builds upon open protocols and tooling while drawing architectural inspiration from — or evaluating directly against — prior work across autonomous experimentation, GPU kernel optimization, and agent self-improvement. Full phase-by-phase reading notes and prior-art matrices are maintained in [`docs/roadmap/08_references.md`](docs/roadmap/08_references.md).
+
+- **Autonomous Research Loops & Trusted Experiment Kernels (Phases 1–2, 8–9):**
+  - [autoresearch](https://github.com/karpathy/autoresearch) (Andrej Karpathy) — minimalist `program.md` keep-or-revert loop and fixed experiment budgets, reproduced at protocol level as a head-to-head benchmark arm in Phases 8–9.
+  - [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) — lightweight experiment-loop ergonomics, backpressure, anti-thrash controls, and verification-gated keep rules informing Phase 2 and Phase 8 comparisons.
+  - [Outerloop](https://github.com/outerloop-science/outerloop) — trusted research kernel separation, independent evaluation boundaries, and budget governance motivating ResearchLoop's runtime-vs-proposal split.
+  - *Recovering Wasted Compute in Autoresearch Agents* ([arXiv:2608.10424](https://arxiv.org/abs/2608.10424), [code](https://github.com/tingtang2/autoresearch-compute-recovery)) — analysis of repeated failures and wasted search budget informing Phases 2, 4, and 5.
+- **Agent Interoperability Protocols & Harnesses (Phases 1, 8–9):**
+  - [Agent Client Protocol (ACP)](https://agentclientprotocol.com) ([GitHub](https://github.com/agentclientprotocol)) — open JSON-RPC stdio protocol enabling ResearchLoop's harness-agnostic `AcpAdapter` and per-role permission mediation across Antigravity (`agy acp`), Claude Code (`@agentclientprotocol/claude-agent-acp`), Codex (`@agentclientprotocol/codex-acp`), OpenCode (`opencode-cli acp`), and DeepSeek Harness (`dsh --profile acp`).
+  - [Stably Orca](https://github.com/stablyai/orca) — headless worker supervision and worktree orchestration integrated via `OrcaAdapter` and evaluated as a solo reference arm in Phases 8–9.
+- **Hardware-Guided Optimization, Hypothesis Search & Gated Self-Improvement (Phases 3–6):**
+  - [KernelAgent](https://github.com/meta-pytorch/KernelAgent) & [AutoKernel](https://github.com/RightNow-AI/autokernel) ([arXiv:2603.21331](https://arxiv.org/abs/2603.21331)) — hardware-feedback-guided GPU kernel optimization and profiling-driven bottleneck analysis (Phase 3).
+  - [Arbor](https://arxiv.org/abs/2606.11926), [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) ([arXiv:2509.19349](https://arxiv.org/abs/2509.19349)), & [AlphaEvolve](https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/developer-guide/architecture-and-workflows) — hypothesis-tree refinement, parent sampling, and multi-stage candidate evaluation (Phases 2, 4, 6).
+  - *Recursive Self-Improvement of AI Research Agents* ([AIDE²](https://arxiv.org/abs/2609.26457)), [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954), & Anthropic's [*When AI Builds Itself*](https://www.anthropic.com/institute/recursive-self-improvement) — held-out promotion verification and safeguards against self-referential overfitting (Phase 6; see [ADR-0006](docs/ADR-0006-recursive-self-improvement.md)).
+- **Core Open-Source & Systems Infrastructure:**
+  - Built on [uv](https://github.com/astral-sh/uv), [Pydantic](https://github.com/pydantic/pydantic), [Typer](https://github.com/fastapi/typer), [PyYAML](https://github.com/yaml/pyyaml), [psutil](https://github.com/giampaolo/psutil), [SQLite](https://www.sqlite.org/), [PyTorch](https://pytorch.org/), and [NVIDIA NVML](https://docs.nvidia.com/deploy/nvml-api/) (`nvidia-ml-py`).
+
+> **Disclaimer:** External projects, protocols, and publications listed above are cited solely as technical references, interoperability targets, or benchmark baselines. ResearchLoop is developed independently and is not affiliated with or endorsed by their respective authors or organizations.
 
 ---
 

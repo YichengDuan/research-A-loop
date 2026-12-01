@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops"
+message: "If you use ResearchLoop, rlbench-1/rlbench-2, or the Trace Viewer in your research or engineering work, please cite this repository using the metadata below."
+type: software
+authors:
+  - family-names: "Duan"
+    given-names: "Yicheng"
+    email: "yxd245@case.edu"
+repository-code: "https://github.com/YichengDuan/research-A-loop"
+url: "https://github.com/YichengDuan/research-A-loop"
+license: MIT
+version: "0.1.0"
+date-released: "2026-11-28"
+keywords:
+  - autonomous-research
+  - ai-agents
+  - gpu-optimization
+  - benchmark
+  - agent-client-protocol
+  - statistical-testing
