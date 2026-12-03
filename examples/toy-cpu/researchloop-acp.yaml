@@ -1,0 +1,56 @@
+# Optional live CPU demo. Uses Codex ACP quota. The default researchloop.yaml stays offline.
+version: 1
+project:
+  name: toy-cpu-acp
+  repo: .
+  review_in_repo: true
+research:
+  goal: Reduce seconds_per_step of kernel.sum_squares while preserving correctness.
+  context: >
+    Propose a complete tunable_params object with one integer block value.
+    ResearchLoop writes rl_candidate.json. Only parameter changes are in scope.
+  auto_decide_clear: true
+vars: {python: python3}
+harnesses:
+  codex:
+    type: acp
+    options:
+      command: [codex-acp]
+      session_config: {mode: read-only}
+      harness_sandbox: read-only
+      prefer_message_json: true
+roles:
+  coordinator: {harness: codex}
+  engineer: {harness: codex}
+  reviewer: {harness: codex}
+agents:
+  reuse_coordinator_session: true
+budget:
+  max_iterations: 3
+  max_wall_seconds: 600
+  no_progress_iterations: 2
+  directed_grace: true
+benchmark:
+  command: ["{python}", "{repo}/bench/bench.py"]
+  working_directory: "{worktree}"
+  param_file: rl_candidate.json
+  resources: {gpus: 0, ram_mb: 256}
+  params: {n: 200000, warmup: 1, repeats: 5, seed: 0}
+  tunable_params:
+    block: {type: int, min: 1, max: 65536, default: 1}
+  expected_metrics: [seconds_per_step, correctness_passed, max_rel_error]
+metrics:
+  objective: {name: seconds_per_step, direction: minimize, min_improvement_pct: 5.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+    - {metric: max_rel_error, op: "<=", value: 1.0e-9}
+security:
+  protected_paths: ["bench/", "kernel.py", "researchloop*.yaml"]
+evidence:
+  policy: adaptive_v1
+  fidelity:
+    full_first: true
+    levels:
+      - {level: 2, name: micro, params: {n: 20000, repeats: 5}}
+  stats: {pairing: promotion, min_own_pairs_accept: 2, min_df_accept: 2, max_pairs: 4}
+  routing: {confirm_statistical_concerns: true}
