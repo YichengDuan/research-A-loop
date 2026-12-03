@@ -20,7 +20,7 @@ Decisions:
 * Keep each change independently selectable. Reverting to the previous settings disables them
   for new runs. Resume existing runs from their saved configuration.
 
-See [pilot protocol](phase10/PROTOCOL.md).
+See the [pilot protocol](phase10/PROTOCOL.md) and [measurements](phase10/RESULTS.md).
 
 ## Configuration
 
@@ -47,6 +47,13 @@ evidence:
 new nonempty hint buys one more iteration exactly at the threshold. The hard iteration limit,
 resource budgets, targets and repeated-failure stops still apply. With patience disabled, the
 grace flag has no effect. The historical replay measures plain patience, without grace.
+
+**Exploration before stopping (separate experiment).** Set `research.diversify_before_stop: true`
+to ask the coordinator to consider a different mechanism when one more miss reaches the
+patience threshold. After at least one measured candidate, the prompt lists up to eight
+unused choices per parameter across the run, even outside the history window. This tracks
+individual values in recorded candidate settings. Defaults and untested combinations need
+separate judgment. The suggestion adds no calls, changes no limits and carries no oracle data.
 
 **First measurement.** On iteration one, the real loop omits lower fidelity levels and uses
 the normal full evidence policy. Starting with iteration two, the configured ladder is available

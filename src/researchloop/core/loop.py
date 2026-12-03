@@ -339,10 +339,44 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
             self.store.update("runs", "run_id", run_id, current_iteration=idx, state=next_state.value)
             self.store.event("iteration_started", run_id, iid, idx=idx, mode=mode, parent_commit=parent)
 
+    def _exploration_hint(self, run_id: str) -> dict[str, Any] | None:
+        limit = self.cfg.budget.no_progress_iterations
+        if not self.cfg.research.diversify_before_stop or not limit:
+            return None
+        if self.run(run_id)["no_progress_count"] != limit - 1:
+            return None
+        # Cover the whole run even when the role's history window is short. A proposed
+        # value that never reached measurement is still available for exploration.
+        rows = self.store.all(
+            "SELECT tunable_params_json FROM iterations i WHERE i.run_id=? AND EXISTS "
+            "(SELECT 1 FROM experiments e WHERE e.iteration_id=i.iteration_id AND e.kind='benchmark' "
+            "AND e.status='succeeded' AND json_extract(e.spec_json, '$.git_commit')=i.candidate_commit)", run_id)
+        if not rows:
+            return None
+        measured = [loads(row["tunable_params_json"]) or {} for row in rows]
+        remaining = {}
+        for name, spec in self.cfg.benchmark.tunable_params.items():
+            values = [p[name] for p in measured if name in p]
+            unseen = [v for v in spec.get("choices") or [] if v not in values]
+            if unseen:
+                remaining[name] = unseen[:8]
+        return {
+            "reason": "One more non-improving iteration reaches the patience limit.",
+            "instruction": ("Prefer a different plausible mechanism over another nearby variation. "
+                            "When switching algorithms, choose interacting settings jointly for the new regime. "
+                            "Respect prior failures, correctness constraints and explicit direction. "
+                            "Explain why this alternative could win. Novelty alone is insufficient."),
+            "coverage": "Examples absent from recorded candidate parameters. Baseline defaults may appear.",
+            "untried_values": remaining,
+        }
+
     def _h_hypothesize(self, run_id: str) -> None:
         it = self._iter(run_id)
         ctx = self._base_context(run_id, "coordinator")
         ctx.update(iteration_index=it["idx"], mode=it["mode"], direction_hint=it["next_direction"])
+        hint = self._exploration_hint(run_id)
+        if hint:
+            ctx["exploration"] = hint
         graph_ctx = self._hg_context(run_id, it)  # Phase 4 (None when disabled)
         if graph_ctx is not None:
             ctx["hypothesis_graph"] = graph_ctx

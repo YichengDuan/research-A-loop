@@ -30,7 +30,7 @@ def pilot_config(c, repo: Path, rd: Path, inst, gpu: str, device: str, arm: str)
     }}}
     d["roles"] = {role: {"harness": "codex", "timeout_s": 300}
                   for role in ("coordinator", "engineer", "reviewer")}
-    if arm in ("optimized", "strong-first"):
+    if arm in ("optimized", "strong-first", "diverse"):
         d["budget"].update(no_progress_iterations=2, directed_grace=True)
         d.setdefault("agents", {})["reuse_coordinator_session"] = True
         d["evidence"].setdefault("routing", {})["confirm_statistical_concerns"] = True
@@ -39,13 +39,15 @@ def pilot_config(c, repo: Path, rd: Path, inst, gpu: str, device: str, arm: str)
     if arm == "strong-first":
         d["budget"]["max_iterations"] = 1
         d["evidence"]["stats"].update(strong_effect_min_df=1, strong_effect_sigma=8.0)
+    if arm == "diverse":
+        d["research"]["diversify_before_stop"] = True
     return d
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("task", choices=p9.RLBENCH2_TASKS)
-    ap.add_argument("arm", choices=["baseline", "optimized", "strong-first"])
+    ap.add_argument("arm", choices=["baseline", "optimized", "strong-first", "diverse"])
     ap.add_argument("--root", type=Path, default=Path.home() / "rlbench10")
     ap.add_argument("--device", choices=["rtx3070ti", "a2000"], default="rtx3070ti")
     args = ap.parse_args()

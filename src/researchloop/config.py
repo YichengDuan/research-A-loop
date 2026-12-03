@@ -200,6 +200,8 @@ class SecurityConfig(_Strict):
 class ResearchConfig(_Strict):
     goal: str = ""
     context: str = ""
+    diversify_before_stop: bool = Field(False, description="Ask for a different mechanism when one more "
+                                       "non-improving iteration would reach the patience limit")
     auto_decide_clear: bool = Field(
         False, description="Bypass the coordinator:decide LLM call when the evaluator verdict is unambiguous "
                            "(clear ACCEPT or clear REJECT with no reviewer concerns/rejections)"

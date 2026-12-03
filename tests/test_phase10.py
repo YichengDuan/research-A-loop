@@ -240,7 +240,7 @@ def test_inconclusive_candidate_does_not_stop_next_hypothesis(tmp_path, repo):
     assert h.run(rid)["best_iteration"] == 2
 
 
-@pytest.mark.parametrize("arm", ["baseline", "optimized", "strong-first"])
+@pytest.mark.parametrize("arm", ["baseline", "optimized", "strong-first", "diverse"])
 def test_effective_pilot_configuration(tmp_path, monkeypatch, arm):
     from pathlib import Path
     from researchloop.config import Config
@@ -261,7 +261,27 @@ def test_effective_pilot_configuration(tmp_path, monkeypatch, arm):
         assert "quality_failure" in cfg.evidence.routing.triggers
         assert cfg.evidence.stats.min_own_pairs_accept == (1 if arm == "baseline" else 2)
         assert cfg.budget.max_iterations == (1 if arm == "strong-first" else 4)
+        assert cfg.research.diversify_before_stop == (arm == "diverse")
         assert not cfg.memory.enabled
     monkeypatch.setitem(p9.V2_OVERLAY["stats"], "strong_effect_min_df", 1)
     with pytest.raises(ValueError, match="overlay was not applied"):
         pilot.pilot_config(c, rd / "repo", rd, inst, "GPU-test", "rtx3070ti", arm)
+
+
+@pytest.mark.parametrize("enabled,limit", [(True, 2), (False, 2), (True, None)])
+def test_exploration_hint_uses_measured_history_only_at_boundary(tmp_path, repo, enabled, limit):
+    cfg = adaptive(tmp_path, repo, research={"diversify_before_stop": enabled},
+                   budget={"max_iterations": 3, "no_progress_iterations": limit})
+    cfg.roles.coordinator.history_window = 0
+    cfg.harnesses["mock"].options["candidates"] = [{"block": 32}, {"block": 512}, {"block": 64}]
+    h = Harness(cfg)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["ACCEPT", "REJECT", "ACCEPT"]
+    first, second, third = [t.context for t in h.adapters["mock"].calls if t.kind == "hypothesize"]
+    assert "exploration" not in first and "exploration" not in second
+    if enabled and limit:
+        assert third["history"] == []
+        assert third["exploration"]["untried_values"] == {"block": [64, 128, 256]}
+    else:
+        assert "exploration" not in third
