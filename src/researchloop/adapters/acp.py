@@ -338,6 +338,8 @@ class AcpClientHandler:
         self.read_roots = [cwd, result_dir, *extra_read_roots]
         self.write_roots = [result_dir] + ([cwd] if policy.get("write_scope") == "worktree" else [])
         self.message_chunks: list[str] = []
+        self.message_id: str | None = None
+        self.collect_updates = True
         self.tool_calls: dict[str, dict[str, Any]] = {}
         self.permission_log: list[dict[str, Any]] = []
         self.usage: dict[str, Any] = {}
@@ -347,7 +349,7 @@ class AcpClientHandler:
     # notifications
     def on_notification(self, method: str, params: dict[str, Any]) -> None:
         self.last_activity = time.time()
-        if method != "session/update":
+        if method != "session/update" or not self.collect_updates:
             return
         upd = params.get("update") or {}
         kind = upd.get("sessionUpdate", "?")
@@ -355,6 +357,10 @@ class AcpClientHandler:
         if kind == "agent_message_chunk":
             c = upd.get("content") or {}
             if c.get("type") == "text":
+                mid = upd.get("messageId")
+                if mid is not None and mid != self.message_id:
+                    self.message_chunks.clear()
+                    self.message_id = mid
                 self.message_chunks.append(c.get("text", ""))
         elif kind in ("tool_call", "tool_call_update"):
             tid = upd.get("toolCallId", "?")
@@ -531,6 +537,8 @@ class AcpAdapter(HarnessAdapter):
         cmd = self.options.get("command")
         if not cmd or not isinstance(cmd, list):
             raise ValueError(f"harness {name}: ACP options.command must be an argv list")
+        if self.options.get("prefer_message_json") and not self.options.get("accept_message_json", True):
+            raise ValueError("prefer_message_json requires accept_message_json")
         self.command: list[str] = [os.path.expanduser(str(c)) for c in cmd]
         if self.options.get("harness_sandbox") not in (None, "read-only"):
             raise ValueError(f"harness {name}: unsupported harness_sandbox "
@@ -647,10 +655,14 @@ class AcpAdapter(HarnessAdapter):
             caps = init.get("agentCapabilities") or {}
             if self.options.get("auth_method"):
                 conn.request("authenticate", {"methodId": self.options["auth_method"]}, timeout=120)
+            # session/load can replay old messages, usage and tool notifications. Only the
+            # current prompt may contribute a result. Permission requests remain mediated.
+            handler.collect_updates = False
             sid, sess = self._open_session(conn, task, caps, external)
             external["session_id"] = sid
             on_started({"session_id": sid})
             self._configure(conn, sid, sess, task, external)
+            handler.collect_updates = True
 
             prompt_timeout = task.timeout_s
             try:
@@ -677,10 +689,13 @@ class AcpAdapter(HarnessAdapter):
                     and self.options.get("nudge_missing_result", True)):
                 # one reminder in the same session (context preserved) before declaring failure
                 external["nudged"] = True
-                resp = conn.request("session/prompt", {"sessionId": sid, "prompt": [{"type": "text", "text": (
-                    f"You ended your turn without writing the required result file `{task.result_path}`. "
-                    "Write it now: exactly one JSON object matching the schema from the task. If some tool was "
-                    "denied, proceed without it and say so inside the JSON.")}]},
+                reminder = ("Return just one JSON object matching the requested schema as your final message."
+                            if self.options.get("prefer_message_json") else
+                            f"You ended your turn without writing the required result file `{task.result_path}`. "
+                            "Write it now: exactly one JSON object matching the schema from the task. If some tool was "
+                            "denied, proceed without it and say so inside the JSON.")
+                handler.message_chunks.clear()
+                resp = conn.request("session/prompt", {"sessionId": sid, "prompt": [{"type": "text", "text": reminder}]},
                     timeout=min(300.0, task.timeout_s))
                 handler.add_prompt_usage(resp)
                 stop_reason = (resp or {}).get("stopReason")
@@ -703,7 +718,8 @@ class AcpAdapter(HarnessAdapter):
         except TimeoutError as e:
             return self._finish(task, handler, external, AgentStatus.FAILED, str(e), retryable=True)
         finally:
-            if sid and ((self._caps or {}).get("sessionCapabilities") or {}).get("close") is not None:
+            keep = task.extra.get("keep_session") and self.capabilities().supports_resume
+            if sid and not keep and ((self._caps or {}).get("sessionCapabilities") or {}).get("close") is not None:
                 try:
                     conn.request("session/close", {"sessionId": sid}, timeout=15)
                 except Exception:  # noqa: BLE001 - best effort

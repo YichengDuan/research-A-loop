@@ -87,6 +87,8 @@ class RolesConfig(_Strict):
 
 
 class AgentsConfig(_Strict):
+    reuse_coordinator_session: bool = Field(False, description="Request ACP continuation for successive "
+                                            "coordinator turns within this run. Always send current state.")
     max_concurrent: int = Field(2, ge=1)
     max_task_attempts: int = Field(2, ge=1)
 

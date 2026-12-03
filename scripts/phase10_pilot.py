@@ -40,8 +40,7 @@ def main() -> None:
     d["budget"]["max_iterations"] = 4
     d["harnesses"] = {"codex": {"type": "acp", "options": {
         "command": ["codex-acp"], "session_config": {"mode": "read-only"}, "harness_sandbox": "read-only",
-        "prompt_suffix": "Return the requested JSON as your entire final message. The bridge collects it directly. "
-                         "Do not write any files. Use the current task context and inspect files only as needed.",
+        "prefer_message_json": True, "nudge_missing_result": False,
     }}}
     d["roles"] = {role: {"harness": "codex", "timeout_s": 300}
                   for role in ("coordinator", "engineer", "reviewer")}

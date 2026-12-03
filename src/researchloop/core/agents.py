@@ -59,14 +59,20 @@ class AgentGateway:
 
     # ------------------------------------------------------------------ prompts
     def build_prompt(self, role: str, kind: str, context: dict[str, Any], result_path: str,
-                     schema: dict[str, Any]) -> str:
+                     schema: dict[str, Any], *, message_result: bool = False) -> str:
         rc = self.role_cfg(role)
         base = Path(self.cfg.resolve(rc.prompt_file)).read_text() if rc.prompt_file else default_prompt(role)
-        return (
+        header = (
             f"{base.strip()}\n\n"
             f"# Current task: `{kind}`\n\n"
             f"## Context (JSON, authoritative)\n```json\n{json.dumps(context, indent=2, default=str)}\n```\n\n"
             f"## Output contract (mandatory)\n"
+        )
+        if message_result:
+            return (header + "Return exactly one JSON object matching this schema as your entire final message. "
+                    "No result file is requested. Report failures using the same schema.\n\n"
+                    f"```json\n{json.dumps(schema, indent=2)}\n```\n")
+        return header + (
             f"When you are done, write exactly one JSON object that validates against the JSON Schema below "
             f"to this file (create parent directories if needed):\n\n`{result_path}`\n\n"
             f"Write nothing else to that file. The runtime reads only that file; your chat reply is not "
@@ -144,20 +150,36 @@ class AgentGateway:
         routed = harness is not None and harness != rc.harness
         model = (self.cfg.harnesses[harness].options.get("model") if routed else rc.model)
         effort = None if routed else rc.effort
+        reuse = (self.cfg.agents.reuse_coordinator_session and role == "coordinator"
+                 and self.cfg.harnesses[adapter.name].type == "acp")
+        if reuse and not prior:
+            row = self.store.one(
+                "SELECT request_json, external_json FROM agent_tasks WHERE run_id=? AND role='coordinator' "
+                "AND harness=? AND status='succeeded' ORDER BY finished_at DESC LIMIT 1", run_id, adapter.name)
+            if row:
+                prev = AgentTask.model_validate_json(row["request_json"])
+                if (prev.cwd, prev.model, prev.effort) == (cwd, model, effort):
+                    resume_session = (loads(row["external_json"]) or {}).get("session_id")
         while attempts_used < max_attempts:
             attempts_used += 1
             attempt_no += 1
             task_id = f"{base_key}:a{attempt_no}"
             result_path = str(self.cfg.state_dir / "agent_results" / f"{_slug(task_id)}.json")
             ctx = dict(context)
+            if reuse:
+                ctx["turn_instruction"] = ("Use this turn's context, output schema and result path. "
+                                           "They supersede earlier turns, including any old candidate or decision.")
             if last_error:
                 ctx["previous_attempt_error"] = last_error
+            hc = self.cfg.harnesses[adapter.name]
+            message_result = hc.type == "acp" and hc.options.get("prefer_message_json", False)
+            prompt = self.build_prompt(role, kind, ctx, result_path, schema, message_result=message_result)
             task = AgentTask(task_id=task_id, run_id=run_id, iteration_id=iteration_id, role=role, kind=kind,
-                             prompt=self.build_prompt(role, kind, ctx, result_path, schema), output_schema=schema,
+                             prompt=prompt, output_schema=schema,
                              context=ctx, cwd=cwd, result_path=result_path, timeout_s=rc.timeout_s,
                              model=model, effort=effort, allowed_tools=rc.allowed_tools,
                              max_budget_usd=rc.max_budget_usd, resume_session=resume_session,
-                             extra={**rc.extra, "permissions": rc.permissions.model_dump(),
+                             extra={**rc.extra, "permissions": rc.permissions.model_dump(), "keep_session": reuse,
                                     "result_dir": str(Path(result_path).parent),
                                     "state_db": str(self.store.path)})
             Path(result_path).parent.mkdir(parents=True, exist_ok=True)
