@@ -55,7 +55,9 @@ def main() -> None:
     p9._git(repo, "add", path.name)
     p9._git(repo, "commit", "-qm", "Freeze pilot settings")
     cfg = load_config(path)
-    check_project(c, cfg, repo, p9.iid(args.device))
+    violations = check_project(c, cfg, repo, p9.iid(args.device))
+    if violations:
+        raise RuntimeError(f"contract violations: {violations}")
     store = Store(cfg.state_dir / "state.db")
     rid = ResearchLoop.create_run(cfg, store)
     print(rid, flush=True)
