@@ -1,0 +1,240 @@
+{
+  "8": {
+    "architecture-window": {
+      "seconds": 698.968,
+      "decisions": [
+        [
+          "ACCEPT",
+          172.185
+        ],
+        [
+          "ACCEPT",
+          338.113
+        ],
+        [
+          "ACCEPT",
+          521.856
+        ],
+        [
+          "REJECT",
+          698.966
+        ]
+      ]
+    },
+    "compression-lowrank": {
+      "seconds": 613.421,
+      "decisions": [
+        [
+          "ACCEPT",
+          226.919
+        ],
+        [
+          "ACCEPT",
+          416.696
+        ],
+        [
+          "STOP",
+          613.418
+        ]
+      ]
+    },
+    "kernel-attention": {
+      "seconds": 553.111,
+      "decisions": [
+        [
+          "ACCEPT",
+          230.177
+        ],
+        [
+          "ACCEPT",
+          389.594
+        ],
+        [
+          "STOP",
+          553.109
+        ]
+      ]
+    },
+    "kernel-gemm": {
+      "seconds": 548.828,
+      "decisions": [
+        [
+          "ACCEPT",
+          191.583
+        ],
+        [
+          "ACCEPT",
+          368.854
+        ],
+        [
+          "STOP",
+          548.827
+        ]
+      ]
+    },
+    "kernel-norm": {
+      "seconds": 671.188,
+      "decisions": [
+        [
+          "ACCEPT",
+          174.422
+        ],
+        [
+          "REJECT",
+          328.111
+        ],
+        [
+          "REJECT",
+          473.431
+        ],
+        [
+          "STOP",
+          671.187
+        ]
+      ]
+    },
+    "system-offload": {
+      "seconds": 672.432,
+      "decisions": [
+        [
+          "ACCEPT",
+          215.662
+        ],
+        [
+          "BRANCH",
+          393.93
+        ],
+        [
+          "ACCEPT",
+          552.433
+        ],
+        [
+          "STOP",
+          672.43
+        ]
+      ]
+    }
+  },
+  "9": {
+    "epistatic-tiled-attn": {
+      "seconds": 397.609,
+      "decisions": [
+        [
+          "ACCEPT",
+          117.063
+        ],
+        [
+          "REJECT",
+          175.61
+        ],
+        [
+          "REJECT",
+          224.872
+        ],
+        [
+          "REJECT",
+          271.805
+        ],
+        [
+          "STOP",
+          397.608
+        ]
+      ]
+    },
+    "noisy-dynamic-mlp": {
+      "seconds": 731.283,
+      "decisions": [
+        [
+          "ACCEPT",
+          145.568
+        ],
+        [
+          "REJECT",
+          285.824
+        ],
+        [
+          "REJECT",
+          331.291
+        ],
+        [
+          "REJECT",
+          374.642
+        ],
+        [
+          "REJECT",
+          417.451
+        ],
+        [
+          "RETRY",
+          537.775
+        ],
+        [
+          "REJECT",
+          572.487
+        ],
+        [
+          "REJECT",
+          609.586
+        ],
+        [
+          "STOP",
+          731.281
+        ]
+      ]
+    },
+    "stochastic-gpu-train": {
+      "seconds": 443.206,
+      "decisions": [
+        [
+          "ACCEPT",
+          154.635
+        ],
+        [
+          "RETRY",
+          327.707
+        ],
+        [
+          "NEEDS_HUMAN",
+          443.206
+        ]
+      ]
+    },
+    "system-offload-v2": {
+      "seconds": 722.402,
+      "decisions": [
+        [
+          "ACCEPT",
+          173.751
+        ],
+        [
+          "ACCEPT",
+          284.256
+        ],
+        [
+          "REJECT",
+          339.56
+        ],
+        [
+          "REJECT",
+          404.404
+        ],
+        [
+          "REJECT",
+          443.229
+        ],
+        [
+          "REJECT",
+          486.729
+        ],
+        [
+          "REJECT",
+          603.57
+        ],
+        [
+          "STOP",
+          722.397
+        ]
+      ]
+    }
+  }
+}

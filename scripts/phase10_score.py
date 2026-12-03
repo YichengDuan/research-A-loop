@@ -1,0 +1,90 @@
+"""Summarize completed pilot cells without publishing prompts, transcripts or machine identifiers."""
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+import phase9_system as p9
+from researchloop.bench import metrics, real
+from researchloop.bench.contract import check_project
+from researchloop.config import load_config
+
+
+def usage(path: Path) -> dict[str, int | None]:
+    """Count only responses to session/prompt. Replayed history is excluded."""
+    fields = ("inputTokens", "outputTokens", "cachedReadTokens", "totalTokens")
+    requests = set()
+    responses = {}
+    if path.is_file():
+        with path.open() as lines:
+            for line in lines:
+                item = json.loads(line)
+                msg = item["msg"]
+                if item["dir"] == "out" and msg.get("method") == "session/prompt":
+                    requests.add(msg["id"])
+                elif item["dir"] == "in" and msg.get("id") in requests and "result" in msg:
+                    responses[msg["id"]] = (msg["result"] or {}).get("usage") or {}
+    totals = {}
+    for field in fields:
+        counts = [responses.get(k, {}).get(field) for k in requests]
+        totals[field] = sum(counts) if counts and all(isinstance(v, int) for v in counts) else None
+    return totals
+
+
+def score(path: Path) -> dict:
+    rd = path.parent
+    task, arm, device = rd.parent.name, rd.name, rd.parent.parent.name
+    result = json.loads(path.read_text())
+    rid = result["run_id"]
+    db = rd.parent.parent / "state/state.db"
+    repo = rd / "repo"
+    c, table, raw = p9.load_oracle("rlbench2", task, device)
+    cfg = load_config(repo / "researchloop.yaml")
+    instance = p9.iid(device)
+    violations = check_project(c, cfg, repo, instance)
+    if violations:
+        raise ValueError(violations)
+    rec = real.score_run(c, dict(db=str(db), repo=str(repo), run_id=rid, instance=instance, rep=0,
+                                 wall_s=result["wall_s"]), raw, arm, table)
+    calls = []
+    with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as con:
+        for role, kind, status, ext, elapsed in con.execute(
+                "SELECT role,kind,status,external_json,finished_at-created_at FROM agent_tasks "
+                "WHERE run_id=? ORDER BY created_at", (rid,)):
+            data = json.loads(ext or "{}")
+            calls.append(dict(role=role, kind=kind, status=status, seconds=round(elapsed, 2),
+                              resumed=data.get("resumed_via"), usage=usage(Path(data.get("transcript", "")))))
+        iterations = []
+        for idx, decision, params, evidence, evaluation, review in con.execute(
+                "SELECT idx,decision,tunable_params_json,evidence_json,evaluation_json,review_json "
+                "FROM iterations WHERE run_id=? ORDER BY idx", (rid,)):
+            ev = json.loads(evidence or "{}")
+            check = json.loads(evaluation or "{}")
+            iterations.append(dict(iteration=idx, decision=decision, params=json.loads(params or "{}"),
+                                   pairs=ev.get("paired", {}).get("n"), confirmation=ev.get("paired", {}).get("confirmation"),
+                                   constraints=check.get("all_constraints_passed"),
+                                   review=json.loads(review or "{}").get("verdict")))
+    if sum(i["decision"] == "ACCEPT" for i in iterations) != len(rec.curve):
+        raise ValueError("missing oracle score for an accepted candidate")
+    return dict(task=task, arm=arm, device=device, contract_hash=c.content_hash(), status=result["status"],
+                wall_s=round(result["wall_s"], 2), gpu_s=round(result["gpu_s"], 2),
+                curve=rec.curve, utility=rec.utility, auc=metrics.auc(rec.curve, rec.budget),
+                oracle_best=rec.extra["oracle_best_utility"], reliability=rec.reliability,
+                iterations=iterations, calls=calls)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("device_dir", type=Path, help="pilot output directory ending in the device name")
+    args = ap.parse_args()
+    files = sorted(args.device_dir.resolve().glob("*/*/result.json"))
+    if not files:
+        ap.error("no completed cells")
+    print(json.dumps([score(p) for p in files], indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
