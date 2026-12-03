@@ -150,8 +150,8 @@ class AgentGateway:
         routed = harness is not None and harness != rc.harness
         model = (self.cfg.harnesses[harness].options.get("model") if routed else rc.model)
         effort = None if routed else rc.effort
-        reuse = (self.cfg.agents.reuse_coordinator_session and role == "coordinator"
-                 and self.cfg.harnesses[adapter.name].type == "acp")
+        hc = self.cfg.harnesses[harness or rc.harness]
+        reuse = self.cfg.agents.reuse_coordinator_session and role == "coordinator" and hc.type == "acp"
         if reuse and not prior:
             row = self.store.one(
                 "SELECT request_json, external_json FROM agent_tasks WHERE run_id=? AND role='coordinator' "
@@ -167,11 +167,10 @@ class AgentGateway:
             result_path = str(self.cfg.state_dir / "agent_results" / f"{_slug(task_id)}.json")
             ctx = dict(context)
             if reuse:
-                ctx["turn_instruction"] = ("Use this turn's context, output schema and result path. "
+                ctx["turn_instruction"] = ("Use this turn's context, output schema and delivery instructions. "
                                            "They supersede earlier turns, including any old candidate or decision.")
             if last_error:
                 ctx["previous_attempt_error"] = last_error
-            hc = self.cfg.harnesses[adapter.name]
             message_result = hc.type == "acp" and hc.options.get("prefer_message_json", False)
             prompt = self.build_prompt(role, kind, ctx, result_path, schema, message_result=message_result)
             task = AgentTask(task_id=task_id, run_id=run_id, iteration_id=iteration_id, role=role, kind=kind,

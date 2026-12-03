@@ -513,6 +513,7 @@ class AcpAdapter(HarnessAdapter):
         model_config_id: "model"      config option id used for --model (DSH: "model")
         effort_config_id: "reasoning_effort"
         accept_message_json: true     accept a ```json block in the final message as fallback
+        prefer_message_json: false    ask for a JSON final message, useful for read-only roles
         nudge_missing_result: true    one same-session reminder when a turn ends without the result file
         inject_files: {name: content} files written into the session cwd for the task's duration, hidden
                                       from git, read-only to the agent, removed afterwards. Used to make

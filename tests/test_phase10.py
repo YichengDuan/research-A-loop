@@ -48,6 +48,18 @@ def test_acp_last_message_tracks_chunks():
     assert json_from_message(handler.final_message()) == {"verdict": "approve"}
 
 
+def test_acp_expired_session_starts_fresh_and_replay_cannot_supply_result(tmp_path, repo):
+    from tests.test_adapters import _adapter, _task
+
+    task = _task(tmp_path, repo, resume_session="expired")
+    result = _adapter("message_json", tmp_path / "log").run_task(task, lambda _: None)
+    assert result.output["hypothesis_id"] == "fake-h1"
+    assert result.external["session_id"] != "expired" and "resumed_via" not in result.external
+    task.resume_session = "replayed"
+    result = _adapter("no_result", tmp_path / "log").run_task(task, lambda _: None)
+    assert result.output is None and result.status == "failed"
+
+
 @pytest.mark.parametrize("reuse", [False, True])
 def test_acp_continuation_scoped_to_coordinator_and_run(tmp_path, repo, reuse):
     from tests.test_adapters import ACP_CMD

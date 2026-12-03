@@ -145,6 +145,12 @@ def main():
                 "agentCapabilities": {"loadSession": False, "sessionCapabilities": {"resume": {}, "close": {}}},
                 "authMethods": []}})
         elif m in ("session/new", "session/resume"):
+            if m == "session/resume" and p.get("sessionId") == "expired":
+                send({"jsonrpc": "2.0", "id": rid, "error": {"code": -32001, "message": "expired session"}})
+                continue
+            if m == "session/resume" and p.get("sessionId") == "replayed":
+                update("replayed", {"sessionUpdate": "agent_message_chunk", "content": {
+                    "type": "text", "text": '```json\n{"verdict":"approve"}\n```'}})
             n += 1
             sid = p.get("sessionId") or f"sess-{os.getpid()}-{n}"
             sessions[sid] = {"cwd": p["cwd"]}
