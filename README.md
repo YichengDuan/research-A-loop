@@ -20,7 +20,7 @@
 - [Why ResearchLoop?](#why-researchloop)
 - [Architecture](#architecture)
 - [Trace Viewer UI (Phase N1)](#trace-viewer-ui-phase-n1)
-- [Iterative Evolution Path (Phase 1 → Phase 9)](#iterative-evolution-path-phase-1--phase-9)
+- [Iterative Evolution Path (Phase 1 → Phase 10)](#iterative-evolution-path-phase-1--phase-10)
 - [Design Boundaries, Applicability & Engineering Details](#design-boundaries-applicability--engineering-details)
 - [Quick Start](#quick-start)
 - [Real Harnesses (ACP & Orca)](#real-harnesses-acp--orca)
@@ -96,7 +96,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 
 ---
 
-## Iterative Evolution Path (Phase 1 → Phase 9)
+## Iterative Evolution Path (Phase 1 → Phase 10)
 
 Every phase lives behind opt-in config flags, keeps its own Architecture Decision Record (ADR), and publishes **both positive and negative experimental results**.
 
@@ -110,7 +110,8 @@ Every phase lives behind opt-in config flags, keeps its own Architecture Decisio
 | **Phase 6** | **Gated RSI** | `researchloop rsi`: external meta-loop tuning Phase 2 policy params under a sealed promotion & canary gate | +0.97 pts (+1.52 unseen family) with 0 false promotions; **limit:** saturates in 1–4 steps, break-even ~1.2×10⁵ tasks | [ADR-0006](docs/ADR-0006-recursive-self-improvement.md) · [Results](docs/phase6/RESULTS.md) |
 | **Phase 7** | **ResearchLoopBench (`rlbench-1`)** | Frozen `rlbench-contract-1` contracts, missing-safe ledger, KM/RMST censoring, oracle scoring across 6 real GPU + 5 sim tasks | 43/47 pre-registered tests pass; exposes small-fidelity traps & budget reversals | [ADR-0007](docs/ADR-0007-researchloopbench.md) · [Results](docs/phase7/RESULTS.md) |
 | **Phase 8** | **Whole-System Benchmark (`rlbench-1`)** | Head-to-head vs **Orca alone** and **autoresearch** using same Codex workers on RTX 3070 Ti (`n=5–6`) | **Did not outperform:** `autoresearch` won on AUC (+14.0, Holm `p=0.006`) with 3–4× fewer tokens and 5–8× faster wall time. Yet ResearchLoop's Reviewer caught a real cross-call CUDA race in `system-offload` (192–199/200 wrong calls) missed by both references and the oracle | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [Results](docs/phase8/RESULTS.md) |
-| **Phase 9** *(current)* | **`researchloop_v2` + `rlbench-2`** | Adaptive multi-knob coordinator prompt, `param_file` fast-path (0 Engineer calls), `review_in_repo`, `auto_decide_clear`, `strong_effect_min_df`; 4 high-confounding GPU tasks (`rlbench-2`) | On RTX 3070 Ti (`n=4`, all 3 arms pinned to `Orca + Codex` for controlled comparison; RTX A2000 not dispatched at 9% weekly Codex quota): beats `orca` (utility **+10.55**, AUC **+33.37**, GPU-s **−64.3 s**); matches `autoresearch` GPU-s (`60.7` vs `60.1`), cuts AUC deficit in half (`−6.73`, Holm `p=0.425` n.s.), holds **0.00** false accepts vs `0.75/run`. **Remaining gap:** cold multi-session wall/token cost and Reviewer `concerns` pausing `stochastic-gpu-train` | [Results](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
+| **Phase 9** | **`researchloop_v2` + `rlbench-2`** | Adaptive multi-knob coordinator prompt, `param_file` fast-path (0 Engineer calls), `review_in_repo`, `auto_decide_clear`. The strong-effect shortcut was off in the 4 high-confounding GPU tasks (`rlbench-2`) | On RTX 3070 Ti (`n=4`, all 3 arms pinned to `Orca + Codex` for controlled comparison; RTX A2000 not dispatched at 9% weekly Codex quota): beats `orca` (utility **+10.55**, AUC **+33.37**, GPU-s **−64.3 s**); matches `autoresearch` GPU-s (`60.7` vs `60.1`), cuts AUC deficit in half (`−6.73`, Holm `p=0.425` n.s.), holds **0.00** false accepts vs `0.75/run`. **Remaining gap:** cold multi-session wall/token cost and Reviewer `concerns` pausing `stochastic-gpu-train` | [Results](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
+| **Phase 10** (pilot) | Evidence and budgets | Bounded patience, full first measurement, statistical confirmation and ACP coordinator continuation | Across two tasks, one run per setting, final scores held while combined wall time fell 37% and GPU time fell 18%. A separate exploration hint improved training utility from 77.74 to 83.87 at a cost of 85 extra seconds. All changes are opt-in. | [Configuration](docs/ADR-0009-evidence-efficiency.md) · [Results](docs/phase10/RESULTS.md) |
 | **Phase N1** *(non-system)* | **Trace Viewer UI** | Stdlib-only read-only web UI + standalone HTML export + metro-map harness flow | 13 isolation/API tests pass; verified on real multi-harness & Phase 9 runs | [N1 Spec](docs/roadmap/N1_trace_viewer.md) |
 
 ---
@@ -124,7 +125,7 @@ Every phase lives behind opt-in config flags, keeps its own Architecture Decisio
 | **Small knob space (≤ 15 configs), high SNR, low risk** | Single strong coding agent (`autoresearch`) | 1 warm session (95% cache hit), ~80–160 s wall time, reaches same final config at 3–4× lower token cost (Phase 8). |
 | **Noisy measurements (CV ≥ 2%), many near-tied decoys** | **ResearchLoop (`researchloop_v2`)** | Paired sequential testing held **0.00** false accepts on `noisy-dynamic-mlp` while `autoresearch` committed **3 false accepts** (Phase 9). |
 | **Open-code edits, async CUDA / concurrency / metric-gaming risk** | **ResearchLoop (`researchloop_v2`)** | `protected_paths`, `frozen_files`, and independent cross-model `Reviewer` catch bugs fast evaluators miss (Phase 8 `system-offload` race). |
-| **Unattended long runs on noisy ML training** | `researchloop_v2` *(caveat below)* | `validate_decision()` currently pauses `ACCEPT + concerns` as `NEEDS_HUMAN` (observed in Phase 9 `stochastic-gpu-train`). |
+| **Unattended long runs on noisy ML training** | `researchloop_v2` *(caveat below)* | `validate_decision()` currently pauses `ACCEPT + concerns` as `NEEDS_HUMAN` by default. Phase 10 can request bounded remeasurement and fresh review for explicitly statistical concerns. |
 
 ### 2. Security, Permission & Isolation Boundaries
 
@@ -137,8 +138,8 @@ Every phase lives behind opt-in config flags, keeps its own Architecture Decisio
 ### 3. Statistical, Cost-Accounting & Session Boundaries
 
 - **Missing ≠ Zero (`Ledger`):** Token and USD budgets are enforced only when harnesses report usage. Unreported metrics stay `missing` (`None`), never coerced to zero (`src/researchloop/bench/ledger.py`).
-- **Two-pair minimum for strong-effect fast accept:** `stats.strong_effect_min_df` requires `n >= 2` own paired measurements and `ci_low > min_effect` before accepting at `df = 1`. Single-pair (`n = 1`) variance borrowing is explicitly blocked to prevent Phase 7's single-pair false-accept failure mode.
-- **Cold multi-session overhead (current v2 limit):** Even with 0 Engineer calls and `auto_decide_clear`, spawning independent Orca/Codex sessions per `hypothesize`/`review`/`decide` yields ~`245k` uncached tokens and `574 s` wall time vs `autoresearch`'s `29k` / `158 s` (single warm session). Persistent Coordinator session reuse is the primary next optimization.
+- **Pair counts.** The strong-effect shortcut requires two own pairs. The ordinary test can accept a single pair using pooled variance. Set `evidence.stats.min_own_pairs_accept: 2` to enforce the floor on both paths.
+- **Session overhead.** Phase 9 averaged 574 seconds per run on Orca + Codex. Phase 10 adds optional ACP coordinator continuation via `agents.reuse_coordinator_session`. Orca dispatch is unchanged.
 - **Single-node scheduler:** Whole-GPU exclusivity via NVML UUIDs in SQLite `BEGIN IMMEDIATE` transactions; no multi-node scheduling, preemption, or MIG/time-slicing.
 
 ### 4. Environment & Reproducibility Details
@@ -168,6 +169,17 @@ uv run researchloop run    -c /tmp/toy-cpu/researchloop.yaml
 uv run researchloop report -c /tmp/toy-cpu/researchloop.yaml
 ```
 
+### Try Phase 10 on CPU (uses ACP quota)
+
+With Codex ACP installed and signed in, run the [complete example](examples/toy-cpu/researchloop-acp.yaml). The default mock example stays offline.
+
+```bash
+demo=$(mktemp -d)
+examples/setup_example.sh toy-cpu "$demo/repo"
+uv run researchloop run -c "$demo/repo/researchloop-acp.yaml"
+uv run researchloop report -c "$demo/repo/researchloop-acp.yaml"
+```
+
 ### Opt-in `researchloop_v2` Fast Config Snippet
 
 ```yaml
@@ -191,7 +203,7 @@ evidence:
     pairing: promotion
     alpha: 0.075
     min_df_accept: 2
-    strong_effect_min_df: 1        # early accept at n>=2 for >8 sigma effects
+    strong_effect_min_df: 1        # optional shortcut, off in the published Phase 9 runs
     strong_effect_sigma: 8.0
 ```
 
@@ -264,7 +276,7 @@ uv run python scripts/phase9_system.py oracle --suite rlbench2 --device rtx3070t
 ## Testing
 
 ```bash
-uv run pytest -q -m "not gpu and not harness"                      # 244 pass (strictly 0 tokens, 0 GPU)
+uv run pytest -q -m "not gpu and not harness"                      # offline tests, no live agents or GPU
 uv run pytest -q                                                   # also runs 1 real-GPU e2e test if an idle NVIDIA GPU + PyTorch env exist, else skips
 uv run pytest tools/traceview -q                                   # 13 pass (Trace Viewer isolation & API)
 RL_BENCH_PYTHON=/path/to/torch-cuda/bin/python uv run pytest -m gpu # Real GPU scheduler tests

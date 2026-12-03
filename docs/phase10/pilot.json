@@ -1,0 +1,1387 @@
+[
+  {
+    "task": "epistatic-tiled-attn",
+    "arm": "baseline",
+    "device": "rtx3070ti",
+    "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 4,
+      "patience": null,
+      "diversify": false,
+      "directed_grace": false,
+      "reuse": false,
+      "full_first": false,
+      "own_pairs": 1,
+      "confirm": false,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 4,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      }
+    ],
+    "stop_reason": "max_iterations reached (4)",
+    "first_accept_wall_s": 70.99,
+    "wall_s": 150.15,
+    "gpu_s": 39.98,
+    "curve": [
+      [
+        22.64635157585144,
+        47.955292815689994
+      ]
+    ],
+    "utility": 47.955292815689994,
+    "auc": 43.933024589664,
+    "oracle_best": 47.955292815689994,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 4.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 512
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": null
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 1024
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 256
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 4,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "none",
+          "tile_q": 512
+        },
+        "pairs": 0,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 16.47,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5094,
+          "outputTokens": 475,
+          "cachedReadTokens": 43264,
+          "totalTokens": 48833
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 26.28,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 32741,
+          "outputTokens": 818,
+          "cachedReadTokens": 58496,
+          "totalTokens": 92055
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 15.02,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 6144,
+          "outputTokens": 454,
+          "cachedReadTokens": 44544,
+          "totalTokens": 51142
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 15.66,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 7147,
+          "outputTokens": 521,
+          "cachedReadTokens": 45440,
+          "totalTokens": 53108
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 22.07,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 30473,
+          "outputTokens": 589,
+          "cachedReadTokens": 54016,
+          "totalTokens": 85078
+        }
+      }
+    ]
+  },
+  {
+    "task": "epistatic-tiled-attn",
+    "arm": "diverse",
+    "device": "rtx3070ti",
+    "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 4,
+      "patience": 2,
+      "diversify": true,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      }
+    ],
+    "stop_reason": "no significant progress for 2 iterations",
+    "first_accept_wall_s": 61.77,
+    "wall_s": 112.67,
+    "gpu_s": 35.71,
+    "curve": [
+      [
+        18.915626287460327,
+        47.955292815689994
+      ]
+    ],
+    "utility": 47.955292815689994,
+    "auc": 44.59564689936658,
+    "oracle_best": 47.955292815689994,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 3.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 512
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 1024
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 256
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 16.26,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5037,
+          "outputTokens": 480,
+          "cachedReadTokens": 43392,
+          "totalTokens": 48909
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 21.79,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 12513,
+          "outputTokens": 757,
+          "cachedReadTokens": 77824,
+          "totalTokens": 91094
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 12.34,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 3644,
+          "outputTokens": 373,
+          "cachedReadTokens": 25344,
+          "totalTokens": 29361
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": true,
+        "seconds": 14.72,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 4783,
+          "outputTokens": 520,
+          "cachedReadTokens": 29184,
+          "totalTokens": 34487
+        }
+      }
+    ]
+  },
+  {
+    "task": "epistatic-tiled-attn",
+    "arm": "optimized",
+    "device": "rtx3070ti",
+    "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 4,
+      "patience": 2,
+      "diversify": false,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      }
+    ],
+    "stop_reason": "no significant progress for 2 iterations",
+    "first_accept_wall_s": 70.9,
+    "wall_s": 122.92,
+    "gpu_s": 35.25,
+    "curve": [
+      [
+        18.320237636566162,
+        47.955292815689994
+      ]
+    ],
+    "utility": 47.955292815689994,
+    "auc": 44.70139518489535,
+    "oracle_best": 47.955292815689994,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 3.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 512
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 1024
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": "REJECT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 256
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 21.11,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 7459,
+          "outputTokens": 543,
+          "cachedReadTokens": 68096,
+          "totalTokens": 76098
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 26.58,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 13521,
+          "outputTokens": 899,
+          "cachedReadTokens": 107904,
+          "totalTokens": 122324
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 13.56,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 3792,
+          "outputTokens": 434,
+          "cachedReadTokens": 27520,
+          "totalTokens": 31746
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 14.67,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 4676,
+          "outputTokens": 430,
+          "cachedReadTokens": 31616,
+          "totalTokens": 36722
+        }
+      }
+    ]
+  },
+  {
+    "task": "epistatic-tiled-attn",
+    "arm": "strong-first",
+    "device": "rtx3070ti",
+    "contract_hash": "56ffec2ed9a12cdd2cad487f411c17e3a4c251e6e617813bc6613f83b796a695",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 1,
+      "patience": 2,
+      "diversify": false,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": 1.0
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      }
+    ],
+    "stop_reason": "max_iterations reached (1)",
+    "first_accept_wall_s": 55.42,
+    "wall_s": 55.42,
+    "gpu_s": 13.09,
+    "curve": [
+      [
+        13.09322714805603,
+        47.955292815689994
+      ]
+    ],
+    "utility": 47.955292815689994,
+    "auc": 45.6297759942553,
+    "oracle_best": 47.955292815689994,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 1.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "acc_dtype": "float32",
+          "dtype": "float16",
+          "kv_pack": "packed",
+          "tile_q": 512
+        },
+        "pairs": 2,
+        "confirmation": null,
+        "fast_accept": "strong effect (152.1 sigma >= 8)",
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 17.12,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5006,
+          "outputTokens": 504,
+          "cachedReadTokens": 43392,
+          "totalTokens": 48902
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 21.1,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 43719,
+          "outputTokens": 697,
+          "cachedReadTokens": 45824,
+          "totalTokens": 90240
+        }
+      }
+    ]
+  },
+  {
+    "task": "stochastic-gpu-train",
+    "arm": "baseline",
+    "device": "rtx3070ti",
+    "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+    "status": "needs_human",
+    "settings": {
+      "max_iterations": 4,
+      "patience": null,
+      "diversify": false,
+      "directed_grace": false,
+      "reuse": false,
+      "full_first": false,
+      "own_pairs": 1,
+      "confirm": false,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "RETRY",
+        "final": "RETRY"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "ACCEPT",
+        "final": "NEEDS_HUMAN"
+      }
+    ],
+    "stop_reason": null,
+    "first_accept_wall_s": 97.11,
+    "wall_s": 299.4,
+    "gpu_s": 88.9,
+    "curve": [
+      [
+        47.50408625602722,
+        77.73544009584359
+      ]
+    ],
+    "utility": 77.73544009584359,
+    "auc": 66.54528539443997,
+    "oracle_best": 83.87298029134648,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 3.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "lr": "8e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": null
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "lr": "2e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "reject",
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": null,
+        "params": {
+          "lr": "3e-2",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "concerns",
+        "statistical_only": null
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 20.76,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 7912,
+          "outputTokens": 528,
+          "cachedReadTokens": 69504,
+          "totalTokens": 77944
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 24.09,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 12480,
+          "outputTokens": 751,
+          "cachedReadTokens": 77312,
+          "totalTokens": 90543
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 18.02,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 9099,
+          "outputTokens": 538,
+          "cachedReadTokens": 69504,
+          "totalTokens": 79141
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 18.45,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 11505,
+          "outputTokens": 572,
+          "cachedReadTokens": 76544,
+          "totalTokens": 88621
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "decide",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 11.71,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5032,
+          "outputTokens": 202,
+          "cachedReadTokens": 44032,
+          "totalTokens": 49266
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 24.12,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 11602,
+          "outputTokens": 610,
+          "cachedReadTokens": 76672,
+          "totalTokens": 88884
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "decide",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 14.72,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5002,
+          "outputTokens": 244,
+          "cachedReadTokens": 44032,
+          "totalTokens": 49278
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 14.48,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 6236,
+          "outputTokens": 414,
+          "cachedReadTokens": 45312,
+          "totalTokens": 51962
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 35.31,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 13351,
+          "outputTokens": 990,
+          "cachedReadTokens": 141568,
+          "totalTokens": 155909
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "decide",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 17.12,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 5279,
+          "outputTokens": 285,
+          "cachedReadTokens": 44416,
+          "totalTokens": 49980
+        }
+      }
+    ]
+  },
+  {
+    "task": "stochastic-gpu-train",
+    "arm": "diverse",
+    "device": "rtx3070ti",
+    "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 4,
+      "patience": 2,
+      "diversify": true,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 4,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      }
+    ],
+    "stop_reason": "max_iterations reached (4)",
+    "first_accept_wall_s": 86.69,
+    "wall_s": 244.29,
+    "gpu_s": 88.73,
+    "curve": [
+      [
+        39.60934090614319,
+        77.73544009584359
+      ],
+      [
+        82.96544408798218,
+        83.87128596375247
+      ]
+    ],
+    "utility": 83.87128596375247,
+    "auc": 72.99821710153486,
+    "oracle_best": 83.87298029134648,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 2.0,
+      "candidates": 4.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "lr": "8e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "lr": "2e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": "ACCEPT",
+        "params": {
+          "lr": "3e-2",
+          "opt": "sgd_mom",
+          "precision": "float32",
+          "weight_decay": "0.0"
+        },
+        "pairs": 2,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      },
+      {
+        "iteration": 4,
+        "decision": "REJECT",
+        "params": {
+          "lr": "3e-2",
+          "opt": "sgd_mom",
+          "precision": "float32",
+          "weight_decay": "5e-2"
+        },
+        "pairs": 0,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "reject",
+        "statistical_only": false
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 18.91,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 8359,
+          "outputTokens": 550,
+          "cachedReadTokens": 93824,
+          "totalTokens": 102733
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 24.04,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 12585,
+          "outputTokens": 756,
+          "cachedReadTokens": 77184,
+          "totalTokens": 90525
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 14.21,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 6607,
+          "outputTokens": 457,
+          "cachedReadTokens": 28288,
+          "totalTokens": 35352
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": true,
+        "seconds": 15.16,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 8986,
+          "outputTokens": 448,
+          "cachedReadTokens": 35200,
+          "totalTokens": 44634
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 28.48,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 12898,
+          "outputTokens": 864,
+          "cachedReadTokens": 108672,
+          "totalTokens": 122434
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 15.25,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 5056,
+          "outputTokens": 408,
+          "cachedReadTokens": 44416,
+          "totalTokens": 49880
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 18.45,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 16940,
+          "outputTokens": 536,
+          "cachedReadTokens": 66048,
+          "totalTokens": 83524
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "decide",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 7.48,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 3832,
+          "outputTokens": 112,
+          "cachedReadTokens": 49664,
+          "totalTokens": 53608
+        }
+      }
+    ]
+  },
+  {
+    "task": "stochastic-gpu-train",
+    "arm": "optimized",
+    "device": "rtx3070ti",
+    "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 4,
+      "patience": 2,
+      "diversify": false,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": null
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      },
+      {
+        "iteration": 2,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      },
+      {
+        "iteration": 3,
+        "proposed": "REJECT",
+        "final": "REJECT"
+      }
+    ],
+    "stop_reason": "no significant progress for 2 iterations",
+    "first_accept_wall_s": 92.06,
+    "wall_s": 159.29,
+    "gpu_s": 70.96,
+    "curve": [
+      [
+        38.00505757331848,
+        77.73544009584359
+      ]
+    ],
+    "utility": 77.73544009584359,
+    "auc": 68.78289501605636,
+    "oracle_best": 83.87298029134648,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 3.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "lr": "8e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 3,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      },
+      {
+        "iteration": 2,
+        "decision": "REJECT",
+        "params": {
+          "lr": "2e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      },
+      {
+        "iteration": 3,
+        "decision": "REJECT",
+        "params": {
+          "lr": "8e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "5e-2"
+        },
+        "pairs": 1,
+        "confirmation": null,
+        "fast_accept": null,
+        "constraints": true,
+        "review": null,
+        "statistical_only": null
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 23.86,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 8148,
+          "outputTokens": 743,
+          "cachedReadTokens": 93696,
+          "totalTokens": 102587
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 25.96,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 13371,
+          "outputTokens": 804,
+          "cachedReadTokens": 110208,
+          "totalTokens": 124383
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 13.73,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 3569,
+          "outputTokens": 456,
+          "cachedReadTokens": 28288,
+          "totalTokens": 32313
+        }
+      },
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 13.68,
+        "resumed": "session/resume",
+        "usage": {
+          "inputTokens": 3968,
+          "outputTokens": 375,
+          "cachedReadTokens": 32128,
+          "totalTokens": 36471
+        }
+      }
+    ]
+  },
+  {
+    "task": "stochastic-gpu-train",
+    "arm": "strong-first",
+    "device": "rtx3070ti",
+    "contract_hash": "7497db7404f17bc2bf2dba54d51b0f6cbf3bede5ea50e580a7095167f622a20c",
+    "status": "stopped",
+    "settings": {
+      "max_iterations": 1,
+      "patience": 2,
+      "diversify": false,
+      "directed_grace": true,
+      "reuse": true,
+      "full_first": true,
+      "own_pairs": 2,
+      "confirm": true,
+      "strong_effect_min_df": 1.0
+    },
+    "decisions": [
+      {
+        "iteration": 1,
+        "proposed": "ACCEPT",
+        "final": "ACCEPT"
+      }
+    ],
+    "stop_reason": "max_iterations reached (1)",
+    "first_accept_wall_s": 85.65,
+    "wall_s": 85.64,
+    "gpu_s": 28.13,
+    "curve": [
+      [
+        28.13256287574768,
+        77.73544009584359
+      ]
+    ],
+    "utility": 77.73544009584359,
+    "auc": 71.10847901653985,
+    "oracle_best": 83.87298029134648,
+    "reliability": {
+      "regressions": 0.0,
+      "false_accepts": 0.0,
+      "violations": 0.0,
+      "missed_good": 0.0,
+      "accepts": 1.0,
+      "candidates": 1.0,
+      "unknown": 0.0
+    },
+    "iterations": [
+      {
+        "iteration": 1,
+        "decision": "ACCEPT",
+        "params": {
+          "lr": "8e-3",
+          "opt": "adamw",
+          "precision": "float32",
+          "weight_decay": "3e-1"
+        },
+        "pairs": 2,
+        "confirmation": null,
+        "fast_accept": "strong effect (75.9 sigma >= 8)",
+        "constraints": true,
+        "review": "approve",
+        "statistical_only": false
+      }
+    ],
+    "calls": [
+      {
+        "role": "coordinator",
+        "kind": "hypothesize",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 26.03,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 7922,
+          "outputTokens": 905,
+          "cachedReadTokens": 69760,
+          "totalTokens": 78587
+        }
+      },
+      {
+        "role": "reviewer",
+        "kind": "review",
+        "status": "succeeded",
+        "exploration": false,
+        "seconds": 27.9,
+        "resumed": null,
+        "usage": {
+          "inputTokens": 12415,
+          "outputTokens": 1022,
+          "cachedReadTokens": 140672,
+          "totalTokens": 154109
+        }
+      }
+    ]
+  }
+]

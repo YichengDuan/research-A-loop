@@ -54,6 +54,7 @@ patience threshold. After at least one measured candidate, the prompt lists up t
 unused choices per parameter across the run, even outside the history window. This tracks
 individual values in recorded candidate settings. Defaults and untested combinations need
 separate judgment. The suggestion adds no calls, changes no limits and carries no oracle data.
+An accepted alternative resets patience as usual, so total runtime can increase.
 
 **First measurement.** On iteration one, the real loop omits lower fidelity levels and uses
 the normal full evidence policy. Starting with iteration two, the configured ladder is available
@@ -65,6 +66,10 @@ earlier acceptance. It defaults to one for compatibility. A provisional pass bel
 requests more full pairs within budget. Set the floor to two or higher for noisy workloads.
 The strong-effect shortcut already requires two own pairs. The ordinary pooled test can accept
 one pair under historical settings.
+
+The separate first-iteration experiment sets `evidence.stats.strong_effect_min_df: 1` and
+`evidence.stats.strong_effect_sigma: 8.0` alongside the two-pair floor. In normal runs the
+shortcut applies on every iteration. The pilot limited this arm to a single iteration.
 
 **Review.** With adaptive statistics and routing enabled, the extended review schema accepts
 a strict boolean `statistical_only`. Only an explicit true on `concerns` for an otherwise acceptable

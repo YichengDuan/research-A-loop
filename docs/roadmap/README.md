@@ -1,8 +1,8 @@
 # ResearchLoop · 研发与创新路线图
 
-版本：roadmap-v0.1 · 2026-11-26
+初版 roadmap-v0.1 · 2026-11-26
 
-**Phase 1 已冻结并交给 Claude Code 开发。本文档包仅整理既有第一阶段约束，并为后续阶段建立独立研究计划，不构成对正在进行的 Phase 1 的变更请求。**
+本目录保留各阶段最初的设计和当时的进度。整系统实验进展见 [Phase 8](../phase8/RESULTS.md)、[Phase 9](../phase9/RESULTS.md) 和 [Phase 10 试验](../phase10/RESULTS.md)。新配置的适用条件与回退方式见 [ADR-0009](../ADR-0009-evidence-efficiency.md)。
 
 ## 总体定位
 

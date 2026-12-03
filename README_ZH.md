@@ -20,7 +20,7 @@
 - [为什么需要 ResearchLoop？](#为什么需要-researchloop)
 - [系统架构](#系统架构)
 - [Trace Viewer 可视化界面（Phase N1）](#trace-viewer-可视化界面phase-n1)
-- [项目迭代路径（Phase 1 → Phase 9）](#项目迭代路径phase-1--phase-9)
+- [项目迭代路径（Phase 1 → Phase 10）](#项目迭代路径phase-1--phase-10)
 - [适用边界、设计权衡与工程细节](#适用边界设计权衡与工程细节)
 - [快速开始](#快速开始)
 - [接入真实 Agent（ACP 与 Orca）](#接入真实-agentacp-与-orca)
@@ -96,7 +96,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 
 ---
 
-## 项目迭代路径（Phase 1 → Phase 9）
+## 项目迭代路径（Phase 1 → Phase 10）
 
 每个阶段均通过可选配置接入（不破坏前一阶段行为），配套独立 ADR 架构决策记录，并**完整公开负结果与边界条件**。
 
@@ -110,7 +110,8 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 | **Phase 6** | **受控递归自改进** | `researchloop rsi`：在可信内核保护下自动优化 Phase 2 策略参数，经独立门控与金丝雀验证 | 实测真实增益 +0.97 分（未见任务族 +1.52），零误晋升；**边界：** 1–4 代即饱和，回本需 ~1.2×10⁵ 次任务 | [ADR-0006](docs/ADR-0006-recursive-self-improvement.md) · [结果](docs/phase6/RESULTS.md) |
 | **Phase 7** | **基准协议 (`rlbench-1`)** | 冻结任务契约 `rlbench-contract-1`、缺失值不归零账本、KM/RMST 删失统计、6 个真实 GPU + 5 个模拟任务 | 47 项预注册检验通过 43 项；暴露低保真度陷阱与预算反转现象 | [ADR-0007](docs/ADR-0007-researchloopbench.md) · [结果](docs/phase7/RESULTS.md) |
 | **Phase 8** | **整系统对比 (`rlbench-1`)** | 同用 Orca + Codex 在 RTX 3070 Ti（`n=5–6`）正面对比 **Orca 单兵** 与 **autoresearch** | **未超越参考：** `autoresearch` 在 AUC 上显著领先（+14.0, Holm `p=0.006`），token 仅 1/3–1/4、耗时 1/5–1/8；但独立 Reviewer 抓出了参考与 Oracle 均漏检的 `system-offload` 跨调用 CUDA 竞态（192–199/200 次出错） | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [结果](docs/phase8/RESULTS.md) |
-| **Phase 9** *(当前)* | **`researchloop_v2` + `rlbench-2`** | 自适应联合优先策略、`param_file` 快速通道（0 次 Engineer）、`review_in_repo`、`auto_decide_clear`、`strong_effect_min_df`；新建 4 个高混淆真机 GPU 任务 | RTX 3070 Ti 实测（`n=4`，三组统一用 `Orca + Codex` 控制变量；因 Codex 周额度仅余 `9%`，未继续跑 RTX A2000 组）：全面优于单兵 `orca`（Utility **+10.55**、AUC **+33.37**、GPU-s **−64.3 s**）；GPU-s 追平 `autoresearch`（`60.7` vs `60.1`），AUC 差距缩半（`−6.73`, Holm `p=0.425` 不再显著），且保持 **0.00** 假阳性（vs `0.75/run`）。**遗留差距：** 多冷会话耗费仍高、Reviewer `concerns` 会在 `stochastic-gpu-train` 提前触发人工中断 | [实测报告](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
+| **Phase 9** | **`researchloop_v2` + `rlbench-2`** | 自适应联合优先策略、`param_file` 快速通道（0 次 Engineer）、`review_in_repo`、`auto_decide_clear`。4 个高混淆 GPU 任务的历史实测均未启用强效应快速通过 | RTX 3070 Ti 实测（`n=4`，三组统一用 `Orca + Codex` 控制变量；因 Codex 周额度仅余 `9%`，未继续跑 RTX A2000 组）：全面优于单兵 `orca`（Utility **+10.55**、AUC **+33.37**、GPU-s **−64.3 s**）；GPU-s 追平 `autoresearch`（`60.7` vs `60.1`），AUC 差距缩半（`−6.73`, Holm `p=0.425` 不再显著），且保持 **0.00** 假阳性（vs `0.75/run`）。**遗留差距：** 多冷会话耗费仍高、Reviewer `concerns` 会在 `stochastic-gpu-train` 提前触发人工中断 | [实测报告](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
+| **Phase 10**（试验） | 证据与预算 | 有界早停、首轮完整测量、统计异议补测、ACP 协调会话续接 | 两个任务各跑一次对照，最终得分持平，合计耗时减少 37%，GPU 时间减少 18%。单独开启早停前探索提示后，训练得分从 77.74 提高到 83.87，多用 85 秒。各项优化按需开启。| [配置与设计](docs/ADR-0009-evidence-efficiency.md) · [实测](docs/phase10/RESULTS.md) |
 | **Phase N1** *(非系统)* | **Trace Viewer UI** | 纯标准库只读 Web 界面 + 离线 HTML 导出 + 地铁图 Harness 流向图 | 13 项隔离与接口测试通过；已在真实多 Harness 与 Phase 9 DB 验证 | [N1 说明](docs/roadmap/N1_trace_viewer.md) |
 
 ---
@@ -124,7 +125,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 | **小旋钮空间（≤ 15 个配置）、高信噪比、低风险** | 单强模型（`autoresearch`） | 单次热会话（Prompt Cache ~95%）、耗时 ~80–160 s，能以 1/3–1/4 token 达到同样最优解（Phase 8）。 |
 | **高噪声测量（CV ≥ 2%）、存在大量微弱干扰项** | **ResearchLoop（`researchloop_v2`）** | `noisy-dynamic-mlp` 上配对序贯检验保持 **0.00** 假阳性，而 `autoresearch` 产生了 **3 次误接收**（Phase 9）。 |
 | **开放式代码修改、存在 CUDA 异步/竞态/刷指标风险** | **ResearchLoop（`researchloop_v2`）** | `protected_paths`、`frozen_files` 与跨模型 `Reviewer` 能拦下快速评估器漏检的并发缺陷（Phase 8 `system-offload`）。 |
-| **高噪声 ML 训练的无人值守长跑** | `researchloop_v2` *(注意下方边界)* | 当前 `validate_decision()` 会把 `ACCEPT + concerns` 拦截为 `NEEDS_HUMAN`（Phase 9 `stochastic-gpu-train` 第 2 轮因此中断）。 |
+| **高噪声 ML 训练的无人值守长跑** | `researchloop_v2` *(注意下方边界)* | 当前 `validate_decision()` 会把 `ACCEPT + concerns` 拦截为 `NEEDS_HUMAN`。Phase 10 可为明确标注的纯统计异议开启限次补测和独立复审。 |
 
 ### 2. 安全、权限与隔离边界
 
@@ -137,8 +138,8 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 ### 3. 统计、计费与会话开销细节
 
 - **缺失值绝不归零（`Ledger`）：** 仅在 Harness 实际返回 token/USD 时才计入账本与预算检查；未上报字段严格保留为 `missing`（`None`）。
-- **强效应早停的双重底线：** `stats.strong_effect_min_df` 要求**至少 `n >= 2` 组自身配对**且 `ci_low > min_effect`，彻底封死单对测量（`n = 1`）借用池化方差导致的假阳性路径。
-- **多冷会话开销（v2 当前主要待优化项）：** 即使去掉 Engineer 调用并跳过明确结论的 `decide`，每轮独立开启 `hypothesize`/`review`/`decide` 冷会话仍产生 ~`245k` uncached tokens 与 `574 s` 耗时（vs `autoresearch` 单会话 `29k` / `158 s`）。下一步需引入 Coordinator 持久会话复用。
+- **配对数下限。** 强效应快速接受要求至少两组自身配对。常规检验仍可能凭池化方差接受单组结果。可设 `evidence.stats.min_own_pairs_accept: 2`，让两条路径都要求至少两组。
+- **会话开销。** Phase 9 的 Orca + Codex 每次运行平均用时 574 秒。Phase 10 可通过 `agents.reuse_coordinator_session` 尝试续接 ACP 协调会话。Orca 仍按原方式调度。
 - **单机调度边界：** 通过 NVML UUID 在 SQLite `BEGIN IMMEDIATE` 事务中原子预留整张 GPU；暂不支持跨机集群、任务抢占或 MIG 时分。
 
 ### 4. 环境与复现细节
@@ -168,6 +169,17 @@ uv run researchloop run    -c /tmp/toy-cpu/researchloop.yaml
 uv run researchloop report -c /tmp/toy-cpu/researchloop.yaml
 ```
 
+### 用 CPU 试跑 Phase 10（消耗 ACP 额度）
+
+安装并登录 Codex ACP 后，可以用[完整示例](examples/toy-cpu/researchloop-acp.yaml)试跑。默认的 Mock 示例仍可离线使用。
+
+```bash
+demo=$(mktemp -d)
+examples/setup_example.sh toy-cpu "$demo/repo"
+uv run researchloop run -c "$demo/repo/researchloop-acp.yaml"
+uv run researchloop report -c "$demo/repo/researchloop-acp.yaml"
+```
+
 ### `researchloop_v2` 推荐配置片段
 
 ```yaml
@@ -191,7 +203,7 @@ evidence:
     pairing: promotion
     alpha: 0.075
     min_df_accept: 2
-    strong_effect_min_df: 1        # n>=2 且 >8σ 强效应快速通过
+    strong_effect_min_df: 1        # 可选的强效应快速通过，Phase 9 历史实测未开启
     strong_effect_sigma: 8.0
 ```
 
@@ -264,7 +276,7 @@ uv run python scripts/phase9_system.py oracle --suite rlbench2 --device rtx3070t
 ## 测试方法
 
 ```bash
-uv run pytest -q -m "not gpu and not harness"                      # 244 passed（严格零 token、零 GPU）
+uv run pytest -q -m "not gpu and not harness"                      # 离线测试，无需 ACP 或 GPU
 uv run pytest -q                                                   # 若检测到空闲 NVIDIA GPU 与 PyTorch 环境会额外运行 1 条真机 GPU 端到端测试，否则自动跳过
 uv run pytest tools/traceview -q                                   # 13 passed（Trace Viewer 隔离与接口测试）
 RL_BENCH_PYTHON=/path/to/torch-cuda/bin/python uv run pytest -m gpu # 真实 GPU 调度与执行测试
