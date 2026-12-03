@@ -95,9 +95,10 @@ class EvidenceHooks:
                                      fingerprint=fp)
                     break
         if outcome is None:
+            levels = [] if ecfg.fidelity.full_first and it["idx"] == 1 else [lv.level for lv in ecfg.fidelity.levels]
             ctl = EvidenceController(ecfg, self.policy, env, direction=self.cfg.metrics.objective.direction,
                                      min_effect_pct=self.cfg.metrics.objective.min_improvement_pct,
-                                     screening_levels=[lv.level for lv in ecfg.fidelity.levels])
+                                     screening_levels=levels)
             outcome = ctl.acquire(run_id, it["iteration_id"], attempt, category, reference=ref["commit"])
             outcome.fingerprint = fp
         with self.store.tx():

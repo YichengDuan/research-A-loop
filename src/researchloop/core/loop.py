@@ -675,6 +675,9 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
         run_fields: dict[str, Any] = {}
         it_fields: dict[str, Any] = {"decision": final.value, "decision_rationale": prop.rationale,
                                      "next_direction": prop.next_direction or it["next_direction"]}
+        if self.cfg.budget.directed_grace and final in (Decision.BRANCH, Decision.REVISE):
+            # An inherited hint must not buy another iteration.
+            it_fields["next_direction"] = prop.next_direction
         next_state = LoopState.NEXT_ITERATION
         if final == Decision.RETRY:
             it_fields = {"experiment_attempt": it["experiment_attempt"] + 1}  # decision stays open
@@ -709,7 +712,10 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
 
     def _h_next_iteration(self, run_id: str) -> None:
         r = self.run(run_id)
-        reason = policy.stop_reason(self.cfg, r, self._completed_iterations(run_id), loads(r["best_metrics_json"]))
+        last = self._iter(run_id)
+        directed = last["decision"] in ("BRANCH", "REVISE") and bool((last["next_direction"] or "").strip())
+        reason = policy.stop_reason(self.cfg, r, self._completed_iterations(run_id), loads(r["best_metrics_json"]),
+                                    directed=directed)
         if reason:
             self._goto(run_id, LoopState.STOP, stop_reason=reason)
             return
@@ -718,7 +724,6 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
             self._goto(run_id, LoopState.STOP, stop_reason=f"anti-thrash: failure category '{thrash['category']}' "
                                                            f"{thrash['streak']} times in a row")
             return
-        last = self._iter(run_id)
         mode = {"REVISE": "revise", "BRANCH": "branch"}.get(last["decision"] or "", "new")
         self._new_iteration(run_id, mode, revise_of=last)
         if thrash["action"] == "switch":

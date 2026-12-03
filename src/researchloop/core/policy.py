@@ -19,7 +19,7 @@ def _num(x: object) -> float | None:
 
 
 def stop_reason(cfg: Config, run: sqlite3.Row, completed_iterations: int,
-                best_metrics: dict | None) -> str | None:
+                best_metrics: dict | None, *, directed: bool = False) -> str | None:
     """Return why the run must stop now, or None. Checked between steps."""
     b = cfg.budget
     if completed_iterations >= b.max_iterations:
@@ -35,7 +35,8 @@ def stop_reason(cfg: Config, run: sqlite3.Row, completed_iterations: int,
     if run["consecutive_failures"] >= b.max_consecutive_failures:
         return f"max_consecutive_failures reached ({b.max_consecutive_failures})"
     if b.no_progress_iterations is not None and run["no_progress_count"] >= b.no_progress_iterations:
-        return f"no significant progress for {run['no_progress_count']} iterations"
+        if not (b.directed_grace and directed and run["no_progress_count"] == b.no_progress_iterations):
+            return f"no significant progress for {run['no_progress_count']} iterations"
     if b.target_value is not None and best_metrics:
         v = _num(best_metrics.get(cfg.metrics.objective.name))
         if v is not None:

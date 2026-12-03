@@ -35,6 +35,7 @@ class FidelityLevel(_Strict):
 
 
 class FidelityConfig(_Strict):
+    full_first: bool = Field(False, description="Skip screening levels on the first iteration of a real run")
     levels: list[FidelityLevel] = Field(
         default_factory=list,
         description="Screening levels below full fidelity (typically L2 microbenchmark / L3 partial run). "

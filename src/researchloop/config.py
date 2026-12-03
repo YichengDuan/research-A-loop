@@ -100,6 +100,8 @@ class BudgetConfig(_Strict):
     max_consecutive_failures: int = Field(3, ge=1)
     max_experiment_retries: int = Field(2, ge=0)
     no_progress_iterations: int | None = 3
+    directed_grace: bool = Field(False, description="Allow one extra directed BRANCH or REVISE exactly "
+                                 "at the no-progress limit. Other limits still apply.")
     target_value: float | None = Field(
         None, description="Stop once the objective reaches this value (respecting direction)"
     )
