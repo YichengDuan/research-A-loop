@@ -27,3 +27,14 @@ Set `strong_effect_min_df=1` and `strong_effect_sigma=8` on top of the optimized
 Record whether the shortcut actually fires, candidate identity, first acceptance cost,
 constraint status and archived utility. Compare only first decisions. Different candidates
 or measurement noise can confound even this comparison. Keep all outcomes.
+
+## Exploratory search follow-up, added after both main arms finished
+
+Both optimized runs stopped after two rejected proposals. In training, those proposals changed
+one value at a time within the same optimizer family. Test one additional, general intervention
+on both tasks. With one non-improving iteration left before the patience limit, give the coordinator
+a compact list of declared values absent from measured candidates and ask for a different mechanism,
+including interacting changes when justified. Supply no oracle information, task-specific hints,
+additional iterations or relaxed acceptance criteria. Hold other optimized settings fixed, including
+the disabled strong-effect shortcut. Compare final utility, proposals, total cost and interruptions.
+These tasks informed the intervention. Any gain is exploratory and needs fresh validation.
