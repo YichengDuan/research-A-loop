@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from researchloop.report import render_report
 from tests.conftest import Harness
 from tests.test_evidence_loop import adaptive, noisy_fn
 
@@ -84,6 +85,9 @@ def test_acp_continuation_scoped_to_coordinator_and_run(tmp_path, repo, reuse):
         assert review["session_id"] != hyp["session_id"]
         assert (decision.get("resumed_via") == "session/resume") == reuse
         assert (decision["session_id"] == hyp["session_id"]) == reuse
+        report = render_report(h.store, rid)
+        assert "First acceptance came" in report
+        assert ("continuation succeeded on 1 of 1" in report) == reuse
         ids.append(hyp["session_id"])
     assert ids[0] != ids[1]
 
@@ -135,6 +139,7 @@ def test_confirmation_appends_once_across_crash_and_requires_review(tmp_path, re
     reviews = [t for t in h.adapters["mock"].calls if t.kind == "review"]
     assert len(reviews) == 2 and reviews[1].context["previous_review"]["statistical_only"]
     assert replay(h.store, rid, h.cfg.evidence)["agreement"] == 1
+    assert "Statistical follow-up" in render_report(h.store, rid)
 
 
 @pytest.mark.parametrize("review,enabled", [

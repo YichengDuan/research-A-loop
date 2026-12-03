@@ -23,6 +23,10 @@ def render_report(store: Store, run_id: str) -> str:
     base = loads(r["baseline_metrics_json"]) or {}
     best = loads(r["best_metrics_json"]) or {}
     info = loads(r["baseline_info_json"]) or {}
+    missing = r["cost_unavailable_calls"]
+    cost = "unavailable" if missing and missing == r["agent_calls"] else f"${r['cost_usd']:.4f}"
+    if missing and missing < r["agent_calls"]:
+        cost += f" known ({missing} calls with cost unavailable)"
     out = [f"# ResearchLoop report: `{run_id}`", ""]
     out += [f"- **Status:** {r['status']} (state {r['state']})",
             f"- **Stop reason:** {r['stop_reason'] or '-'}",
@@ -31,11 +35,20 @@ def render_report(store: Store, run_id: str) -> str:
             f"- **Baseline commit:** `{r['baseline_commit']}` → {obj['name']} = {_fmt(base.get(obj['name']))}",
             f"- **Best commit:** `{r['best_commit']}` (iteration {r['best_iteration']}) → {obj['name']} = "
             f"{_fmt(best.get(obj['name']))}",
-            f"- **Budget used:** {r['agent_calls']} agent calls, GPU {r['gpu_seconds']:.1f}s, cost "
-            f"${r['cost_usd']:.4f}" + (f" (+{r['cost_unavailable_calls']} calls with cost **unavailable**)"
-                                       if r["cost_unavailable_calls"] else ""),
+            f"- **Budget used:** {r['agent_calls']} agent calls, GPU {r['gpu_seconds']:.1f}s, cost {cost}",
             f"- **Created:** {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(r['created_at']))}",
             f"- **Config hash:** `{r['config_hash'][:16]}`", ""]
+    first = store.one("SELECT MIN(created_at) AS t FROM decisions WHERE run_id=? AND final='ACCEPT'", run_id)
+    if first["t"] is not None:
+        out.append(f"First acceptance came {first['t'] - r['created_at']:.1f} wall seconds after run creation.")
+        out.append("")
+    if (cfg.get("agents") or {}).get("reuse_coordinator_session"):
+        calls = store.all("SELECT request_json,external_json FROM agent_tasks WHERE run_id=? "
+                          "AND role='coordinator' AND finished_at IS NOT NULL", run_id)
+        requested = sum(bool(loads(t["request_json"]).get("resume_session")) for t in calls)
+        resumed = sum(bool((loads(t["external_json"]) or {}).get("resumed_via")) for t in calls)
+        out.extend([f"Coordinator session continuation succeeded on {resumed} of {requested} requests "
+                    f"across {len(calls)} finished calls.", ""])
     gpus = (info.get("environment") or {}).get("gpus") or []
     if gpus:
         out += ["## Environment (frozen at baseline)", ""]
@@ -99,6 +112,12 @@ def _evidence_section(store: Store, run_id: str, cfg: dict) -> list[str]:
         review = (rv.get("harness") or "-") + (f" ({', '.join(rv.get('reasons') or [])})" if rv.get("reasons") else "")
         note = ("reused from " + e["reused_from_iteration"]) if e.get("reused_from_iteration") else (
             ("audit; " if e.get("audit") else "") + (e.get("reason") or ""))
+        if p.get("confirmation"):
+            note = "Statistical follow-up. " + (p.get("blocked_accept") or note)
+        elif p.get("fast_accept") and p.get("verdict") == "accept":
+            note = p["fast_accept"]
+        elif p.get("needs_own_pairs"):
+            note = "Own pair minimum unmet. " + note
         low = ", ".join(f"{k} {v:+.2f}%" for k, v in (e.get("low_diffs") or {}).items()) or "-"
         out.append(f"| {r['idx']} | {e.get('terminal')} | {low} | {p.get('n', 0)} | {mean} {ci} | "
                    f"{p.get('verdict') or '-'} | {len(obs)} ({reused}) | "
