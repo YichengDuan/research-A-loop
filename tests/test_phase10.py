@@ -285,3 +285,21 @@ def test_exploration_hint_uses_measured_history_only_at_boundary(tmp_path, repo,
         assert third["exploration"]["untried_values"] == {"block": [64, 128, 256]}
     else:
         assert "exploration" not in third
+
+
+def test_pilot_usage_counts_only_prompt_replies_and_preserves_missing(tmp_path, monkeypatch):
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from phase10_score import usage
+
+    path = tmp_path / "transcript"
+    assert all(v is None for v in usage(path).values())
+    messages = [
+        ("in", {"id": 0, "result": {"usage": {"inputTokens": 9000}}}),
+        ("out", {"id": 1, "method": "session/prompt"}),
+        ("in", {"id": 1, "result": {"usage": {"inputTokens": 2, "outputTokens": 0, "totalTokens": 8}}}),
+        ("out", {"id": 2, "method": "session/prompt"}),
+        ("in", {"id": 2, "result": {"usage": {"inputTokens": 3, "outputTokens": 4, "cachedReadTokens": 7}}}),
+    ]
+    path.write_text("".join(json.dumps(dict(dir=d, msg=m)) + "\n" for d, m in messages))
+    assert usage(path) == dict(inputTokens=5, outputTokens=4, cachedReadTokens=None, totalTokens=None)

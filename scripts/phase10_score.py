@@ -10,7 +10,7 @@ from pathlib import Path
 import phase9_system as p9
 from researchloop.bench import metrics, real
 from researchloop.bench.contract import check_project
-from researchloop.config import load_config
+from researchloop.config import Config, load_config
 
 
 def usage(path: Path) -> dict[str, int | None]:
@@ -57,14 +57,19 @@ def score(path: Path) -> dict:
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as con:
         saved, status, start = con.execute(
             "SELECT config_json,status,created_at FROM runs WHERE run_id=?", (rid,)).fetchone()
-        if type(cfg).from_snapshot(json.loads(saved)).snapshot() != cfg.snapshot() or status != result["status"]:
+        if Config.from_snapshot(json.loads(saved)).snapshot() != cfg.snapshot() or status != result["status"]:
             raise ValueError(f"run changed since pilot completion: {rid}")
+        decisions = [dict(iteration=idx, proposed=proposed, final=final) for idx, proposed, final in con.execute(
+            "SELECT i.idx,d.proposed,d.final FROM decisions d JOIN iterations i USING(iteration_id) "
+            "WHERE d.run_id=? ORDER BY d.id", (rid,))]
         first = con.execute("SELECT min(created_at) FROM decisions WHERE run_id=? AND final='ACCEPT'", (rid,)).fetchone()[0]
-        for role, kind, status, ext, elapsed in con.execute(
-                "SELECT role,kind,status,external_json,finished_at-created_at FROM agent_tasks "
+        for role, kind, status, ext, elapsed, hinted in con.execute(
+                "SELECT role,kind,status,external_json,finished_at-created_at, "
+                "json_type(request_json,'$.context.exploration') IS NOT NULL FROM agent_tasks "
                 "WHERE run_id=? ORDER BY created_at", (rid,)):
             data = json.loads(ext or "{}")
-            calls.append(dict(role=role, kind=kind, status=status, seconds=round(elapsed, 2),
+            calls.append(dict(role=role, kind=kind, status=status, exploration=bool(hinted),
+                              seconds=None if elapsed is None else round(elapsed, 2),
                               resumed=data.get("resumed_via"), usage=usage(Path(data.get("transcript", "")))))
         iterations = []
         for idx, decision, params, evidence, evaluation, review in con.execute(
@@ -72,15 +77,23 @@ def score(path: Path) -> dict:
                 "FROM iterations WHERE run_id=? ORDER BY idx", (rid,)):
             ev = json.loads(evidence or "{}")
             check = json.loads(evaluation or "{}")
+            rv = json.loads(review or "{}")
             iterations.append(dict(iteration=idx, decision=decision, params=json.loads(params or "{}"),
                                    pairs=ev.get("paired", {}).get("n"), confirmation=ev.get("paired", {}).get("confirmation"),
                                    fast_accept=ev.get("paired", {}).get("fast_accept"),
                                    constraints=check.get("all_constraints_passed"),
-                                   review=json.loads(review or "{}").get("verdict")))
+                                   review=rv.get("verdict"), statistical_only=rv.get("statistical_only")))
     if sum(i["decision"] == "ACCEPT" for i in iterations) != len(rec.curve):
         raise ValueError("missing oracle score for an accepted candidate")
+    settings = dict(max_iterations=cfg.budget.max_iterations, patience=cfg.budget.no_progress_iterations,
+                    diversify=cfg.research.diversify_before_stop,
+                    directed_grace=cfg.budget.directed_grace, reuse=cfg.agents.reuse_coordinator_session,
+                    full_first=cfg.evidence.fidelity.full_first, own_pairs=cfg.evidence.stats.min_own_pairs_accept,
+                    confirm=cfg.evidence.routing.confirm_statistical_concerns,
+                    strong_effect_min_df=cfg.evidence.stats.strong_effect_min_df)
     return dict(task=task, arm=arm, device=device, contract_hash=c.content_hash(), status=result["status"],
-                first_accept_wall_s=None if first is None else round(first-start, 2),
+                settings=settings, decisions=decisions,
+                stop_reason=result["stop_reason"], first_accept_wall_s=None if first is None else round(first-start, 2),
                 wall_s=round(result["wall_s"], 2), gpu_s=round(result["gpu_s"], 2),
                 curve=rec.curve, utility=rec.utility, auc=metrics.auc(rec.curve, rec.budget),
                 oracle_best=rec.extra["oracle_best_utility"], reliability=rec.reliability,
