@@ -171,6 +171,10 @@ class AdaptiveV1(EvidencePolicy):
             return [ActionSpec(action=ActionKind.PROMOTE,
                                reason=f"sequential test verdict '{verdict}' after {state.full_pairs} pairs"
                                if verdict in ("accept", "futile") else f"max_pairs ({max_pairs}) reached")]
+        if state.full_pairs and (state.confirming or state.sequential.get("needs_own_pairs")):
+            return [ActionSpec(action=ActionKind.REPLICATE, fidelity=FULL, role="runner",
+                               estimated_cost=self.block_cost(state, FULL, 1),
+                               reason="collect another full pair for confirmation")]
         if state.full_pairs == 0 and state.screened:
             acts.append(ActionSpec(action=ActionKind.REPLICATE, fidelity=FULL, role="runner",
                                    estimated_cost=self.single_cost(state),

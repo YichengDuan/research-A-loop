@@ -69,6 +69,8 @@ class FidelityConfig(_Strict):
 
 
 class StatsConfig(_Strict):
+    min_own_pairs_accept: int = Field(1, ge=1, description="Minimum valid candidate pairs to accept, "
+                                       "even when historical variance supplies enough degrees of freedom")
     min_pairs: int = Field(1, ge=1, description="Paired baseline/candidate blocks before the first look "
                                                 "(a look needs a variance: own replicates or the run's pool)")
     max_pairs: int = Field(4, ge=1, description="Hard cap on paired blocks per candidate (no endless re-measuring)")
@@ -93,6 +95,8 @@ class StatsConfig(_Strict):
 
     @model_validator(mode="after")
     def _bounds(self) -> "StatsConfig":
+        if self.min_own_pairs_accept > self.max_pairs:
+            raise ValueError("min_own_pairs_accept must be <= max_pairs")
         if self.max_pairs < self.min_pairs:
             raise ValueError("stats.max_pairs must be >= stats.min_pairs")
         if self.min_df_accept > self.max_pairs - 1:
@@ -135,6 +139,8 @@ ReviewTrigger = Literal["anomaly", "quality_failure", "conflict", "high_risk", "
 
 
 class RoutingConfig(_Strict):
+    confirm_statistical_concerns: bool = Field(False, description="Append full pairs for explicitly statistical "
+                                              "concerns, then require fresh review. Inconclusive candidates lose.")
     mode: Literal["auto", "always", "never"] = Field(
         "auto", description="Human override: always / never review, or evidence-triggered (auto)")
     triggers: list[ReviewTrigger] = Field(

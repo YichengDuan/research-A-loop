@@ -92,6 +92,21 @@ class LoopEnv:
                 o.value, int(o.ok), o.elapsed_s, reused_from, time.time())
         return o
 
+    def same_devices(self, observations: list[Observation]) -> bool:
+        """A supplemental test must compare the same devices across all original and new full pairs."""
+        count = self.cfg.benchmark.resources.gpus
+        if not count:
+            return True
+        devices = set()
+        for o in observations:
+            if o.fidelity != FULL:
+                continue
+            result = self.loop.executor.result(o.experiment_id)
+            if result is None or len(set(result.gpu_uuids)) != count:
+                return False
+            devices.add(tuple(result.gpu_uuids))
+        return len(devices) == 1
+
     def resources(self) -> Any:
         """Benchmark resources, pinned to the baseline's GPU(s) unless the config pins devices itself."""
         req = self.cfg.benchmark.resources
@@ -213,6 +228,12 @@ class LoopEnv:
         n = len(tok)
         return CostVector(gpu_s=0.0, wall_s=None, tokens=None if tok_unknown else sum(tok.values()) / n,
                           usd=None if usd_unknown else sum(usd.values()) / n)
+
+    def planned_trace(self, step: int) -> DecisionTrace | None:
+        row = self.store.one("SELECT trace_json FROM decision_traces WHERE run_id=? AND iteration_id=? "
+                             "AND attempt=? AND point='evidence' AND step=?",
+                             self.run_id, self.it["iteration_id"], self.attempt, step)
+        return DecisionTrace.model_validate_json(row["trace_json"]) if row else None
 
     def record_trace(self, trace: DecisionTrace) -> None:
         record_trace(self.store, trace)

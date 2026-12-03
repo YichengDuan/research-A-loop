@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from researchloop.core.state import LoopState
+from researchloop.core.state import Decision, DecisionProposal, LoopState
 from researchloop.evidence.actions import FULL, ActionKind, ActionSpec, Belief, DecisionTrace, EvidenceOutcome
 from researchloop.evidence.controller import EvidenceController
 from researchloop.evidence.fidelity import category_of
@@ -73,6 +73,27 @@ class EvidenceHooks:
         return {"commit": r["best_commit"], "worktree": str(wt), "params": params}
 
     # ------------------------------------------------------------ EXECUTE
+    def _confirmation_enabled(self) -> bool:
+        ec = self.cfg.evidence
+        return ec.on("stats") and ec.on("routing") and ec.routing.confirm_statistical_concerns
+
+    def _confirmation_decision(self, run_id: str, it: Any, out: EvidenceOutcome) -> DecisionProposal:
+        b = self.cfg.budget
+        run = self.run(run_id)  # type: ignore[attr-defined]
+        full = [o for o in out.observations if o.fidelity == FULL]
+        n = out.paired.get("n", 0)
+        if not n or len(full) != 2 * n or out.reused_from_iteration:
+            reason = "no complete original sequence"
+        elif n >= self.cfg.evidence.stats.max_pairs or it["experiment_attempt"] >= b.max_experiment_retries:
+            reason = "pair or retry limit reached"
+        elif ((b.max_agent_calls is not None and run["agent_calls"] >= b.max_agent_calls)
+              or (b.max_cost_usd is not None and run["cost_usd"] >= b.max_cost_usd)):
+            reason = "no review budget left"
+        else:
+            return DecisionProposal(decision=Decision.RETRY,
+                                    rationale="Statistical concerns require more full pairs and fresh approval")
+        return DecisionProposal(decision=Decision.REJECT, rationale=f"Unresolved statistical concerns: {reason}")
+
     def _ev_execute(self, run_id: str, it: Any) -> None:
         ecfg = self.cfg.evidence
         params = loads(it["tunable_params_json"]) or {}
@@ -99,7 +120,20 @@ class EvidenceHooks:
             ctl = EvidenceController(ecfg, self.policy, env, direction=self.cfg.metrics.objective.direction,
                                      min_effect_pct=self.cfg.metrics.objective.min_improvement_pct,
                                      screening_levels=levels)
-            outcome = ctl.acquire(run_id, it["iteration_id"], attempt, category, reference=ref["commit"])
+            previous = None
+            prior = loads(it["evidence_json"]) or {}
+            if attempt and (prior.get("review") or {}).get("confirm_next"):
+                previous = self._outcome(it)
+                if (previous is None or previous.attempt != attempt - 1 or previous.fingerprint != fp
+                        or previous.reference_commit != ref["commit"] or previous.paired.get("verdict") != "accept"):
+                    self._auto_decide(run_id, it, Decision.REJECT,
+                                      "Cannot confirm against changed or incomplete evidence", failure=False)
+                    return
+            outcome = ctl.acquire(run_id, it["iteration_id"], attempt, category, reference=ref["commit"],
+                                  previous=previous)
+            if previous is not None and not env.same_devices(outcome.observations):
+                outcome.paired.update(verdict="continue", blocked_accept="confirmation device mismatch or missing UUID")
+                outcome.reason = outcome.paired["blocked_accept"]
             outcome.fingerprint = fp
         with self.store.tx():
             self.store.update("iterations", "iteration_id", it["iteration_id"], evidence_json=outcome.model_dump_json(),
@@ -148,6 +182,10 @@ class EvidenceHooks:
                 raise RuntimeError("EVALUATE without a full-fidelity result")
             ev = evaluate(mcfg, res, base, best)
             phase1_acceptable = ev.acceptable
+            if out.paired.get("confirmation") and out.paired.get("mean") is None:
+                ev.acceptable = ev.improved = ev.significant = False
+                ev.suggestion = "REJECT"
+                ev.summary += f" | no new confirmation evidence: {out.reason}"
             if self.cfg.evidence.on("stats") and out.paired.get("mean") is None and ev.acceptable:
                 # promotion pairing: an unconfirmed screen is never enough to ACCEPT
                 ev.acceptable = ev.improved = False
@@ -172,7 +210,16 @@ class EvidenceHooks:
                 ev.summary += (f" | paired vs fresh reference ({out.paired['n']} pairs): mean {mean:+.2f}%, "
                                f"CI {ci} at alpha/look {out.paired.get('alpha_look'):.4f}, verdict {verdict}; "
                                f"constraints on all {len(full_c)} full runs {'ok' if cons_ok else 'FAILED'}")
-        review, info = self._ev_route_review(run_id, it, ev, out, phase1_acceptable)
+                if out.paired.get("blocked_accept"):
+                    ev.summary += f" | {out.paired['blocked_accept']}"
+        if out.paired.get("confirmation") and not ev.acceptable:
+            review, info = False, {"reasons": ["confirmation unsuccessful"], "harness": None}
+        else:
+            review, info = self._ev_route_review(run_id, it, ev, out, phase1_acceptable)
+        if out.paired.get("confirmation") and ev.acceptable and not review:
+            ev.acceptable = ev.improved = False
+            ev.suggestion = "REJECT"
+            ev.summary += " | required follow-up reviewer unavailable"
         out.review = info
         nxt = LoopState.REVIEW if review else LoopState.DECIDE
         with self.store.tx():
@@ -208,6 +255,8 @@ class EvidenceHooks:
                 diff = diff_stats(self.repo, it["parent_commit"], it["candidate_commit"],
                                   ecfg.routing.high_risk_paths)
             reasons = triggers(ecfg, evd, out.model_dump(mode="json"), diff, rc.triggers, key)
+        if out.paired.get("confirmation"):
+            reasons.append("statistical confirmation requires fresh review")
         pool = self._reviewer_pool()
         info: dict[str, Any] = {"reasons": reasons, "pool": pool, "harness": None}
         cands: list[ActionSpec] = []

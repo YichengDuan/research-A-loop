@@ -74,3 +74,150 @@ def test_acp_continuation_scoped_to_coordinator_and_run(tmp_path, repo, reuse):
         assert (decision["session_id"] == hyp["session_id"]) == reuse
         ids.append(hyp["session_id"])
     assert ids[0] != ids[1]
+
+
+def confirmation_harness(tmp_path, repo, reviews, *, enabled=True, fn=None, **budget):
+    cfg = adaptive(tmp_path, repo, roles={"reviewer": {"harness": "mock"}},
+                   research={"auto_decide_clear": True},
+                   budget={"max_iterations": 1, **budget},
+                   evidence={"routing": {"mode": "always", "confirm_statistical_concerns": enabled},
+                             "stats": {"pairing": "promotion", "min_df_accept": 1, "max_pairs": 4}})
+    h = Harness(cfg, fn=fn or noisy_fn(0.0001))
+    answers = iter(reviews)
+    h.adapters["mock"].behaviors["review"] = lambda t: next(answers)
+    return h
+
+
+STAT = {"verdict": "concerns", "statistical_only": True}
+OK = {"verdict": "approve"}
+
+
+def decisions(h, rid):
+    return [r["final"] for r in h.store.all("SELECT final FROM decisions WHERE run_id=? ORDER BY id", rid)]
+
+
+def test_confirmation_appends_once_across_crash_and_requires_review(tmp_path, repo):
+    from researchloop.evidence.replay import replay
+    h = confirmation_harness(tmp_path, repo, [STAT, OK])
+    rid = h.new_run()
+    real = h.executor.submit
+
+    def crash(spec):
+        if "-r1-L4-p2-ref" in spec.experiment_id:
+            raise KeyboardInterrupt
+        return real(spec)
+
+    h.executor.submit = crash
+    with pytest.raises(KeyboardInterrupt):
+        h.loop().drive(rid)
+    assert decisions(h, rid) == ["RETRY"]
+    h.executor.submit = real
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["RETRY", "ACCEPT"]
+    ev = json.loads(h.iterations(rid)[0]["evidence_json"])
+    assert ev["paired"]["previous_pairs"] == 2 and ev["paired"]["n"] == 3
+    assert ev["paired"]["variance"] == "own"
+    assert ev["paired"]["alpha_look"] == pytest.approx(h.cfg.evidence.stats.alpha / 4)
+    assert len({o["experiment_id"] for o in ev["observations"]}) == 8
+    assert h.store.one("SELECT COUNT(*) n FROM evidence_observations")["n"] == 8
+    reviews = [t for t in h.adapters["mock"].calls if t.kind == "review"]
+    assert len(reviews) == 2 and reviews[1].context["previous_review"]["statistical_only"]
+    assert replay(h.store, rid, h.cfg.evidence)["agreement"] == 1
+
+
+@pytest.mark.parametrize("review,enabled", [
+    ({"verdict": "concerns", "summary": "statistical only"}, True),
+    ({"verdict": "reject", "statistical_only": True}, True),
+    (STAT, False),
+    ({"verdict": "concerns", "statistical_only": "yes"}, True),
+])
+def test_no_implicit_statistical_waiver(tmp_path, repo, review, enabled):
+    h = confirmation_harness(tmp_path, repo, [review, review], enabled=enabled)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "needs_human"
+    assert decisions(h, rid) == ["NEEDS_HUMAN"]
+
+
+@pytest.mark.parametrize("limit,expected", [(0, ["REJECT"]), (1, ["RETRY", "REJECT"]),
+                                             (8, ["RETRY", "RETRY", "REJECT"])])
+def test_unresolved_concerns_keep_incumbent_and_bound_pairs(tmp_path, repo, limit, expected):
+    h = confirmation_harness(tmp_path, repo, [STAT]*4, max_experiment_retries=limit)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == expected
+    assert h.run(rid)["best_commit"] == h.run(rid)["baseline_commit"]
+    assert json.loads(h.iterations(rid)[0]["evidence_json"])["paired"]["n"] <= 4
+
+
+def test_failed_confirmation_constraint_cannot_promote(tmp_path, repo):
+    def fn(spec):
+        res = noisy_fn(0.0001)(spec)
+        if "-r1-" in spec.experiment_id and spec.experiment_id.endswith("-cand"):
+            res.metrics["correctness_passed"] = False
+        return res
+
+    h = confirmation_harness(tmp_path, repo, [STAT, OK], fn=fn)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["RETRY", "REJECT"]
+
+
+def test_confirmation_budget_cannot_reuse_old_accept(tmp_path, repo):
+    h = confirmation_harness(tmp_path, repo, [STAT, OK])
+    rid = h.new_run()
+    while not decisions(h, rid):
+        assert h.loop().drive(rid, max_steps=1) == "running"
+    h.cfg.budget.max_wall_seconds = 0
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["RETRY", "REJECT"]
+    ev = json.loads(h.iterations(rid)[0]["evidence_json"])
+    assert ev["paired"]["verdict"] == "continue" and ev["paired"]["n"] == 2
+
+
+def test_explicit_human_approval_retained(tmp_path, repo):
+    h = confirmation_harness(tmp_path, repo, [STAT])
+    h.cfg.security.human_approval_for = ["accept"]
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "needs_human"
+    assert decisions(h, rid) == ["NEEDS_HUMAN"]
+
+
+@pytest.mark.parametrize("floor", [1, 2])
+def test_pooled_variance_respects_own_sample_floor(tmp_path, repo, floor):
+    cfg = adaptive(tmp_path, repo, budget={"max_iterations": 2},
+                   evidence={"stats": {"min_df_accept": 1, "min_own_pairs_accept": floor}})
+    h = Harness(cfg, fn=noisy_fn(0.0001))
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    it = h.iterations(rid)[1]
+    assert it["decision"] == "ACCEPT"
+    paired = json.loads(it["evidence_json"])["paired"]
+    assert paired["variance"] == "pooled" and paired["n"] == floor
+
+
+def test_confirmation_rejects_device_change(tmp_path, repo):
+    def fn(spec):
+        gpu = "other" if "-r1-" in spec.experiment_id else "original"
+        return noisy_fn(0.0001)(spec).model_copy(update={"gpu_uuids": [gpu]})
+
+    h = confirmation_harness(tmp_path, repo, [STAT, OK], fn=fn)
+    h.cfg.benchmark.resources.gpus = 1
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["RETRY", "REJECT"]
+    assert "device mismatch" in h.iterations(rid)[0]["evaluation_json"]
+
+
+def test_confirmation_requires_new_approval(tmp_path, repo):
+    h = confirmation_harness(tmp_path, repo, [STAT, {"verdict": "reject"}])
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "needs_human"
+    assert decisions(h, rid) == ["RETRY", "NEEDS_HUMAN"]
+
+
+def test_inconclusive_candidate_does_not_stop_next_hypothesis(tmp_path, repo):
+    h = confirmation_harness(tmp_path, repo, [STAT, OK], max_iterations=2, max_experiment_retries=0)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "stopped"
+    assert decisions(h, rid) == ["REJECT", "ACCEPT"]
+    assert h.run(rid)["best_iteration"] == 2

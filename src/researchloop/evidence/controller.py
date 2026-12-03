@@ -69,7 +69,7 @@ class EvidenceController:
 
     # ------------------------------------------------------------ main
     def acquire(self, run_id: str, iteration_id: str, attempt: int, category: str,
-                reference: str | None = None) -> EvidenceOutcome:
+                reference: str | None = None, previous: EvidenceOutcome | None = None) -> EvidenceOutcome:
         audit = (self.cfg.on("fidelity") and self.cfg.fidelity.audit_rate > 0
                  and uniform(self.cfg.seed, iteration_id, attempt, "fidelity-audit") < self.cfg.fidelity.audit_rate)
         obs: list[Observation] = []
@@ -89,6 +89,21 @@ class EvidenceController:
         stored = getattr(self.env, "stored_reference", lambda: None)()
         promo = self.policy.paired and self.cfg.stats.pairing == "promotion" and stored is not None
         screened, screen_diff = False, None
+        if previous is not None:
+            # Continue the original sequence within its planned looks. Discard the old
+            # acceptance verdict. Even a budget stop before the next pair must fail closed.
+            obs = list(previous.observations)
+            full = [o for o in obs if o.fidelity == FULL]
+            full_diffs = self._diffs(full)
+            full_pairs = len(full_diffs)
+            if (not full_pairs or len(full) != 2 * full_pairs or
+                    {o.pair for o in full} != set(range(full_pairs)) or previous.reference_commit != reference):
+                raise ValueError("confirmation requires complete pairs against the same reference")
+            primary, cost = previous.primary_experiment_id, previous.cost
+            low_diffs, predicted_full = dict(previous.low_diffs), previous.predicted_full
+            done_levels = sorted({o.fidelity for o in obs if o.fidelity < FULL})
+            screened, screen_diff, audit = promo, previous.screen_diff, previous.audit
+            seq = {"verdict": "continue", "mean": None, "n": full_pairs, "confirmation": True}
         sd_u = self.cfg.stats.unpaired_noise_pct
         errs = getattr(self.env, "screen_errors", lambda: [])()
         if len(errs) >= 3:  # this run's screens vs their paired confirmation (conservative: selected ones)
@@ -113,6 +128,7 @@ class EvidenceController:
                 min_effect_pct=self.min_effect, direction=self.direction, levels=self.levels,
                 done_levels=done_levels, full_pairs=full_pairs, full_diffs=full_diffs, low_diffs=low_diffs,
                 constraint_failure=constraint_failure, screened=screened, screen_diff=screen_diff,
+                confirming=previous is not None,
                 belief=belief, sequential=seq,
                 fidelity_model=fm_pred or {}, budget_remaining=self.env.budget_remaining(),
                 cost_estimates=costs, audit=audit,
@@ -127,6 +143,14 @@ class EvidenceController:
                                   candidates=cands, chosen=chosen,
                                   constraints=[f"{a.label()}: {a.infeasible_reason}" for a in cands
                                                if not a.feasible])
+            if previous is not None:
+                # A crash between arms must not charge the pair's budget twice or
+                # change the plan after observing just one arm. Experiment IDs are idempotent.
+                planned = getattr(self.env, "planned_trace", lambda _: None)(step)
+                if planned is not None:
+                    trace, chosen = planned, planned.chosen
+                elif chosen.action not in TERMINAL:
+                    self.env.record_trace(trace)
             if chosen.action in TERMINAL:
                 self.env.record_trace(trace)
                 break
@@ -170,13 +194,20 @@ class EvidenceController:
                 full_pairs += blocks
                 full_diffs = self._diffs([o for o in obs if o.fidelity == FULL])
                 if self.policy.paired:
-                    pool = getattr(self.env, "noise_pool", lambda: None)()
+                    pool = None if previous is not None else getattr(self.env, "noise_pool", lambda: None)()
                     seq = paired_test(full_diffs, self.min_effect, alpha_look, self.cfg.stats.prior_noise_pct, pool,
                                       self.cfg.stats.accept_rule, self.cfg.stats.min_df_accept,
                                       strong_effect_min_df=self.cfg.stats.strong_effect_min_df,
                                       strong_effect_sigma=self.cfg.stats.strong_effect_sigma)
                     if full_pairs < min_pairs and seq.get("verdict") != "continue":
                         seq["verdict"] = "continue"
+                    if seq["verdict"] == "accept" and len(full_diffs) < self.cfg.stats.min_own_pairs_accept:
+                        seq.update(verdict="continue", needs_own_pairs=True)
+                    if previous is not None:
+                        seq.update(confirmation=True, previous_pairs=previous.paired["n"])
+                        if len(full_diffs) != full_pairs or cand_fail is not None:
+                            constraint_failure = constraint_failure or "incomplete confirmation pair"
+                            seq.update(verdict="continue", blocked_accept=constraint_failure)
             else:
                 done_levels = sorted({*done_levels, fid})
                 d = self._diffs([o for o in obs if o.fidelity == fid])

@@ -111,6 +111,7 @@ class EvidenceState(BaseModel):
     levels: list[int]  # screening levels configured (below FULL)
     done_levels: list[int] = Field(default_factory=list)
     full_pairs: int = 0
+    confirming: bool = False
     full_diffs: list[float] = Field(default_factory=list)
     low_diffs: dict[str, float] = Field(default_factory=dict)  # "L2" -> paired diff
     constraint_failure: str | None = None

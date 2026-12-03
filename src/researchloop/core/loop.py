@@ -22,6 +22,7 @@ from researchloop.config import Config, render
 from researchloop.core import policy, workspace
 from researchloop.core.agents import AgentGateway
 from researchloop.core.state import (
+    ConfirmationReview,
     Control,
     Decision,
     DecisionProposal,
@@ -595,9 +596,12 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
                    experiment_result=res_obj.model_dump(mode="json") if res_obj else None,
                    evidence=loads(it["evidence_json"]))
         review_cwd = str(self.repo) if self.cfg.project.review_in_repo else it["worktree"]
+        confirm = self._confirmation_enabled()
+        if confirm and (ctx["evidence"] or {}).get("paired", {}).get("confirmation"):
+            ctx["previous_review"] = loads(it["review_json"])
         res = self.agents.run(run_id, it["iteration_id"], "reviewer", "review",
                               f"{it['iteration_id']}:review:r{it['experiment_attempt']}", ctx, cwd=review_cwd,
-                              harness=self._ev_review_harness(it))
+                              harness=self._ev_review_harness(it), contract=ConfirmationReview if confirm else None)
         if res.blocked:
             return self._block(run_id, res.error or "harness blocked")
         rv = res.output.model_dump() if res.ok else {"verdict": "concerns", "findings": [f"review failed: {res.error}"]}
@@ -610,12 +614,23 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
         it = self._iter(run_id)
         ev = Evaluation.model_validate_json(it["evaluation_json"]) if it["evaluation_json"] else None
         review = loads(it["review_json"])
+        confirmation = False
         if human is not None:
             prop = DecisionProposal(decision=human, rationale=f"human: {human_note}")
         else:
             review_verdict = review.get("verdict") if review else None
             prop = None
-            if self.cfg.research.auto_decide_clear and ev is not None:
+            if self._confirmation_enabled() and ev is not None:
+                outcome = self._outcome(it)
+                if outcome and outcome.paired.get("confirmation") and not ev.acceptable:
+                    prop = DecisionProposal(decision=Decision.REJECT,
+                                            rationale="Confirmation did not establish an acceptable improvement")
+                elif (outcome and ev.acceptable and review_verdict == "concerns"
+                      and review.get("statistical_only") is True
+                      and "accept" not in self.cfg.security.human_approval_for):
+                    prop = self._confirmation_decision(run_id, it, outcome)
+                    confirmation = prop.decision == Decision.RETRY
+            if prop is None and self.cfg.research.auto_decide_clear and ev is not None:
                 if (ev.acceptable and ev.suggestion == "ACCEPT"
                         and "accept" not in self.cfg.security.human_approval_for
                         and review_verdict in (None, "approve")):
@@ -660,14 +675,15 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
             review_verdict = review.get("verdict") if review else None
         fd = policy.validate_decision(cfg, prop.decision, ev, it["experiment_attempt"] + 1, review_verdict,
                                       candidate_exists=bool(it["candidate_commit"]))
-        self._apply_decision(run_id, it, prop, fd.decision, fd.override_reason, ev)
+        self._apply_decision(run_id, it, prop, fd.decision, fd.override_reason, ev, confirmation=confirmation)
 
     def _auto_decide(self, run_id: str, it: Any, decision: Decision, reason: str, failure: bool) -> None:
         self._apply_decision(run_id, it, DecisionProposal(decision=decision, rationale=reason), decision,
                              "runtime: " + reason, None, failure=failure)
 
     def _apply_decision(self, run_id: str, it: Any, prop: DecisionProposal, final: Decision,
-                        override: str | None, ev: Evaluation | None, failure: bool | None = None) -> None:
+                        override: str | None, ev: Evaluation | None, failure: bool | None = None,
+                        confirmation: bool = False) -> None:
         iid = it["iteration_id"]
         r = self.run(run_id)
         if failure is None:
@@ -681,6 +697,11 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
         next_state = LoopState.NEXT_ITERATION
         if final == Decision.RETRY:
             it_fields = {"experiment_attempt": it["experiment_attempt"] + 1}  # decision stays open
+            if confirmation:
+                # Persist intent atomically with the attempt increment. A normal RETRY starts fresh.
+                evidence = loads(it["evidence_json"])
+                evidence["review"]["confirm_next"] = True
+                it_fields["evidence_json"] = dumps(evidence)
             next_state = LoopState.QUEUE_EXPERIMENT
         elif final == Decision.ACCEPT:
             res = self.executor.result(self._primary_exp(it))

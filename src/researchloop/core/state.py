@@ -5,7 +5,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 
 class LoopState(StrEnum):
@@ -100,6 +100,13 @@ class ReviewReport(BaseModel):
     verdict: str = Field(description="'approve', 'reject' or 'concerns'")
     findings: list[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class ConfirmationReview(ReviewReport):
+    statistical_only: StrictBool = Field(False, description=(
+        "Set true only with verdict 'concerns' when additional full paired measurements can resolve ALL "
+        "findings. Leave false for any correctness, integrity, execution or other concern. A new review "
+        "must still approve before promotion."))
 
 
 CONTRACTS: dict[str, type[BaseModel]] = {
