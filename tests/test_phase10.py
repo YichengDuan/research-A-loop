@@ -233,3 +233,30 @@ def test_inconclusive_candidate_does_not_stop_next_hypothesis(tmp_path, repo):
     assert h.loop().drive(rid) == "stopped"
     assert decisions(h, rid) == ["REJECT", "ACCEPT"]
     assert h.run(rid)["best_iteration"] == 2
+
+
+@pytest.mark.parametrize("arm", ["baseline", "optimized", "strong-first"])
+def test_effective_pilot_configuration(tmp_path, monkeypatch, arm):
+    from pathlib import Path
+    from researchloop.config import Config
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import phase10_pilot as pilot
+
+    p9 = pilot.p9
+    for task in p9.RLBENCH2_TASKS:
+        c, _ = pilot.real.load(p9.suite_dir("rlbench2") / task)
+        inst = pilot.real.instance(c, p9.iid("rtx3070ti"))
+        rd = tmp_path / task / arm
+        d = pilot.pilot_config(c, rd / "repo", rd, inst, "GPU-test", "rtx3070ti", arm)
+        cfg = Config.model_validate(d)
+        assert not pilot.check_project(c, cfg, instance_id=p9.iid("rtx3070ti"))
+        assert cfg.agents.reuse_coordinator_session == (arm != "baseline")
+        assert cfg.evidence.routing.confirm_statistical_concerns == (arm != "baseline")
+        assert cfg.evidence.stats.strong_effect_min_df == (1 if arm == "strong-first" else None)
+        assert "quality_failure" in cfg.evidence.routing.triggers
+        assert cfg.evidence.stats.min_own_pairs_accept == (1 if arm == "baseline" else 2)
+        assert cfg.budget.max_iterations == (1 if arm == "strong-first" else 4)
+        assert not cfg.memory.enabled
+    monkeypatch.setitem(p9.V2_OVERLAY["stats"], "strong_effect_min_df", 1)
+    with pytest.raises(ValueError, match="overlay was not applied"):
+        pilot.pilot_config(c, rd / "repo", rd, inst, "GPU-test", "rtx3070ti", arm)

@@ -46,6 +46,8 @@ RLBENCH1_TASKS = ("kernel-gemm", "kernel-attention", "kernel-norm", "compression
 RLBENCH2_TASKS = ("noisy-dynamic-mlp", "epistatic-tiled-attn", "stochastic-gpu-train", "system-offload-v2")
 AGENT_ARMS = ("researchloop_v2", "researchloop_v1", "orca", "autoresearch")
 PRIMARY_REFS = ("orca", "autoresearch")
+# Reproduce the effective Phase 9 settings. The RSI merge ignored strong_effect_*
+# and routing.triggers in the original declaration. See docs/phase9/RESULTS.md.
 V2_OVERLAY = {
     "stats": {
         "pairing": "promotion",
@@ -53,12 +55,9 @@ V2_OVERLAY = {
         "max_pairs": 4,
         "alpha": 0.075,
         "min_df_accept": 2,
-        "strong_effect_min_df": 1,
-        "strong_effect_sigma": 8.0,
         "unpaired_noise_pct": 8.0,
     },
     "fidelity": {"min_pairs_for_model": 2},
-    "routing": {"triggers": ["anomaly", "conflict", "high_risk", "promotion"]},
 }
 P6_OVERLAY = {"stats": {"alpha": 0.075}}
 WALL_CAP_S = 3600.0
@@ -245,6 +244,10 @@ def loop_config(c: Any, repo: Path, rd: Path, inst: Any, gpu: str | None, device
         policy, overlay = "linear_v1", None
     d = R.project_config(c, repo, rd, inst, gpu, name=f"rlb9-{c.task_id}-{device}-{arm}-{rep}", python=python,
                          policy=policy, overlay=overlay)
+    for section, fields in (overlay or {}).items():
+        for name, value in fields.items():
+            if d["evidence"].get(section, {}).get(name) != value:
+                raise ValueError(f"benchmark overlay was not applied: {section}.{name}")
     d["project"]["state_dir"] = str(state_dir(suite, device))
     d["project"]["worktree_root"] = str(rd / "worktrees")
     d["research"]["context"] = knob_context(c, suite)

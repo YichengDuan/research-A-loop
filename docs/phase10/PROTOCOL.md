@@ -17,3 +17,13 @@ where available. Missing usage stays unknown. Any failed correctness check on an
 candidate blocks rollout. Keep changes opt-in pending repeated, counterbalanced runs on fresh
 tasks and separate ablations. Check statistical escalation, recovery and exhausted budgets
 deterministically with simulated experiments, since spontaneous review concerns are rare.
+
+## Exploratory follow-up, added during the pilot
+
+The historical configuration audit found that the strong-effect shortcut was absent from
+all four saved Phase 9 configurations. Keep it off in both main arms. Separately run a
+one-iteration `strong-first` cell for each of the same tasks after the main comparison.
+Set `strong_effect_min_df=1` and `strong_effect_sigma=8` on top of the optimized settings.
+Record whether the shortcut actually fires, candidate identity, first acceptance cost,
+constraint status and archived utility. Compare only first decisions. Different candidates
+or measurement noise can confound even this comparison. Keep all outcomes.

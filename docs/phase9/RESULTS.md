@@ -17,6 +17,14 @@ uv run python scripts/phase9_system.py analyze --suite rlbench2 --devices rtx307
 
 **Scope note:** Only the RTX 3070 Ti half (`final-3070ti`, `n = 4` tasks × 3 arms = 12 runs) ran before the Codex ChatGPT Plus weekly quota reached 91% (9% remaining; resets Dec 3 11:01 EST). The RTX A2000 half was not dispatched.
 
+**Effective configuration correction (Phase 10 audit).** The four stored v2 configuration
+snapshots have `strong_effect_min_df: null` and include `quality_failure` in the default routing
+triggers. The benchmark constructor applied only the allow-listed RSI overlay fields. The
+original script also listed a strong-effect shortcut and a narrower trigger list, both silently
+omitted during that merge. These results therefore provide no measurement of the shortcut.
+The driver now lists the effective overrides and checks that they survive construction. The
+historical measurements, frozen files and RSI allow-list are unchanged.
+
 ## 0. Answer
 
 **`researchloop_v2` substantially closed the Phase 8 gap—beating `orca` across utility, AUC, and GPU-s, matching `autoresearch` on GPU-s, eliminating the statistically significant AUC deficit, and holding 0.00 false accepts vs `autoresearch`'s 0.75/run—yet it still does not statistically outperform `autoresearch` at `n = 4`.**

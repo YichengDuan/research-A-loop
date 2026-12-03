@@ -44,6 +44,10 @@ def score(path: Path) -> dict:
     c, table, raw = p9.load_oracle("rlbench2", task, device)
     cfg = load_config(repo / "researchloop.yaml")
     instance = p9.iid(device)
+    archive = p9.work_root("rlbench2") / device / f"oracle-s1-{task}.json"
+    meta = json.loads(archive.read_text())
+    if meta["contract_hash"] != c.content_hash() or meta["instance"] != instance or meta["task"] != task:
+        raise ValueError(f"oracle does not match task contract and instance: {archive}")
     violations = check_project(c, cfg, repo, instance)
     if violations:
         raise ValueError(violations)
@@ -51,6 +55,11 @@ def score(path: Path) -> dict:
                                  wall_s=result["wall_s"]), raw, arm, table)
     calls = []
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as con:
+        saved, status, start = con.execute(
+            "SELECT config_json,status,created_at FROM runs WHERE run_id=?", (rid,)).fetchone()
+        if type(cfg).from_snapshot(json.loads(saved)).snapshot() != cfg.snapshot() or status != result["status"]:
+            raise ValueError(f"run changed since pilot completion: {rid}")
+        first = con.execute("SELECT min(created_at) FROM decisions WHERE run_id=? AND final='ACCEPT'", (rid,)).fetchone()[0]
         for role, kind, status, ext, elapsed in con.execute(
                 "SELECT role,kind,status,external_json,finished_at-created_at FROM agent_tasks "
                 "WHERE run_id=? ORDER BY created_at", (rid,)):
@@ -65,11 +74,13 @@ def score(path: Path) -> dict:
             check = json.loads(evaluation or "{}")
             iterations.append(dict(iteration=idx, decision=decision, params=json.loads(params or "{}"),
                                    pairs=ev.get("paired", {}).get("n"), confirmation=ev.get("paired", {}).get("confirmation"),
+                                   fast_accept=ev.get("paired", {}).get("fast_accept"),
                                    constraints=check.get("all_constraints_passed"),
                                    review=json.loads(review or "{}").get("verdict")))
     if sum(i["decision"] == "ACCEPT" for i in iterations) != len(rec.curve):
         raise ValueError("missing oracle score for an accepted candidate")
     return dict(task=task, arm=arm, device=device, contract_hash=c.content_hash(), status=result["status"],
+                first_accept_wall_s=None if first is None else round(first-start, 2),
                 wall_s=round(result["wall_s"], 2), gpu_s=round(result["gpu_s"], 2),
                 curve=rec.curve, utility=rec.utility, auc=metrics.auc(rec.curve, rec.budget),
                 oracle_best=rec.extra["oracle_best_utility"], reliability=rec.reliability,

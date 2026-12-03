@@ -18,10 +18,34 @@ from researchloop.scheduler.queue import Scheduler
 from researchloop.storage.sqlite import Store
 
 
+def pilot_config(c, repo: Path, rd: Path, inst, gpu: str, device: str, arm: str) -> dict:
+    root = rd.parent.parent
+    d = p9.loop_config(c, repo, rd, inst, gpu, device, "researchloop_v2", 0, real.python_for_tasks())
+    d.pop("memory", None)
+    d["project"].update(name=f"pilot-{c.task_id}-{arm}", state_dir=str(root / "state"))
+    d["budget"]["max_iterations"] = 4
+    d["harnesses"] = {"codex": {"type": "acp", "options": {
+        "command": ["codex-acp"], "session_config": {"mode": "read-only"}, "harness_sandbox": "read-only",
+        "prefer_message_json": True, "nudge_missing_result": False,
+    }}}
+    d["roles"] = {role: {"harness": "codex", "timeout_s": 300}
+                  for role in ("coordinator", "engineer", "reviewer")}
+    if arm in ("optimized", "strong-first"):
+        d["budget"].update(no_progress_iterations=2, directed_grace=True)
+        d.setdefault("agents", {})["reuse_coordinator_session"] = True
+        d["evidence"].setdefault("routing", {})["confirm_statistical_concerns"] = True
+        d["evidence"]["fidelity"]["full_first"] = True
+        d["evidence"]["stats"]["min_own_pairs_accept"] = 2
+    if arm == "strong-first":
+        d["budget"]["max_iterations"] = 1
+        d["evidence"]["stats"].update(strong_effect_min_df=1, strong_effect_sigma=8.0)
+    return d
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("task", choices=p9.RLBENCH2_TASKS)
-    ap.add_argument("arm", choices=["baseline", "optimized"])
+    ap.add_argument("arm", choices=["baseline", "optimized", "strong-first"])
     ap.add_argument("--root", type=Path, default=Path.home() / "rlbench10")
     ap.add_argument("--device", choices=["rtx3070ti", "a2000"], default="rtx3070ti")
     args = ap.parse_args()
@@ -34,22 +58,7 @@ def main() -> None:
     rd.mkdir(parents=True, exist_ok=False)
     if real.setup_repo(td, repo) != c.baseline.ref:
         raise RuntimeError("baseline tree differs from contract")
-    d = p9.loop_config(c, repo, rd, inst, gpu, args.device, "researchloop_v2", 0, real.python_for_tasks())
-    d.pop("memory", None)
-    d["project"].update(name=f"pilot-{args.task}-{args.arm}", state_dir=str(root / "state"))
-    d["budget"]["max_iterations"] = 4
-    d["harnesses"] = {"codex": {"type": "acp", "options": {
-        "command": ["codex-acp"], "session_config": {"mode": "read-only"}, "harness_sandbox": "read-only",
-        "prefer_message_json": True, "nudge_missing_result": False,
-    }}}
-    d["roles"] = {role: {"harness": "codex", "timeout_s": 300}
-                  for role in ("coordinator", "engineer", "reviewer")}
-    if args.arm == "optimized":
-        d["budget"].update(no_progress_iterations=2, directed_grace=True)
-        d["agents"]["reuse_coordinator_session"] = True
-        d["evidence"]["routing"]["confirm_statistical_concerns"] = True
-        d["evidence"]["fidelity"]["full_first"] = True
-        d["evidence"]["stats"]["min_own_pairs_accept"] = 2
+    d = pilot_config(c, repo, rd, inst, gpu, args.device, args.arm)
     path = repo / "researchloop.yaml"
     path.write_text(yaml.safe_dump(d, sort_keys=False))
     p9._git(repo, "add", path.name)
