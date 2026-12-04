@@ -1,0 +1,17 @@
+{
+  "run_id": "phase12-20261203-211131-a22c",
+  "commits": {
+    "selected": "3fe2c2b94ba4f08b03780e215b2db4a4c4c79d76",
+    "first": "3fe2c2b94ba4f08b03780e215b2db4a4c4c79d76"
+  },
+  "data": {
+    "data/dev.json": "344409c67ccad6f6827df869d65c6feb465fabf68021178754f6d92712f33dfd",
+    "holdout/test.json": "9e5d7a787883c014c8729c0a44bcacfb6249e9026925d1eec66876c26672ddac"
+  },
+  "models": {
+    "heat": "c1ad7c89e155d61e5e4e23c8d73cbd7968d0f968a2943616ed670213c36c2921",
+    "chill": "1e35671199b42e245706ed134d10734a063e9cef70f70c00680c8992c1e79909",
+    "selected": "d63fdd0d4fff1807394494168df62c363f2c2b91d5a2d37ff8223eaa1d758876",
+    "first": "d63fdd0d4fff1807394494168df62c363f2c2b91d5a2d37ff8223eaa1d758876"
+  }
+}
