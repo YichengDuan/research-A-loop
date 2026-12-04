@@ -76,3 +76,13 @@ CUDA_VISIBLE_DEVICES="$GPU_UUID" "$TORCH_PYTHON" examples/phenology/bench/timing
 Keep the raw cache and manifest. Fresh downloads can change eligibility, dates and counts.
 A reviewer should check timing, independence across sites, model interpretation and evidence
 before promotion. Preserve unresolved concerns and the original pause in the journal.
+
+## Secondary comparison added after the first development results
+
+The first candidate jointly gates heat accumulation with chilling and day length.
+Before opening any transfer results, add two exploratory refits of that exact revision.
+Set column 3 of its unit input to zero to remove chilling, or column 4 to zero to remove
+day length (zero-based indexing). Refit with the same seed and budget. Compare the joint
+model with day length alone using paired cell resampling. These contrasts can distinguish
+predictive contributions conditional on the fitted family and search budget. They cannot
+identify a physiological mechanism. They have no role in agent selection.
