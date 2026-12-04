@@ -207,12 +207,17 @@ def stop(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt) 
 def resume(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt,
            decision: Optional[Decision] = typer.Option(None, help="Human decision for a NEEDS_HUMAN run"),
            note: str = typer.Option("", help="Rationale recorded with the human decision"),
+           report_language: Optional[str] = typer.Option(None, help="Override the language of future agent reports."),
            max_steps: Optional[int] = typer.Option(None)) -> None:
     """Resume a paused / interrupted / needs-human run in the foreground."""
     cfg, store = _load(config)
     run_id = run_id or _latest_run(store)
     loop = _make_loop(cfg, store, _run_config(store, run_id))
     r = store.one("SELECT status, state, stop_reason FROM runs WHERE run_id=?", run_id)
+    if report_language is not None:
+        if r["status"] not in ("paused", "needs_human") or not report_language.strip():
+            raise typer.BadParameter("set a non-empty reporting language on a paused or needs-human run")
+        store.event("reporting_language", run_id, language=report_language.strip())
     if r["status"] == RunStatus.NEEDS_HUMAN.value and r["state"] != "DECIDE":
         typer.echo(f"resuming blocked step {r['state']} ({r['stop_reason']})")
     elif r["status"] == RunStatus.NEEDS_HUMAN.value:
@@ -244,7 +249,7 @@ def report(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt
 def journal(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt,
             output: Optional[Path] = typer.Option(None, "-o", "--output"),
             watch: bool = typer.Option(False, "--watch", help="Refresh the file until the run stops or needs input.")) -> None:
-    """Export a Chinese Markdown journal of hypotheses, reviews, measurements and human decisions."""
+    """Export an English Markdown journal of hypotheses, reviews, measurements and human decisions."""
     from researchloop.journal import render, replace_text, snapshot
 
     if watch and not output:

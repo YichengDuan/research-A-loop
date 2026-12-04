@@ -1,6 +1,6 @@
 # Contributing to ResearchLoop
 
-Thank you for contributing to ResearchLoop!
+Use English as the primary language for code, documentation, experiment logs, reviews and manuscripts. Keep original evidence when translating earlier records.
 
 ## Development Setup
 

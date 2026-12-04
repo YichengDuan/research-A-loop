@@ -66,6 +66,24 @@ def snapshot(db: Path, run_id: str | None = None) -> dict:
             if "seconds" in spec.get("benchmark_params", {}):
                 e["budget_seconds"] = spec["benchmark_params"]["seconds"]
             records[f"E{i}"] = e
+        # Translations are presentation annotations. Keep all original scientific records intact.
+        for event in rows("SELECT payload_json FROM events WHERE run_id=? AND type='journal_translation' ORDER BY id"):
+            note = json.loads(event["payload_json"])
+            key, path = note["record"], note["path"]
+            if key not in records:
+                continue
+            if key.startswith("I") and len(path) == 2 and path[0] == "hypothesis" and path[1] in (
+                    "problem", "proposed_change", "expected_improvement", "expected_risks",
+                    "experiment_plan", "acceptance_criteria"):
+                target = records[key]["hypothesis"]
+            elif key.startswith("A") and path == ["summary"]:
+                target = records[key]
+            else:
+                continue
+            field = path[-1]
+            if isinstance(note["translation"], str) and target.get(field) == note["original"]:
+                target[field] = note["translation"]
+                records[note["record"]]["translated"] = True
         return records
 
 
@@ -88,8 +106,8 @@ def training_progress(db: Path, eid: str) -> str | None:
     for line in reversed(lines):
         try:
             item = json.loads(line)
-            return (f"训练已用 {float(item['seconds']):.1f} 秒，完成 {int(item['steps'])} 步，"
-                    f"最近一批训练损失 {float(item['loss']):.4f}。验证结果待测。")
+            return (f"Training has run for {float(item['seconds']):.1f} s over {int(item['steps'])} steps. "
+                    f"Latest minibatch loss {float(item['loss']):.4f}. Validation pending.")
         except (ValueError, TypeError, KeyError, OverflowError):
             continue
     return None
@@ -98,13 +116,15 @@ def training_progress(db: Path, eid: str) -> str | None:
 def render(records: dict, db: Path | None = None) -> str:
     run, protocol = records["RUN"], records["PROTOCOL"]
     objective = protocol["objective"]["name"]
-    lines = ["# 研究日志", "", f"`{run['run_id']}` · **{run['status']}** · {run['state']}", "",
-             protocol["goal"], "", f"当前保留版本 `{run['best_commit'] or '尚未确定'}`，"
-             f"{objective} 为 {value(run['best_metrics'].get(objective))}。"
-             f"已调用代理 {run['agent_calls']} 次，已结算 GPU 时间 {run['gpu_seconds']:.1f} 秒。", ""]
+    lines = ["# Research journal", "", f"`{run['run_id']}` · **{run['status']}** · {run['state']}", "",
+             protocol["goal"], "", f"Retained revision `{run['best_commit'] or 'pending'}`. "
+             f"{objective} {value(run['best_metrics'].get(objective))}. "
+             f"Agent calls {run['agent_calls']}. Recorded GPU time {run['gpu_seconds']:.1f} s.", ""]
+    if any(row.get("translated") for row in records.values()):
+        lines += ["Earlier entries were translated into English. Original agent responses remain in the run database.", ""]
     if run["status"] == "needs_human":
-        lines += ["## 需要人工判断", "", "请核对下方最近一次裁决和评审意见。" if run["state"] == "DECIDE"
-                  else "运行在当前步骤受阻。先处理阻塞原因，再恢复该步骤。", ""]
+        lines += ["## Human review required", "", "Check the latest decision and reviewer findings below. " if run["state"] == "DECIDE"
+                  else "Resolve the reported blocker before resuming this step. ", ""]
     if run["stop_reason"]:
         lines += [run["stop_reason"], ""]
     if db:
@@ -112,33 +132,33 @@ def render(records: dict, db: Path | None = None) -> str:
             if ref.startswith("E") and e["status"] == "running":
                 progress = training_progress(db, e["experiment_id"])
                 if progress:
-                    lines += [f"**{ref}**　{progress}", ""]
-    labels = dict(problem="问题", proposed_change="假设与改动", expected_improvement="预期", expected_risks="风险",
-                  experiment_plan="实验计划", acceptance_criteria="接受标准")
+                    lines += [f"**{ref}** · {progress}", ""]
+    labels = dict(problem="Problem", proposed_change="Proposed change", expected_improvement="Prediction", expected_risks="Risks",
+                  experiment_plan="Experiment plan", acceptance_criteria="Proposed acceptance criteria")
     for key, it in records.items():
         if not key.startswith("I"):
             continue
-        lines += [f"## 第 {it['iteration']} 轮 · {it['decision'] or it['state']}", "",
-                  f"候选提交 `{it['commit'] or '待生成'}`", ""]
+        lines += [f"## Iteration {it['iteration']} · {it['decision'] or it['state']}", "",
+                  f"Candidate revision `{it['commit'] or 'pending'}`", ""]
         for field, label in labels.items():
             if it["hypothesis"].get(field):
-                lines += [f"**{label}**　{it['hypothesis'][field]}", ""]
+                lines += [f"**{label}** · {it['hypothesis'][field]}", ""]
         for ref, row in records.items():
             if row.get("iteration") != it["iteration"]:
                 continue
             if ref.startswith("A"):
-                lines += [f"- {ref}　{row['harness']} / {row['kind']}　{row['status']}　"
-                          f"{row.get('verdict') or ''} {row['summary'] or ''}", *[
+                details = " · ".join(filter(None, [row["status"], row.get("verdict"), row["summary"]]))
+                lines += [f"- {ref} · {row['harness']} / {row['kind']} · {details}", *[
                               f"  - {finding}" for finding in row.get("findings", [])]]
         if it["evaluation"]:
-            lines += ["", f"**测量判断**　{it['evaluation'].get('summary', '')}"]
+            lines += ["", f"**Evaluation** · {it['evaluation'].get('summary', '')}"]
         for ref, d in records.items():
             if ref.startswith("D") and d["iteration"] == it["iteration"]:
-                lines += ["", f"**{ref}　{d['proposed']} → {d['final']}**　{d['rationale']}"]
+                lines += ["", f"**{ref} · {d['proposed']} → {d['final']}** · {d['rationale']}"]
                 if d["override_reason"]:
                     lines += ["", d["override_reason"]]
         lines.append("")
-    lines += ["## 实验记录", "", f"| 编号 | 实验 | 状态 | {objective} | 耗时（秒） |",
+    lines += ["## Measurements", "", f"| ID | Experiment | Status | {objective} | Elapsed s |",
               "|---|---|---|---:|---:|"]
     for ref, e in records.items():
         if ref.startswith("E"):
@@ -146,8 +166,8 @@ def render(records: dict, db: Path | None = None) -> str:
                          f"{value(e['metrics'].get(objective))} | {value(e['elapsed_s'])} |")
     for ref, e in records.items():
         if ref.startswith("E") and e["failure"]:
-            lines += ["", f"{ref}　{e['failure']}"]
-    return "\n".join(lines) + "\n"
+            lines += ["", f"{ref} · {e['failure']}"]
+    return "\n".join(line.rstrip() for line in lines) + "\n"
 
 
 def replace_text(path: Path, text: str) -> None:

@@ -205,8 +205,15 @@ class ResearchLoop(EvidenceHooks, GraphHooks, MemoryHooks):
     def _base_context(self, run_id: str, role: str) -> dict[str, Any]:
         r = self.run(run_id)
         rc = self.agents.role_cfg(role)
+        context = self.cfg.research.context
+        language = self.store.one("SELECT payload_json FROM events WHERE run_id=? AND type='reporting_language' "
+                                  "ORDER BY id DESC LIMIT 1", run_id)
+        if language:
+            name = loads(language["payload_json"])["language"]
+            context += (f"\nOperator update overriding all earlier language preferences. Write all explanations, "
+                        f"hypotheses, reviews, commit messages and logs in {name}. Preserve schema keys and enums.")
         return {
-            "goal": r["goal"], "research_context": self.cfg.research.context,
+            "goal": r["goal"], "research_context": context,
             "objective": self.cfg.metrics.objective.model_dump(),
             "constraints": [c.model_dump() for c in self.cfg.metrics.constraints],
             "tunable_params": self.cfg.benchmark.tunable_params,
