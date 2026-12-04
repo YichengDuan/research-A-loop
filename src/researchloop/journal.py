@@ -40,6 +40,7 @@ def snapshot(db: Path, run_id: str | None = None) -> dict:
             records[f"I{it['idx']}"] = dict(iteration=it["idx"], state=it["state"], parent=it["parent_commit"],
                 commit=it["candidate_commit"], hypothesis=json.loads(it["body_json"] or "{}"),
                 evaluation=json.loads(it["evaluation_json"] or "{}"), paired=ev.get("paired"),
+                acquisition_stop=ev.get("reason"),
                 reference=ev.get("reference_commit"), reused_from=ev.get("reused_from_iteration"),
                 review=json.loads(it["review_json"] or "{}"), decision=it["decision"], direction=it["next_direction"])
         for i, t in enumerate(rows("SELECT i.idx AS iteration,t.role,t.harness,t.kind,t.status,t.result_json "

@@ -76,6 +76,9 @@ Compare paired arms at the same horizon. Report both the candidate and reference
 the number of full pairs, the paired mean and interval when available, and the recorded
 verdict for each iteration. Keep short comparisons separate. Name the retained revision.
 Do not imply that the original baseline seed or best_metrics alone estimates a paired effect.
+The retained primary checkpoint may differ from the lowest individual score. Verify any
+superlative against every measurement. Report tiny changes with enough precision to show
+their sign. Never report negative zero. Distinguish a two-sided interval from a one-sided bound.
 Use at most a few directly relevant sources per paragraph. Cite literature only for the
 background or method it supports. Avoid listing all records in the abstract.
 Write paragraphs of connected prose. Include study-specific rationale and uncertainty.
@@ -131,7 +134,7 @@ def render_paper(records: dict, draft: Draft) -> str:
         for k in refs:
             lines += [f'<a id="source-{k.lower()}"></a>**{k}** {records[k]}', ""]
     lines += ["## Evidence index", "", "Full records are preserved in [evidence.json](evidence.json).", "",
-              *notes, "", "### Source records", ""]
+              "\n\n".join(notes), "", "### Source records", ""]
     for key, row in records.items():
         if key in refs:
             continue
