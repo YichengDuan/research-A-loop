@@ -1,5 +1,9 @@
 # Phase 10 · Evidence and budget pilot
 
+> **Workflow demonstration.** Each setting ran once per task. Several settings changed together, so the example cannot isolate the effect of early stopping.
+>
+> [English](../use-cases/README.md#stop-a-search) · [简体中文](../use-cases/README_ZH.md#什么时候该停止搜索)
+
 See the [protocol](PROTOCOL.md), [configuration and design](../ADR-0009-evidence-efficiency.md),
 [scored records](pilot.json) and [CPU example](../../examples/toy-cpu/researchloop-acp.yaml).
 

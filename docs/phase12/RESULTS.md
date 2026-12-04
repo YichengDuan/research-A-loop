@@ -1,13 +1,17 @@
-# Day length accounted for most of the improvement in spring green-up estimates
+# Phase 12 · Comparing canopy models on held-out locations and years
 
-[Protocol](README.md) · [English journal](JOURNAL.md) · [Model lock](lock/lock.json) · [Study data](study.json) · [Draft](paper/manuscript.md) · [Data credits](CREDITS.md)
+> **Workflow demonstration.** The joint holdout covers six geographic cells. The example illustrates how to evaluate predictions and cannot establish a biological mechanism.
+>
+> [English](../use-cases/README.md#predict-spring-green-up) · [简体中文](../use-cases/README_ZH.md#冷量能解释森林返青吗)
+
+[Protocol](README.md) · [English journal](JOURNAL.md) · [Model lock](lock/lock.json) · [Study data](study.json) · [Writing sample](paper/manuscript.md) · [Data credits](CREDITS.md)
 
 **The prespecified chilling model showed no clear transfer benefit.** In new locations and later
 years together, adding the fixed chill adjustment increased mean absolute error by 0.04
 days. The estimated gain was −0.04 days, with a descriptive 95% interval of −1.50 to +0.50.
 These observations leave the effect uncertain.
 
-**The model discovered by the loop did improve predictions.** Its error fell from 11.31
+**The retained model had lower error in this example.** Its error fell from 11.31
 to 6.46 days relative to heat alone. The reduction was 4.84 days (1.54 to 8.94), or
 42.8%. Removing the chilling gate and refitting changed only one of 42 predictions.
 The retained model still predicted green-up 5.25 days too early on average in this set.

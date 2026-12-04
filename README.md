@@ -10,16 +10,18 @@
 
 **ResearchLoop runs resumable experiments with AI agents.** Agents propose changes, edit code and review each other’s work. The runtime manages GPUs, enforces budgets, runs a fixed evaluator and records the measurements behind each decision.
 
-[**What’s new in v0.2.0**](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [Training guide](docs/phase11/README.md) · [Paired results and patches](docs/phase11/RESULTS.md) · [Manuscript draft](docs/phase11/paper/manuscript.md)
+[v0.2.0 release](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [English use cases](docs/use-cases/README.md) · [中文使用案例](docs/use-cases/README_ZH.md)
 
-## [Use cases](docs/use-cases/README.md)
+## Use cases
 
-| What do you want to decide? | Start here |
-|---|---|
-| [When should a search stop?](docs/use-cases/README.md#stop-a-search) | Replay ten runs offline and count the improvements an earlier stop would have missed. |
-| [Should I keep this training change?](docs/use-cases/README.md#compare-training-code) | Recompute the WikiText-103 validation results. The loop accepted an 8.80% mean reduction in bits per byte (BPB) and declined an uncertain 0.20% follow-up. |
-| [Can I verify a manuscript claim?](docs/use-cases/README.md#draft-a-paper) | Export an English journal and evidence on CPU, check the numbers and optionally draft with Antigravity. |
-| [Does chilling help predict spring green-up?](docs/use-cases/README.md#predict-spring-green-up) | Compare ecological hypotheses on held-out years and geographic cells using camera observations and weather. |
+These demonstrations show how to run ResearchLoop and check its decisions. The numbers describe the example runs and cannot support general performance or scientific claims. Both guides use the same English logs, evidence and sample manuscripts.
+
+| Exercise | What you can check | Guide |
+|---|---|---|
+| Replay early stopping | Count the accepted changes an earlier stop would miss. | [English](docs/use-cases/README.md#stop-a-search) · [简体中文](docs/use-cases/README_ZH.md#什么时候该停止搜索) |
+| Compare training edits | Recompute paired results with matched seeds and time budgets. | [English](docs/use-cases/README.md#compare-training-code) · [简体中文](docs/use-cases/README_ZH.md#训练代码改完后要不要保留) |
+| Check a sample manuscript | Trace a sentence to its measurements and verify the comparison. | [English](docs/use-cases/README.md#draft-a-paper) · [简体中文](docs/use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿) |
+| Explore plant phenology | Compare held-out errors and examine the limits of a biological interpretation. | [English](docs/use-cases/README.md#predict-spring-green-up) · [简体中文](docs/use-cases/README_ZH.md#冷量能解释森林返青吗) |
 
 ---
 
@@ -119,9 +121,9 @@ Every phase lives behind opt-in config flags, keeps its own Architecture Decisio
 | **Phase 7** | **ResearchLoopBench (`rlbench-1`)** | Frozen `rlbench-contract-1` contracts, missing-safe ledger, KM/RMST censoring, oracle scoring across 6 real GPU + 5 sim tasks | 43/47 pre-registered tests pass; exposes small-fidelity traps & budget reversals | [ADR-0007](docs/ADR-0007-researchloopbench.md) · [Results](docs/phase7/RESULTS.md) |
 | **Phase 8** | **Whole-System Benchmark (`rlbench-1`)** | Head-to-head vs **Orca alone** and **autoresearch** using same Codex workers on RTX 3070 Ti (`n=5–6`) | **Did not outperform:** `autoresearch` won on AUC (+14.0, Holm `p=0.006`) with 3–4× fewer tokens and 5–8× faster wall time. Yet ResearchLoop's Reviewer caught a real cross-call CUDA race in `system-offload` (192–199/200 wrong calls) missed by both references and the oracle | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [Results](docs/phase8/RESULTS.md) |
 | **Phase 9** | **`researchloop_v2` + `rlbench-2`** | Adaptive multi-knob coordinator prompt, `param_file` fast-path (0 Engineer calls), `review_in_repo`, `auto_decide_clear`. The strong-effect shortcut was off in the 4 high-confounding GPU tasks (`rlbench-2`) | On RTX 3070 Ti (`n=4`, all 3 arms pinned to `Orca + Codex` for controlled comparison; RTX A2000 not dispatched at 9% weekly Codex quota): beats `orca` (utility **+10.55**, AUC **+33.37**, GPU-s **−64.3 s**); matches `autoresearch` GPU-s (`60.7` vs `60.1`), cuts AUC deficit in half (`−6.73`, Holm `p=0.425` n.s.), holds **0.00** false accepts vs `0.75/run`. **Remaining gap:** cold multi-session wall/token cost and Reviewer `concerns` pausing `stochastic-gpu-train` | [Results](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
-| **Phase 10** (pilot) | Evidence and budgets | Bounded patience, full first measurement, statistical confirmation and ACP coordinator continuation | Across two tasks, one run per setting, final scores held while combined wall time fell 37% and GPU time fell 18%. A separate exploration hint improved training utility from 77.74 to 83.87 at a cost of 85 extra seconds. All changes are opt-in. | [Configuration](docs/ADR-0009-evidence-efficiency.md) · [Results](docs/phase10/RESULTS.md) |
-| **Phase 11** (pilot) | Open language model training | Agents edit a small decoder trained from scratch on WikiText-103. Follow decisions with `researchloop journal` and draft from a snapshot with `researchloop paper`. | Two full pairs favored the first edit by 8.80% on validation BPB. The second edit was inconclusive. | [Run guide](docs/phase11/README.md) · [Results](docs/phase11/RESULTS.md) · [Draft](docs/phase11/paper/manuscript.md) |
-| **Phase 12** (pilot) | Plant phenology | Codex proposes, Claude implements and Antigravity reviews. CUDA fits response models before transfer evaluation. | On 42 site-years in new cells and later years, error fell from 11.31 to 6.46 days. Chilling added little beyond day length. | [Protocol](docs/phase12/README.md) · [Results](docs/phase12/RESULTS.md) · [Draft](docs/phase12/paper/manuscript.md) |
+| **Phase 10** (demo) | Evidence and budgets | Bounded patience, full first measurement, statistical confirmation and ACP coordinator continuation | Across two tasks, one run per setting, final scores held while combined wall time fell 37% and GPU time fell 18%. A separate exploration hint improved training utility from 77.74 to 83.87 at a cost of 85 extra seconds. All changes are opt-in. | [Configuration](docs/ADR-0009-evidence-efficiency.md) · [Results](docs/phase10/RESULTS.md) |
+| **Phase 11** (demo) | Open language model training | Agents edit a small decoder trained from scratch on WikiText-103. Follow decisions with `researchloop journal` and draft from a snapshot with `researchloop paper`. | Two full pairs favored the first edit by 8.80% on validation BPB. The second edit was inconclusive. | [Run guide](docs/phase11/README.md) · [Results](docs/phase11/RESULTS.md) · [Writing sample](docs/phase11/paper/manuscript.md) |
+| **Phase 12** (demo) | Plant phenology | Codex proposes, Claude implements and Antigravity reviews. CUDA fits response models before transfer evaluation. | On 42 site-years in new cells and later years, error fell from 11.31 to 6.46 days. Only one prediction changed when chilling was removed in this example. | [Protocol](docs/phase12/README.md) · [Results](docs/phase12/RESULTS.md) · [Writing sample](docs/phase12/paper/manuscript.md) |
 | **Phase N1** *(non-system)* | **Trace Viewer UI** | Stdlib-only read-only web UI + standalone HTML export + metro-map harness flow | 13 isolation/API tests pass; verified on real multi-harness & Phase 9 runs | [N1 Spec](docs/roadmap/N1_trace_viewer.md) |
 
 ---

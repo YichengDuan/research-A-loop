@@ -1,6 +1,10 @@
 # Phase 11 · Two autonomous training changes on WikiText-103
 
-See the [reviewed English draft](paper/manuscript.md), [frozen evidence](paper/evidence.json) and
+> **Workflow demonstration.** Two matched pairs per edit illustrate a decision rule on one GPU. Test performance and the individual contributions of the edits remain unknown.
+>
+> [English](../use-cases/README.md#compare-training-code) · [简体中文](../use-cases/README_ZH.md#训练代码改完后要不要保留) · [Writing demo](../use-cases/README.md#draft-a-paper) · [写作示范](../use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿)
+
+See the [edited English writing sample](paper/manuscript.md), [frozen evidence](paper/evidence.json) and
 [writer provenance](paper/provenance.json). The provenance hashes identify the inputs to
 Antigravity. The manuscript includes subsequent editorial corrections and remains a draft.
 

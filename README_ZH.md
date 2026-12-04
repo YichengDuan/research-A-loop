@@ -10,18 +10,18 @@
 
 **ResearchLoop 让多个 AI 智能体提出假设、修改代码、独立复审。** 运行时管理 GPU、实验预算和固定评估程序，保存每轮测量和决策，支持中断后续跑。
 
-[**v0.2.0 发布说明**](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [训练指南](docs/phase11/README.md) · [逐对测量与代码改动](docs/phase11/RESULTS.md) · [英文论文初稿](docs/phase11/paper/manuscript.md)
+[v0.2.0 发布说明](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [English use cases](docs/use-cases/README.md) · [中文使用案例](docs/use-cases/README_ZH.md)
 
-## [使用案例](docs/use-cases/README_ZH.md)
+## 使用案例
 
-| 想做什么 | 可以先试什么 |
-|---|---|
-| [判断什么时候该停止搜索](docs/use-cases/README_ZH.md#什么时候该停止搜索) | 离线回放十次实验，检查早停会漏掉几次有效改进。 |
-| [判断训练代码改完后要不要保留](docs/use-cases/README_ZH.md#训练代码改完后要不要保留) | 复算 WikiText-103 验证集结果。第一次修改使每字节比特数（BPB） 平均降低 8.80%，第二次降低 0.20%，未获采纳。 |
-| [从实验记录撰写英文论文](docs/use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿) | 在 CPU 上导出日志和证据，核查论文数字，再选择是否调用 Antigravity。 |
-| [冷量能解释森林返青吗？](docs/use-cases/README_ZH.md#冷量能解释森林返青吗) | 用真实相机和气象记录检验物候假设，比较跨区域、跨年份的误差。 |
+四个案例演示 ResearchLoop 的操作和判断过程。数字只描述示例运行，不能据此推断普遍性能或得出学术结论。中英文教程共用英文日志、证据和写作样稿。
 
-项目以英文为主。中文导读保留原始实验、复审和论文记录的英文链接。
+| 练习 | 可以动手核查的内容 | 教程 |
+|---|---|---|
+| 早停回放 | 检查提前停止会漏掉哪些已采纳的改动。 | [English](docs/use-cases/README.md#stop-a-search) · [简体中文](docs/use-cases/README_ZH.md#什么时候该停止搜索) |
+| 训练代码比较 | 复算同种子、等时长的配对结果。 | [English](docs/use-cases/README.md#compare-training-code) · [简体中文](docs/use-cases/README_ZH.md#训练代码改完后要不要保留) |
+| 英文写作示范 | 从样稿追溯到原始测量，检查参照对象是否一致。 | [English](docs/use-cases/README.md#draft-a-paper) · [简体中文](docs/use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿) |
+| 植物物候示范 | 比较留出集误差，练习区分预测改善和生物学解释。 | [English](docs/use-cases/README.md#predict-spring-green-up) · [简体中文](docs/use-cases/README_ZH.md#冷量能解释森林返青吗) |
 
 ---
 
@@ -121,9 +121,9 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 | **Phase 7** | **基准协议 (`rlbench-1`)** | 冻结任务契约 `rlbench-contract-1`、缺失值不归零账本、KM/RMST 删失统计、6 个真实 GPU + 5 个模拟任务 | 47 项预注册检验通过 43 项；暴露低保真度陷阱与预算反转现象 | [ADR-0007](docs/ADR-0007-researchloopbench.md) · [结果](docs/phase7/RESULTS.md) |
 | **Phase 8** | **整系统对比 (`rlbench-1`)** | 同用 Orca + Codex 在 RTX 3070 Ti（`n=5–6`）正面对比 **Orca 单兵** 与 **autoresearch** | **未超越参考：** `autoresearch` 在 AUC 上显著领先（+14.0, Holm `p=0.006`），token 仅 1/3–1/4、耗时 1/5–1/8；但独立 Reviewer 抓出了参考与 Oracle 均漏检的 `system-offload` 跨调用 CUDA 竞态（192–199/200 次出错） | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [结果](docs/phase8/RESULTS.md) |
 | **Phase 9** | **`researchloop_v2` + `rlbench-2`** | 自适应联合优先策略、`param_file` 快速通道（0 次 Engineer）、`review_in_repo`、`auto_decide_clear`。4 个高混淆 GPU 任务的历史实测均未启用强效应快速通过 | RTX 3070 Ti 实测（`n=4`，三组统一用 `Orca + Codex` 控制变量；因 Codex 周额度仅余 `9%`，未继续跑 RTX A2000 组）：全面优于单兵 `orca`（Utility **+10.55**、AUC **+33.37**、GPU-s **−64.3 s**）；GPU-s 追平 `autoresearch`（`60.7` vs `60.1`），AUC 差距缩半（`−6.73`, Holm `p=0.425` 不再显著），且保持 **0.00** 假阳性（vs `0.75/run`）。**遗留差距：** 多冷会话耗费仍高、Reviewer `concerns` 会在 `stochastic-gpu-train` 提前触发人工中断 | [实测报告](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
-| **Phase 10**（试验） | 证据与预算 | 有界早停、首轮完整测量、统计异议补测、ACP 协调会话续接 | 两个任务各跑一次对照，最终得分持平，合计耗时减少 37%，GPU 时间减少 18%。单独开启早停前探索提示后，训练得分从 77.74 提高到 83.87，多用 85 秒。各项优化按需开启。| [配置与设计](docs/ADR-0009-evidence-efficiency.md) · [实测](docs/phase10/RESULTS.md) |
-| **Phase 11**（试验） | 开放式语言模型训练 | 智能体直接修改训练代码，独立复审。用 `journal` 跟踪决策，用 `paper` 根据实验快照撰写英文初稿。 | 接受首次联合修改，第二次修改未达到采纳标准。两轮决策均无需人工裁定。 | [指南](docs/phase11/README.md) · [结果](docs/phase11/RESULTS.md) · [初稿](docs/phase11/paper/manuscript.md) |
-| **Phase 12**（试验） | 植物物候 | Codex 提出假设，Claude 实现，Antigravity 复审。用 CUDA 拟合模型，锁定后再评估。 | 在同时留出区域和年份的 42 个站点年中，平均绝对误差从 11.31 天降至 6.46 天。冷量的额外贡献很小。 | [方案](docs/phase12/README.md) · [结果](docs/phase12/RESULTS.md) · [初稿](docs/phase12/paper/manuscript.md) |
+| **Phase 10**（示范） | 证据与预算 | 有界早停、首轮完整测量、统计异议补测、ACP 协调会话续接 | 两个任务各跑一次对照，最终得分持平，合计耗时减少 37%，GPU 时间减少 18%。单独开启早停前探索提示后，训练得分从 77.74 提高到 83.87，多用 85 秒。各项优化按需开启。| [配置与设计](docs/ADR-0009-evidence-efficiency.md) · [实测](docs/phase10/RESULTS.md) |
+| **Phase 11**（示范） | 开放式语言模型训练 | 智能体直接修改训练代码，独立复审。用 `journal` 跟踪决策，用 `paper` 根据实验快照撰写英文初稿。 | 接受首次联合修改，第二次修改未达到采纳标准。两轮决策均无需人工裁定。 | [指南](docs/phase11/README.md) · [结果](docs/phase11/RESULTS.md) · [写作样稿](docs/phase11/paper/manuscript.md) |
+| **Phase 12**（示范） | 植物物候 | Codex 提出假设，Claude 实现，Antigravity 复审。用 CUDA 拟合模型，锁定后再评估。 | 在同时留出区域和年份的 42 个站点年中，平均绝对误差从 11.31 天降至 6.46 天。该示例移除冷量后，仅一条预测发生变化。 | [方案](docs/phase12/README.md) · [结果](docs/phase12/RESULTS.md) · [写作样稿](docs/phase12/paper/manuscript.md) |
 | **Phase N1** *(非系统)* | **Trace Viewer UI** | 纯标准库只读 Web 界面 + 离线 HTML 导出 + 地铁图 Harness 流向图 | 13 项隔离与接口测试通过；已在真实多 Harness 与 Phase 9 DB 验证 | [N1 说明](docs/roadmap/N1_trace_viewer.md) |
 
 ---

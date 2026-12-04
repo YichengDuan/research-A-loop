@@ -1,6 +1,10 @@
-# Phase 12 · Can winter weather improve estimates of spring green-up?
+# Phase 12 · Demonstrating geographic and temporal holdouts with canopy data
 
-[Results and figure](RESULTS.md) · [Run journal](JOURNAL.md) · [English draft](paper/manuscript.md) · [Data credits](CREDITS.md)
+> **Workflow demonstration.** The joint holdout covers six geographic cells. The example illustrates how to evaluate predictions and cannot establish a biological mechanism.
+>
+> [English](../use-cases/README.md#predict-spring-green-up) · [简体中文](../use-cases/README_ZH.md#冷量能解释森林返青吗)
+
+[Results and figure](RESULTS.md) · [Run journal](JOURNAL.md) · [English writing sample](paper/manuscript.md) · [Data credits](CREDITS.md)
 
 This observational pilot tests whether winter information improves predictions beyond
 spring heat accumulation. It cannot identify a causal effect of warming. We use observed

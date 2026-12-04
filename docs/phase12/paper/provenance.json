@@ -21,5 +21,7 @@
   "archive_note": "The original writer evidence and prompt hashes refer to the local inputs. The archived evidence replaces two absolute interpreter paths with $TORCH_PYTHON. The manuscript includes editorial corrections after generation. An earlier interrupted dispatch produced no draft. The successful dispatch included the joint prediction counts.",
   "original_manuscript_sha256": "218069d9ec1b96d6ba9b30598a42c4531af96a7c7cc91b2e927e637728ae862a",
   "editing": "Codex substantially revised the initial Antigravity draft for clarity and claim scope, added the transfer table, figure and review notes, and checked the reported effects against the archived analysis. No human author approval or peer review is recorded.",
-  "archived_manuscript_sha256": "3160c44e8b60886ec830babd4beff980ca36661193052d57753478b992ddff47"
+  "archived_manuscript_sha256": "527808aec0b01a9679b61545098e0ed1c166c9699215082fd43d312a425f5666",
+  "previous_archived_manuscript_sha256": "3160c44e8b60886ec830babd4beff980ca36661193052d57753478b992ddff47",
+  "presentation_note": "The archived title and opening notice identify this file as a writing demonstration. The run evidence and writer inputs are unchanged."
 }

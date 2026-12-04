@@ -1,5 +1,9 @@
 # Phase 11 · Open training on WikiText
 
+> **Workflow demonstration.** Two matched pairs per edit illustrate a decision rule on one GPU. Test performance and the individual contributions of the edits remain unknown.
+>
+> [English](../use-cases/README.md#compare-training-code) · [简体中文](../use-cases/README_ZH.md#训练代码改完后要不要保留) · [Writing demo](../use-cases/README.md#draft-a-paper) · [写作示范](../use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿)
+
 See the [first two iterations](RESULTS.md) for paired measurements and the exact candidate changes.
 
 This pilot asks whether ResearchLoop can improve a small language model under a fixed

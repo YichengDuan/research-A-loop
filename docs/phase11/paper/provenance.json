@@ -16,5 +16,8 @@
     "input_tokens": 29585,
     "output_tokens": 45629,
     "cost_usd": null
-  }
+  },
+  "previous_archived_manuscript_sha256": "af1f0dc0e47265ee7805635bbd0bf03954e1cd061250e3de111ae1bfae0182b8",
+  "archived_manuscript_sha256": "a1ae87882209fa41afc63fa087ccf494b86f4f671f06cad2d2cc20a7a09cdfdc",
+  "presentation_note": "The archived title and opening notice identify this file as a writing demonstration. The run evidence and writer inputs are unchanged."
 }

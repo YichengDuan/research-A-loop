@@ -1,6 +1,10 @@
-# Paired Single-GPU Code Search for Byte-Level Language Modeling on WikiText-103
+# Writing sample · Comparing two training edits on WikiText-103
 
-**Research draft for review** · Run `phase11-20261203-191251-d6bf` · Recorded status `stopped` · [Evidence](evidence.json)
+> **Manuscript demonstration.** This example shows how to connect generated prose to run records. This sample has not undergone academic peer review. Two matched pairs per edit illustrate a decision rule on one GPU. Test performance and the individual contributions of the edits remain unknown.
+>
+> [English](../../use-cases/README.md#draft-a-paper) · [简体中文](../../use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿)
+
+Run `phase11-20261203-191251-d6bf` · Recorded status `stopped` · [Evidence](evidence.json)
 
 Antigravity drafted this manuscript using the [SCI-Skills manuscript expert](https://github.com/DT-wanf/SCI-Skills/tree/dbb59f586d9d9763813a1884b4dbdc77916abb43/skills/sci-skills-manuscript-writing). Codex checked the paired results against the run records and edited the statistical wording, timing details and checkpoint description. The draft remains provisional and needs author review.
 

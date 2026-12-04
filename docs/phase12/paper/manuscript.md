@@ -1,6 +1,10 @@
-# Day length improves estimates of spring canopy green-up, with little additional gain from chilling
+# Writing sample · Comparing spring green-up models on a small geographic holdout
 
-**Research draft for review** · Run `phase12-20261203-211131-a22c` · Recorded status `stopped` · [Evidence](evidence.json)
+> **Manuscript demonstration.** This example shows how to connect generated prose to run records. This sample has not undergone academic peer review. The joint holdout covers six geographic cells. The example illustrates how to evaluate predictions and cannot establish a biological mechanism.
+>
+> [English](../../use-cases/README.md#predict-spring-green-up) · [简体中文](../../use-cases/README_ZH.md#冷量能解释森林返青吗)
+
+Run `phase12-20261203-211131-a22c` · Recorded status `stopped` · [Evidence](evidence.json)
 
 Antigravity generated the initial draft using SCI-Skills. This edited version includes the transfer figure and clarifies uncertainty. It awaits author review. See the [protocol](../README.md), [data credits](../CREDITS.md) and [writing provenance](provenance.json).
 

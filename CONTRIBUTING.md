@@ -2,6 +2,14 @@
 
 Use English as the primary language for code, documentation, experiment logs, reviews and manuscripts. Keep original evidence when translating earlier records.
 
+## Use cases
+
+Write each demonstration in English and Simplified Chinese. Link the matching sections
+in both [English](docs/use-cases/README.md) and [Chinese](docs/use-cases/README_ZH.md).
+Keep commands, expected observations, limits and points for human judgment aligned.
+Both versions should refer to the same English run records. Label any example manuscript
+as a writing sample. Describe what happened in the run and what the example cannot establish.
+
 ## Development Setup
 
 ```bash

@@ -2,50 +2,56 @@
 
 [English](README.md) · [简体中文](README_ZH.md) · [Project](../../README.md)
 
-Choose the decision you want to make. Each case starts with something you can check locally.
-Run commands from the repository root. The Python examples use only the standard library.
-For CLI commands, install Git, Python 3.11+ and uv, then run `uv sync --frozen`.
+These four demonstrations teach you how to read a run, check a decision and spot an
+overstated claim. The numbers describe individual examples. They cannot establish a
+general performance advantage or a biological mechanism. The sample manuscripts illustrate
+how to trace prose to records. Neither sample has undergone academic peer review.
 
-| Question | Try without a GPU or agent | Live requirements |
+Run the commands from the repository root. Once dependencies are installed, all four
+exercises work offline without a GPU or agent quota. Use Python 3.11+. The writing exercise
+also needs Git and uv. Run `uv sync --frozen` first. Logs, evidence and sample manuscripts
+stay in English so both guides refer to the same records.
+
+| Exercise | What to check | For a live run |
 |---|---|---|
-| [When should a search stop?](#stop-a-search) | Replay ten previous runs | Codex ACP for the CPU example |
-| [Should I keep this training change?](#compare-training-code) | Recompute two decisions from paired measurements | CUDA, PyTorch, WikiText-103, Codex ACP and Antigravity |
-| [Can I trace a draft back to its measurements?](#draft-a-paper) | Export a journal and evidence from a mock run | Antigravity for drafting, optional SCI-Skills guide |
-| [Does chilling help predict spring green-up?](#predict-spring-green-up) | Inspect held-out errors and uncertainty | Daymet, PhenoCam, CUDA, Codex ACP, Claude Code and Antigravity |
+| [Replay a stopping rule](#stop-a-search) | Which accepted changes would you lose? | Codex ACP for the CPU example |
+| [Compare training edits](#compare-training-code) | Were the seeds and time budgets matched? | CUDA, PyTorch, WikiText-103, Codex ACP and Antigravity |
+| [Audit a sample manuscript](#draft-a-paper) | Does the sentence use the right reference? | Antigravity for writing, optional SCI-Skills guide |
+| [Evaluate a canopy model](#predict-spring-green-up) | Does a smaller error explain the mechanism? | PhenoCam, Daymet, CUDA, PyTorch, Codex ACP, Claude Code and Antigravity |
 
 ## Stop a search
 
-A tuning loop often finds a useful setting early and spends the rest of its budget on small
-variations. Before enabling early stopping, count the improvements you would have missed.
+[English](README.md#stop-a-search) · [简体中文](README_ZH.md#什么时候该停止搜索)
+
+Replay ten recorded runs. In the output, `k` is the number of consecutive iterations
+without an improvement allowed before stopping. Read `lost` alongside the time saved.
 
 ```bash
 python3 scripts/phase10_patience.py
 ```
 
-Read `lost` alongside the time saved. Stopping after one unsuccessful iteration would have
-missed an acceptance in Phase 8. Waiting for two preserved all observed acceptances across
-the ten recorded runs. This replay holds the earlier proposals fixed.
+**What to look for.** At `k=1`, the replay misses one Phase 8 acceptance. At `k=2`, it
+preserves every recorded acceptance. Replay assumes earlier proposals stay fixed. A live
+agent may choose a different path.
 
-**Try it on your task.** Start with the [CPU configuration](../../examples/toy-cpu/researchloop-acp.yaml).
-Set a hard budget, choose `budget.no_progress_iterations` from your history and require fresh
-paired evidence for promotion. The [live CPU walkthrough](../../README.md#try-phase-10-on-cpu-uses-acp-quota)
-uses agent quota. Track total elapsed time, GPU time and final score separately.
+In a separate [two-task example](../phase10/RESULTS.md), several settings changed together.
+Combined elapsed time fell from 449.55 to 282.21 seconds with unchanged final scores. Each
+setting ran once per task. The training baseline clock stopped at a review pause. These
+runs cannot isolate the savings from early stopping.
 
-**What happened.** In the [two-task GPU pilot](../phase10/RESULTS.md), a combination of
-opt-in changes preserved both scores and cut combined elapsed time from 449.55 to 282.21
-seconds. Each setting ran once per task. A separate exploration prompt found a better
-training configuration at the cost of 85 extra seconds.
-
-**Human decision.** The baseline paused when a proposed acceptance conflicted with review.
-Its clock ends there. Inspect the concern before resuming. A statistical concern may justify
-another pair within budget. A correctness concern needs an explanation or a fix.
+**Where judgment matters.** Inspect the reason for a pause. Another measurement may help
+resolve statistical uncertainty. A correctness concern needs investigation. To try the
+[CPU walkthrough](../../README.md#try-phase-10-on-cpu-uses-acp-quota), set a budget and
+choose `budget.no_progress_iterations` in the [configuration](../../examples/toy-cpu/researchloop-acp.yaml).
 
 ## Compare training code
 
-Give the agents an editable training file, a fixed evaluator and the same time per arm.
-In the [WikiText-103 pilot](../phase11/RESULTS.md), Codex proposed changes, Antigravity
-edited the code and a separate Codex session reviewed it. Recompute the mean relative
-reduction in validation bits per byte (BPB) from the four full pairs.
+[English](README.md#compare-training-code) · [简体中文](README_ZH.md#训练代码改完后要不要保留)
+
+In the [WikiText-103 example](../phase11/RESULTS.md), Codex proposed changes, Antigravity
+edited the training file and another Codex session reviewed it. Recompute the relative
+reduction in validation bits per byte (BPB) for each matched pair, then average the two
+reductions for each edit. Lower BPB is better.
 
 ```bash
 python3 - <<'PY'
@@ -68,25 +74,24 @@ for decision, pairs in [("D1", [("E5", "E6"), ("E8", "E7")]),
 PY
 ```
 
-| Recorded decision | Mean reduction | Interpretation |
+| Recorded decision | Mean reduction | How to read it |
 |---|---:|---|
-| D1 · accept | 8.80% | The joint position and optimizer changes helped under this clock. Their individual contributions remain unknown. |
-| D2 · reject | 0.20% | Against the retained revision, the estimate missed the 0.5% threshold and the interval included zero. The effect remains uncertain. |
+| D1 · accept | 8.80% | Several changes ran together. Their individual contributions remain unknown. |
+| D2 · reject | 0.20% | The estimate missed the 0.5% threshold and the interval included zero. The effect remains uncertain. |
 
-**Try it on your task.** Follow the [training guide](../phase11/README.md#start-a-fresh-run)
-to initialize a separate repository. Keep the metric, input data and evaluator fixed. Watch
-`researchloop journal -c "$cfg" --watch -o JOURNAL.md` in another terminal with the same
-configuration. Compare each candidate with its freshly trained reference. The published
-[patches](../phase11/changes) let you inspect the exact edits even if a new agent proposes others.
-
-**Human decision.** Neither iteration needed adjudication. If a future run pauses, check
-the diff, constraints and reviewer findings before overriding a decision. These results
-cover validation on one GPU and two full pairs per edit. Reserve unseen data for a later test.
+**Where judgment matters.** Each edit had two full pairs on one GPU. The test split was
+unused. Neither decision required an operator. If a future run pauses at `needs_human`,
+inspect the [diff](../phase11/changes), constraints and review before overriding it.
+The [training guide](../phase11/README.md#start-a-fresh-run) uses a separate repository.
+Keep the evaluator fixed and follow decisions in another terminal with
+`researchloop journal -c "$cfg" --watch -o JOURNAL.md`.
 
 ## Draft a paper
 
-Start with a local smoke run. This exercises the journal and evidence export without calling
-a model. The mock run is useful for checking the files and carries no scientific claim.
+[English](README.md#draft-a-paper) · [简体中文](README_ZH.md#怎样从实验记录写出可核查的英文初稿)
+
+Use a mock CPU run to create an English journal and export an evidence snapshot. The
+preview writes `evidence.json` and `provenance.json`. It makes no model call.
 
 ```bash
 demo=$(mktemp -d)
@@ -98,29 +103,32 @@ uv run researchloop paper -c "$cfg" --prepare-only -o "$demo/preview"
 ls "$demo/preview"
 ```
 
-**Use a real study.** Set `cfg` to your actual run configuration and repeat the preview in
-a new directory. Inspect the selected text for private material. Supply your own methods
-and verified references with `--study`. The [writing guide](../phase11/README.md#draft-from-recorded-evidence)
-shows the optional pinned SCI-Skills setup. Removing `--prepare-only` takes a fresh snapshot,
-sends selected records to Antigravity and consumes quota. A live run may have advanced.
-The writer cannot promote a candidate or submit a paper.
+**What to look for.** Open the [English writing example](../phase11/paper/manuscript.md)
+and find the throughput comparison. Decision D2 in the [records](../phase11/paper/evidence.json)
+reports a 9.57% increase against an earlier checkpoint. Matching seeds gives a mean of
+only 0.90%. A valid source link alone cannot tell you which comparison answers the question.
 
-**Human decision.** Check claims against the [evidence](../phase11/paper/evidence.json).
-For example, D2 mentions a 9.57% throughput increase against an earlier checkpoint.
-The matched pairs average only +0.90%. The [edited English draft](../phase11/paper/manuscript.md)
-distinguishes those comparisons. Check citations, uncertainty and attribution before sharing.
-[Provenance](../phase11/paper/provenance.json) identifies the writer inputs. It does not
-certify subsequent edits or peer review.
+**Where judgment matters.** Check the reference, citations and uncertainty. The
+[provenance record](../phase11/paper/provenance.json) tracks writer inputs. Agent review
+does not count as academic peer review.
+
+For live writing, point `cfg` at your run and preview in a fresh directory. Check for private
+text. Supply methods and verified references with `--study` and optionally a guide with
+`--skill`. See the [writing setup](../phase11/README.md#draft-from-recorded-evidence).
+Removing `--prepare-only` takes a new snapshot, sends selected records to Antigravity
+and uses quota. A live run can advance between exports. Writing leaves experiment decisions
+unchanged and submits nothing.
 
 ## Predict spring green-up
 
-Does adding winter chilling improve estimates of when a deciduous canopy turns green?
-The [ecology pilot](../phase12/RESULTS.md) pairs camera observations with daily weather.
-Codex proposed a hypothesis, Claude implemented it and Antigravity reviewed the evidence.
-Read the [journal](../phase12/JOURNAL.md) to see why the loop kept the first change.
+[English](README.md#predict-spring-green-up) · [简体中文](README_ZH.md#冷量能解释森林返青吗)
 
-**Check the result offline.** Recompute site-balanced errors from the geographic cell summaries.
-A positive gain means fewer days of absolute error than heat accumulation alone.
+Use this [plant phenology example](../phase12/RESULTS.md) to practice separating prediction
+from explanation. Codex proposed changes, Claude implemented them and Antigravity reviewed
+them. The [journal](../phase12/JOURNAL.md) records the decisions.
+
+Recompute mean absolute error from the geographic cell summaries. Weight each cell by its
+number of sites. A positive gain means fewer days of error than heat accumulation alone.
 
 ```bash
 python3 - <<'PY'
@@ -135,12 +143,12 @@ for model, days in mae.items():
 PY
 ```
 
-In new cells and later years, the retained model reduced error from 11.31 to 6.46 days.
-Dropping chilling changed just one of 42 predictions. The retained model still predicted
-green-up 5.25 days early on average. The evidence supports using day length in this model.
-Whether warm winters delay green-up remains unresolved.
+**What to look for.** The joint holdout contains 42 site-years in six geographic cells.
+Error was 11.31 days for heat alone and 6.46 days for the retained model. The retained
+model predicted green-up 5.25 days early on average. Removing chilling and refitting
+changed just one prediction (error 6.52 days).
 
-**Human decision.** Choose the biological endpoint and reserve locations and years before
-search. Lock the model before scoring them. Review whether day length is acting as a proxy
-for the calendar or latitude. The [run guide](../phase12/README.md) covers inputs, CUDA
-timing, transfer scoring and the [English manuscript](../phase12/paper/manuscript.md).
+**Where judgment matters.** Reserve years and locations before search and lock the model
+before scoring them. Day length tracks both date and latitude. This small example cannot
+establish whether warm winters delay green-up. See the [run guide](../phase12/README.md),
+[data credits](../phase12/CREDITS.md) and [English writing example](../phase12/paper/manuscript.md).
