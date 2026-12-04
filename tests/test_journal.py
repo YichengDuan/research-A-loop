@@ -1,0 +1,41 @@
+import json
+
+import pytest
+
+from researchloop.journal import render, snapshot, training_progress
+from tests.conftest import Harness, base_config
+
+
+def test_read_only_journal_and_human_history(tmp_path, repo):
+    cfg = base_config(tmp_path, repo, budget={"max_iterations": 1},
+                      security={"human_approval_for": ["accept"]})
+    h = Harness(cfg)
+    rid = h.new_run()
+    assert h.loop().drive(rid) == "needs_human"
+    db = cfg.state_dir / "state.db"
+    before = h.store.conn.total_changes
+    records = snapshot(db)
+    md = render(records)
+    assert records["RUN"]["run_id"] == rid
+    assert "需要人工判断" in md and "NEEDS_HUMAN" in md
+    assert records["I1"]["hypothesis"]["proposed_change"] in md
+    assert records["E1"]["metrics"]["seconds_per_step"] == 1.2
+    assert "request_json" not in json.dumps(records)
+    assert before == h.store.conn.total_changes
+    from researchloop.core.state import Decision
+    h.loop().human_decide(rid, Decision.REJECT, "保留基线")
+    h.loop().drive(rid)
+    md = render(snapshot(db, rid))
+    assert "需要人工判断" not in md and "NEEDS_HUMAN" in md and "保留基线" in md
+    with pytest.raises(ValueError, match="no matching"):
+        snapshot(db, "absent")
+
+
+def test_progress_ignores_partial_log_and_is_never_a_score(tmp_path):
+    db = tmp_path / "state.db"
+    path = tmp_path / "artifacts/e1/stdout.log"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b'noise\n{"seconds": 15, "steps": 40, "loss": 2.3}\n{"loss":')
+    assert "40" in training_progress(db, "e1")
+    assert training_progress(db, "../e1") is None
+    assert training_progress(db, "absent") is None

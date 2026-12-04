@@ -240,6 +240,31 @@ def report(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt
         typer.echo(md)
 
 
+@app.command()
+def journal(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt,
+            output: Optional[Path] = typer.Option(None, "-o", "--output"),
+            watch: bool = typer.Option(False, "--watch", help="Refresh the file until the run stops or needs input.")) -> None:
+    """Export a Chinese Markdown journal of hypotheses, reviews, measurements and human decisions."""
+    from researchloop.journal import render, replace_text, snapshot
+
+    if watch and not output:
+        raise typer.BadParameter("--watch requires --output")
+    db = load_config(Path(config)).state_dir / "state.db"
+    previous = None
+    while True:
+        records = snapshot(db, run_id)
+        run_id = records["RUN"]["run_id"]
+        text = render(records, db)
+        if output is None:
+            typer.echo(text)
+        elif text != previous:
+            replace_text(output, text)
+        previous = text
+        if not watch or records["RUN"]["status"] not in ("created", "running"):
+            break
+        time.sleep(5)
+
+
 # ---------------------------------------------------------------------------- experiments
 @exp_app.command("list")
 def exp_list(run_id: Optional[str] = typer.Option(None, "--run"), config: str = ConfigOpt) -> None:
