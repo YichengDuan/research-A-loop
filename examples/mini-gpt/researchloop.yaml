@@ -1,0 +1,78 @@
+version: 1
+project:
+  name: phase11
+  repo: .
+  state_dir: ../state
+  worktree_root: ../worktrees
+research:
+  goal: Minimize WikiText-103 validation bits per byte after 300 seconds of single-GPU training from scratch.
+  context: >
+    This is open code search. Read README.md and train.py. Only train.py may change.
+    Propose your own hypotheses and choose the changes independently. Return empty tunable_params.
+    Use the assigned worktree and commit the implementation there. The frozen runner performs
+    all GPU experiments. Never train independently or inspect data, other runs or artifacts.
+    Review the actual diff, causal semantics, budget fairness and paired evidence.
+    Write the human-readable explanations, hypotheses and review findings in Chinese.
+    Keep JSON field names, enums, code and identifiers in their required forms.
+  auto_decide_clear: true
+  diversify_before_stop: true
+vars: {python: python3}
+harnesses:
+  codex:
+    type: acp
+    options:
+      command: [codex-acp]
+      session_config: {mode: read-only}
+      harness_sandbox: read-only
+      prefer_message_json: true
+  antigravity:
+    type: acp
+    options:
+      command: [agy, acp]
+      session_config: {mode: default}
+      prefer_message_json: true
+roles:
+  coordinator: {harness: codex, timeout_s: 420}
+  engineer:
+    harness: antigravity
+    timeout_s: 900
+    permissions: {mode: policy, write_scope: worktree, allow_execute: true}
+  reviewer: {harness: codex, timeout_s: 480}
+agents: {reuse_coordinator_session: true}
+budget:
+  max_iterations: 2
+  max_gpu_seconds: 4500
+  max_wall_seconds: 7200
+  max_agent_calls: 24
+  no_progress_iterations: 2
+  directed_grace: true
+benchmark:
+  command: ["{python}", "-B", "{repo}/bench/run.py"]
+  working_directory: "{worktree}"
+  environment: {LM_DATA: "{repo}/../data", OMP_NUM_THREADS: "2"}
+  timeout_s: 450
+  resources: {gpus: 1, min_free_vram_mb: 6500, ram_mb: 4096}
+  params: {seconds: 300}
+  expected_metrics: [val_bpb, correctness_passed, steps, train_seconds, train_bytes, params, seed]
+  frozen_files: [bench/run.py, bench/manifest.json, ../data/train.bin, ../data/validation.bin]
+validation:
+  commands:
+    - name: interface
+      command: ["{python}", "-B", "{repo}/bench/check.py"]
+      timeout_s: 90
+metrics:
+  objective: {name: val_bpb, direction: minimize, min_improvement_pct: 0.5}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+  max_peak_vram_mb: 7500
+security:
+  protected_paths: ["bench/", "README.md", "researchloop.yaml", ".gitignore"]
+evidence:
+  policy: adaptive_v1
+  anti_thrash: {reuse_identical: false}
+  fidelity:
+    levels:
+      - {level: 2, name: short, params: {seconds: 60}, cost_prior: {gpu_s: 70, wall_s: 70}}
+    full_cost_prior: {gpu_s: 310, wall_s: 310}
+  stats: {pairing: always, min_pairs: 2, max_pairs: 3, min_own_pairs_accept: 2, min_df_accept: 1}
+  routing: {mode: always, require_independent: true, confirm_statistical_concerns: true}
