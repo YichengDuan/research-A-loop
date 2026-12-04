@@ -8,10 +8,19 @@
 [![基准测试: rlbench-1 & rlbench-2](https://img.shields.io/badge/benchmarks-rlbench--1%20%7C%20rlbench--2-2EA44F.svg)](benchmarks/rlbench2/README.md)
 [![Trace Viewer: 只读可视化](https://img.shields.io/badge/UI-Trace%20Viewer-6E40C9.svg)](docs/roadmap/N1_trace_viewer.md)
 
-**轻量级、可恢复、与 Agent Harness 无关的自主科研实验循环运行时。**
+**ResearchLoop 让多个 AI 智能体提出假设、修改代码、独立复审。** 运行时管理 GPU、实验预算和固定评估程序，保存每轮测量和决策，支持中断后续跑。
 
-> **核心理念：** *LLM Agent 负责提出假设，真实测量与确定性 Runtime 负责裁决。*  
-> ResearchLoop 将实验状态机、整卡 GPU 锁、冻结评估器、预算控制与统计检验全部收归确定性的可信运行时管理；只需修改一行配置，即可在 `Antigravity`、`Codex`、`Claude Code`、`OpenCode`、`DeepSeek` 或 `Stably Orca` 之间自由切换执行底座。
+[**v0.2.0 发布说明**](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [训练指南](docs/phase11/README.md) · [逐对测量与代码改动](docs/phase11/RESULTS.md) · [英文论文初稿](docs/phase11/paper/manuscript.md)
+
+## [使用案例](docs/use-cases/README_ZH.md)
+
+| 想做什么 | 可以先试什么 |
+|---|---|
+| [判断什么时候该停止搜索](docs/use-cases/README_ZH.md#什么时候该停止搜索) | 离线回放十次实验，检查早停会漏掉几次有效改进。 |
+| [判断训练代码改完后要不要保留](docs/use-cases/README_ZH.md#训练代码改完后要不要保留) | 复算 WikiText-103 验证集结果。第一次修改使每字节比特数（BPB） 平均降低 8.80%，第二次降低 0.20%，未获采纳。 |
+| [从实验记录撰写英文论文](docs/use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿) | 在 CPU 上导出日志和证据，核查论文数字，再选择是否调用 Antigravity。 |
+
+项目以英文为主。中文导读保留原始实验、复审和论文记录的英文链接。
 
 ---
 
@@ -20,7 +29,7 @@
 - [为什么需要 ResearchLoop？](#为什么需要-researchloop)
 - [系统架构](#系统架构)
 - [Trace Viewer 可视化界面（Phase N1）](#trace-viewer-可视化界面phase-n1)
-- [项目迭代路径（Phase 1 → Phase 10）](#项目迭代路径phase-1--phase-10)
+- [项目迭代路径（Phase 1 → Phase 11）](#项目迭代路径phase-1--phase-11)
 - [适用边界、设计权衡与工程细节](#适用边界设计权衡与工程细节)
 - [快速开始](#快速开始)
 - [接入真实 Agent（ACP 与 Orca）](#接入真实-agentacp-与-orca)
@@ -96,7 +105,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 
 ---
 
-## 项目迭代路径（Phase 1 → Phase 10）
+## 项目迭代路径（Phase 1 → Phase 11）
 
 每个阶段均通过可选配置接入（不破坏前一阶段行为），配套独立 ADR 架构决策记录，并**完整公开负结果与边界条件**。
 
@@ -112,6 +121,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 | **Phase 8** | **整系统对比 (`rlbench-1`)** | 同用 Orca + Codex 在 RTX 3070 Ti（`n=5–6`）正面对比 **Orca 单兵** 与 **autoresearch** | **未超越参考：** `autoresearch` 在 AUC 上显著领先（+14.0, Holm `p=0.006`），token 仅 1/3–1/4、耗时 1/5–1/8；但独立 Reviewer 抓出了参考与 Oracle 均漏检的 `system-offload` 跨调用 CUDA 竞态（192–199/200 次出错） | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [结果](docs/phase8/RESULTS.md) |
 | **Phase 9** | **`researchloop_v2` + `rlbench-2`** | 自适应联合优先策略、`param_file` 快速通道（0 次 Engineer）、`review_in_repo`、`auto_decide_clear`。4 个高混淆 GPU 任务的历史实测均未启用强效应快速通过 | RTX 3070 Ti 实测（`n=4`，三组统一用 `Orca + Codex` 控制变量；因 Codex 周额度仅余 `9%`，未继续跑 RTX A2000 组）：全面优于单兵 `orca`（Utility **+10.55**、AUC **+33.37**、GPU-s **−64.3 s**）；GPU-s 追平 `autoresearch`（`60.7` vs `60.1`），AUC 差距缩半（`−6.73`, Holm `p=0.425` 不再显著），且保持 **0.00** 假阳性（vs `0.75/run`）。**遗留差距：** 多冷会话耗费仍高、Reviewer `concerns` 会在 `stochastic-gpu-train` 提前触发人工中断 | [实测报告](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
 | **Phase 10**（试验） | 证据与预算 | 有界早停、首轮完整测量、统计异议补测、ACP 协调会话续接 | 两个任务各跑一次对照，最终得分持平，合计耗时减少 37%，GPU 时间减少 18%。单独开启早停前探索提示后，训练得分从 77.74 提高到 83.87，多用 85 秒。各项优化按需开启。| [配置与设计](docs/ADR-0009-evidence-efficiency.md) · [实测](docs/phase10/RESULTS.md) |
+| **Phase 11**（试验） | 开放式语言模型训练 | 智能体直接修改训练代码，独立复审。用 `journal` 跟踪决策，用 `paper` 根据实验快照撰写英文初稿。 | 接受首次联合修改，第二次修改未达到采纳标准。两轮决策均无需人工裁定。 | [指南](docs/phase11/README.md) · [结果](docs/phase11/RESULTS.md) · [初稿](docs/phase11/paper/manuscript.md) |
 | **Phase N1** *(非系统)* | **Trace Viewer UI** | 纯标准库只读 Web 界面 + 离线 HTML 导出 + 地铁图 Harness 流向图 | 13 项隔离与接口测试通过；已在真实多 Harness 与 Phase 9 DB 验证 | [N1 说明](docs/roadmap/N1_trace_viewer.md) |
 
 ---
@@ -264,6 +274,8 @@ uv run python scripts/phase9_system.py oracle --suite rlbench2 --device rtx3070t
 |---|---|
 | `researchloop init` / `doctor` | 生成配置；检查 Git、SQLite、NVML/GPU、Orca 与 ACP 握手（零 token） |
 | `researchloop run` / `status` / `report` | 启动或续跑循环、查看预算与迭代状态、导出 Markdown 实验报告 |
+| `researchloop journal -c CONFIG --watch -o JOURNAL.md` | 持续更新 Markdown 日志，记录测量、复审、暂停和人工裁定 |
+| `researchloop paper -c CONFIG --prepare-only -o preview` | 将证据快照导出到新目录，不调用模型。去掉 `--prepare-only` 会向 Antigravity 发送所选记录并消耗额度。可用 `--study` 和 `--skill` 补充研究背景与写作指南。初稿需核对，不影响实验决策。 |
 | `researchloop pause` / `resume` / `stop` | 生命周期控制及人工审批恢复（`NEEDS_HUMAN`） |
 | `researchloop experiment` / `scheduler` | 独立 GPU 实验队列与崩溃恢复 |
 | `researchloop evidence traces/replay/simulate` | 查看决策轨迹、离线策略回放与合成世界仿真 |
@@ -289,13 +301,13 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # 真实 Orca
 ## 仓库结构
 
 ```text
-├── .github/workflows/      # 离线 CI（pytest、traceview、契约与冻结哈希核验）
+├── .github/workflows/      # 离线测试、契约与哈希核验、按版本标签发布
 ├── benchmarks/
 │   ├── rlbench1/           # Phase 7-8 基准任务契约、Kernel 与评估器（已冻结）
 │   └── rlbench2/           # Phase 9 高混淆真实 GPU 基准测试套件
-├── docs/                   # ADR 架构决策 (0001-0008)、兼容性矩阵、截图资源、Phase 2-9 报告
-├── examples/               # 可直接运行的 toy-cpu、torch-gpu、attn-gpu、bottleneck-gpu、hw-probe 示例
-├── scripts/                # Phase 2-9 实验驱动、契约生成与统计分析脚本
+├── docs/                   # ADR 架构决策 (0001-0009)、兼容性矩阵、截图资源、Phase 2–11 报告
+├── examples/               # 可直接运行的 toy-cpu、torch-gpu、attn-gpu、bottleneck-gpu、hw-probe 和 mini-gpt 示例
+├── scripts/                # Phase 2–11 实验驱动、契约生成与统计分析脚本
 ├── src/researchloop/       # 核心运行时、适配器 (ACP/Orca/Mock)、evidence、hwmodel、hypgraph、memory、rsi、bench
 ├── tests/                  # 运行时、调度器、端到端、基准契约与 v2 改进测试
 └── tools/traceview/        # Phase N1 独立只读 Trace Viewer UI 与测试
@@ -312,13 +324,13 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # 真实 Orca
   author       = {Duan, Yicheng},
   title        = {{ResearchLoop}: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops},
   year         = {2026},
-  version      = {0.1.0},
+  version      = {0.2.0},
   license      = {MIT},
   url          = {https://github.com/YichengDuan/research-A-loop}
 }
 ```
 
-> 纯文本格式：Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.1.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
+> 纯文本格式：Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.2.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
 
 ---
 

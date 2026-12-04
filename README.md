@@ -8,10 +8,17 @@
 [![Benchmarks: rlbench-1 & rlbench-2](https://img.shields.io/badge/benchmarks-rlbench--1%20%7C%20rlbench--2-2EA44F.svg)](benchmarks/rlbench2/README.md)
 [![Trace Viewer: Read-Only](https://img.shields.io/badge/UI-Trace%20Viewer-6E40C9.svg)](docs/roadmap/N1_trace_viewer.md)
 
-**A lightweight, recoverable, harness-agnostic runtime for autonomous research experiment loops.**
+**ResearchLoop runs resumable experiments with AI agents.** Agents propose changes, edit code and review each other’s work. The runtime manages GPUs, enforces budgets, runs a fixed evaluator and records the measurements behind each decision.
 
-> **Core philosophy:** *LLM agents propose; measurements dispose.*  
-> ResearchLoop keeps a small, deterministic trusted runtime in charge of experiment state, GPU locks, frozen evaluators, budgets, and statistical acceptance — while swapping LLM harnesses (`Antigravity`, `Codex`, `Claude Code`, `OpenCode`, `DeepSeek`, or `Stably Orca`) with a single config change.
+[**What’s new in v0.2.0**](https://github.com/YichengDuan/research-A-loop/releases/tag/v0.2.0) · [Training guide](docs/phase11/README.md) · [Paired results and patches](docs/phase11/RESULTS.md) · [Manuscript draft](docs/phase11/paper/manuscript.md)
+
+## [Use cases](docs/use-cases/README.md)
+
+| What do you want to decide? | Start here |
+|---|---|
+| [When should a search stop?](docs/use-cases/README.md#stop-a-search) | Replay ten runs offline and count the improvements an earlier stop would have missed. |
+| [Should I keep this training change?](docs/use-cases/README.md#compare-training-code) | Recompute the WikiText-103 validation results. The loop accepted an 8.80% mean reduction in bits per byte (BPB) and declined an uncertain 0.20% follow-up. |
+| [Can I verify a manuscript claim?](docs/use-cases/README.md#draft-a-paper) | Export an English journal and evidence on CPU, check the numbers and optionally draft with Antigravity. |
 
 ---
 
@@ -265,6 +272,8 @@ uv run python scripts/phase9_system.py oracle --suite rlbench2 --device rtx3070t
 |---|---|
 | `researchloop init` / `doctor` | Generate starter config; check git, SQLite, NVML/GPUs, Orca & ACP handshakes |
 | `researchloop run` / `status` / `report` | Drive run, inspect budgets/iterations, render Markdown report |
+| `researchloop journal -c CONFIG --watch -o JOURNAL.md` | Follow measurements, reviews, pauses and operator decisions in Markdown |
+| `researchloop paper -c CONFIG --prepare-only -o preview` | Export evidence to a fresh directory offline. Omit `--prepare-only` to send selected records to Antigravity and use agent quota. Optionally supply `--study` and `--skill`. Verify the draft before reuse. Writing cannot change experiment decisions. |
 | `researchloop pause` / `resume` / `stop` | Lifecycle control and `NEEDS_HUMAN` resolution |
 | `researchloop experiment` / `scheduler` | Standalone GPU queue management & crash recovery |
 | `researchloop evidence traces/replay/simulate` | Inspect decision traces, replay policies offline, run simulated studies |
@@ -290,13 +299,13 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # Real Orca w
 ## Repository Structure
 
 ```text
-├── .github/workflows/      # Offline CI workflow (pytest, traceview, contract & hash checks)
+├── .github/workflows/      # Offline tests, contract and hash checks, tagged releases
 ├── benchmarks/
 │   ├── rlbench1/           # Phase 7-8 benchmark contracts, kernels, evaluators (frozen)
 │   └── rlbench2/           # Phase 9 high-confounding GPU benchmark suite
-├── docs/                   # ADRs (0001-0008), compatibility matrix, assets, Phase 2-9 results
-├── examples/               # Runnable toy-cpu, torch-gpu, attn-gpu, bottleneck-gpu, hw-probe examples
-├── scripts/                # Phase 2-9 study drivers, contract generators & analyzers
+├── docs/                   # ADRs (0001-0009), compatibility matrix, assets, Phase 2–11 results
+├── examples/               # Runnable toy-cpu, torch-gpu, attn-gpu, bottleneck-gpu, hw-probe and mini-gpt examples
+├── scripts/                # Phase 2–11 study drivers, contract generators & analyzers
 ├── src/researchloop/       # Core runtime, adapters (ACP/Orca/Mock), evidence, hwmodel, hypgraph, memory, rsi, bench
 ├── tests/                  # Runtime, scheduler, e2e, benchmark & v2 improvement tests
 └── tools/traceview/        # Phase N1 standalone read-only Trace Viewer UI & tests
@@ -313,13 +322,13 @@ GitHub automatically exposes one-click **APA** and **BibTeX** export in the righ
   author       = {Duan, Yicheng},
   title        = {{ResearchLoop}: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops},
   year         = {2026},
-  version      = {0.1.0},
+  version      = {0.2.0},
   license      = {MIT},
   url          = {https://github.com/YichengDuan/research-A-loop}
 }
 ```
 
-> Plain text: Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.1.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
+> Plain text: Duan, Y. (2026). *ResearchLoop: A Lightweight, Recoverable, Harness-Agnostic Runtime for Autonomous Research Experiment Loops* (Version 0.2.0) [Software]. `https://github.com/YichengDuan/research-A-loop`
 
 ---
 
