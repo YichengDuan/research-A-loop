@@ -19,6 +19,7 @@
 | [判断什么时候该停止搜索](docs/use-cases/README_ZH.md#什么时候该停止搜索) | 离线回放十次实验，检查早停会漏掉几次有效改进。 |
 | [判断训练代码改完后要不要保留](docs/use-cases/README_ZH.md#训练代码改完后要不要保留) | 复算 WikiText-103 验证集结果。第一次修改使每字节比特数（BPB） 平均降低 8.80%，第二次降低 0.20%，未获采纳。 |
 | [从实验记录撰写英文论文](docs/use-cases/README_ZH.md#怎样从实验记录写出可核查的英文初稿) | 在 CPU 上导出日志和证据，核查论文数字，再选择是否调用 Antigravity。 |
+| [冷量能解释森林返青吗？](docs/use-cases/README_ZH.md#冷量能解释森林返青吗) | 用真实相机和气象记录检验物候假设，比较跨区域、跨年份的误差。 |
 
 项目以英文为主。中文导读保留原始实验、复审和论文记录的英文链接。
 
@@ -29,7 +30,7 @@
 - [为什么需要 ResearchLoop？](#为什么需要-researchloop)
 - [系统架构](#系统架构)
 - [Trace Viewer 可视化界面（Phase N1）](#trace-viewer-可视化界面phase-n1)
-- [项目迭代路径（Phase 1 → Phase 11）](#项目迭代路径phase-1--phase-11)
+- [项目迭代路径（Phase 1 → Phase 12）](#项目迭代路径phase-1--phase-12)
 - [适用边界、设计权衡与工程细节](#适用边界设计权衡与工程细节)
 - [快速开始](#快速开始)
 - [接入真实 Agent（ACP 与 Orca）](#接入真实-agentacp-与-orca)
@@ -105,7 +106,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 
 ---
 
-## 项目迭代路径（Phase 1 → Phase 11）
+## 项目迭代路径（Phase 1 → Phase 12）
 
 每个阶段均通过可选配置接入（不破坏前一阶段行为），配套独立 ADR 架构决策记录，并**完整公开负结果与边界条件**。
 
@@ -122,6 +123,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 | **Phase 9** | **`researchloop_v2` + `rlbench-2`** | 自适应联合优先策略、`param_file` 快速通道（0 次 Engineer）、`review_in_repo`、`auto_decide_clear`。4 个高混淆 GPU 任务的历史实测均未启用强效应快速通过 | RTX 3070 Ti 实测（`n=4`，三组统一用 `Orca + Codex` 控制变量；因 Codex 周额度仅余 `9%`，未继续跑 RTX A2000 组）：全面优于单兵 `orca`（Utility **+10.55**、AUC **+33.37**、GPU-s **−64.3 s**）；GPU-s 追平 `autoresearch`（`60.7` vs `60.1`），AUC 差距缩半（`−6.73`, Holm `p=0.425` 不再显著），且保持 **0.00** 假阳性（vs `0.75/run`）。**遗留差距：** 多冷会话耗费仍高、Reviewer `concerns` 会在 `stochastic-gpu-train` 提前触发人工中断 | [实测报告](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
 | **Phase 10**（试验） | 证据与预算 | 有界早停、首轮完整测量、统计异议补测、ACP 协调会话续接 | 两个任务各跑一次对照，最终得分持平，合计耗时减少 37%，GPU 时间减少 18%。单独开启早停前探索提示后，训练得分从 77.74 提高到 83.87，多用 85 秒。各项优化按需开启。| [配置与设计](docs/ADR-0009-evidence-efficiency.md) · [实测](docs/phase10/RESULTS.md) |
 | **Phase 11**（试验） | 开放式语言模型训练 | 智能体直接修改训练代码，独立复审。用 `journal` 跟踪决策，用 `paper` 根据实验快照撰写英文初稿。 | 接受首次联合修改，第二次修改未达到采纳标准。两轮决策均无需人工裁定。 | [指南](docs/phase11/README.md) · [结果](docs/phase11/RESULTS.md) · [初稿](docs/phase11/paper/manuscript.md) |
+| **Phase 12**（试验） | 植物物候 | Codex 提出假设，Claude 实现，Antigravity 复审。用 CUDA 拟合模型，锁定后再评估。 | 在同时留出区域和年份的 42 个站点年中，平均绝对误差从 11.31 天降至 6.46 天。冷量的额外贡献很小。 | [方案](docs/phase12/README.md) · [结果](docs/phase12/RESULTS.md) · [初稿](docs/phase12/paper/manuscript.md) |
 | **Phase N1** *(非系统)* | **Trace Viewer UI** | 纯标准库只读 Web 界面 + 离线 HTML 导出 + 地铁图 Harness 流向图 | 13 项隔离与接口测试通过；已在真实多 Harness 与 Phase 9 DB 验证 | [N1 说明](docs/roadmap/N1_trace_viewer.md) |
 
 ---
@@ -305,9 +307,9 @@ RL_REAL_ORCA=1 uv run pytest -m harness -s tests/test_real_orca.py # 真实 Orca
 ├── benchmarks/
 │   ├── rlbench1/           # Phase 7-8 基准任务契约、Kernel 与评估器（已冻结）
 │   └── rlbench2/           # Phase 9 高混淆真实 GPU 基准测试套件
-├── docs/                   # ADR 架构决策 (0001-0009)、兼容性矩阵、截图资源、Phase 2–11 报告
-├── examples/               # 可直接运行的 toy-cpu、torch-gpu、attn-gpu、bottleneck-gpu、hw-probe 和 mini-gpt 示例
-├── scripts/                # Phase 2–11 实验驱动、契约生成与统计分析脚本
+├── docs/                   # ADR 架构决策 (0001-0009)、兼容性矩阵、截图资源、Phase 2–12 报告
+├── examples/               # 可直接运行的 toy-cpu、torch-gpu、attn-gpu、bottleneck-gpu、hw-probe、mini-gpt 和 phenology 示例
+├── scripts/                # Phase 2–12 实验驱动、契约生成与统计分析脚本
 ├── src/researchloop/       # 核心运行时、适配器 (ACP/Orca/Mock)、evidence、hwmodel、hypgraph、memory、rsi、bench
 ├── tests/                  # 运行时、调度器、端到端、基准契约与 v2 改进测试
 └── tools/traceview/        # Phase N1 独立只读 Trace Viewer UI 与测试

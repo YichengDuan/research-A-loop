@@ -11,6 +11,7 @@ For CLI commands, install Git, Python 3.11+ and uv, then run `uv sync --frozen`.
 | [When should a search stop?](#stop-a-search) | Replay ten previous runs | Codex ACP for the CPU example |
 | [Should I keep this training change?](#compare-training-code) | Recompute two decisions from paired measurements | CUDA, PyTorch, WikiText-103, Codex ACP and Antigravity |
 | [Can I trace a draft back to its measurements?](#draft-a-paper) | Export a journal and evidence from a mock run | Antigravity for drafting, optional SCI-Skills guide |
+| [Does chilling help predict spring green-up?](#predict-spring-green-up) | Inspect held-out errors and uncertainty | Daymet, PhenoCam, CUDA, Codex ACP, Claude Code and Antigravity |
 
 ## Stop a search
 
@@ -110,3 +111,36 @@ The matched pairs average only +0.90%. The [edited English draft](../phase11/pap
 distinguishes those comparisons. Check citations, uncertainty and attribution before sharing.
 [Provenance](../phase11/paper/provenance.json) identifies the writer inputs. It does not
 certify subsequent edits or peer review.
+
+## Predict spring green-up
+
+Does adding winter chilling improve estimates of when a deciduous canopy turns green?
+The [ecology pilot](../phase12/RESULTS.md) pairs camera observations with daily weather.
+Codex proposed a hypothesis, Claude implemented it and Antigravity reviewed the evidence.
+Read the [journal](../phase12/JOURNAL.md) to see why the loop kept the first change.
+
+**Check the result offline.** Recompute site-balanced errors from the geographic cell summaries.
+A positive gain means fewer days of absolute error than heat accumulation alone.
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+cells = json.loads(Path("docs/phase12/cells.json").read_text())
+joint = [c for c in cells if c["split"] == "joint"]
+sites = sum(c["sites"] for c in joint)
+mae = {m: sum(c["sites"] * c["mae"][m] for c in joint) / sites for m in joint[0]["mae"]}
+for model, days in mae.items():
+    print(model, round(days, 2), "gain", round(mae["heat"] - days, 2))
+PY
+```
+
+In new cells and later years, the retained model reduced error from 11.31 to 6.46 days.
+Dropping chilling changed just one of 42 predictions. The retained model still predicted
+green-up 5.25 days early on average. The evidence supports using day length in this model.
+Whether warm winters delay green-up remains unresolved.
+
+**Human decision.** Choose the biological endpoint and reserve locations and years before
+search. Lock the model before scoring them. Review whether day length is acting as a proxy
+for the calendar or latitude. The [run guide](../phase12/README.md) covers inputs, CUDA
+timing, transfer scoring and the [English manuscript](../phase12/paper/manuscript.md).

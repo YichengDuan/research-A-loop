@@ -1,0 +1,25 @@
+{
+  "run_id": "phase12-20261203-211131-a22c",
+  "status": "stopped",
+  "evidence_sha256": "5f0456760e58d5b9d085312449483c6ea6bb902d4972a54ada4b9649dcdbeaa7",
+  "prompt_sha256": "415ef6b908cdd3f4cdb16ba1e029880ca4cfb6317a187d2464af2b1a99511ba0",
+  "skill": "sci-skills-manuscript-writing",
+  "skill_sha256": "2b0e5bdbf8f3f618a4db948da115c8d1fcd83b4af9c15aea890916152219abcf",
+  "writer": "agy acp",
+  "dispatched": true,
+  "writer_status": "succeeded",
+  "agent": {
+    "name": "Antigravity ACP Server",
+    "version": "1.5.14"
+  },
+  "usage": {
+    "input_tokens": 41126,
+    "output_tokens": 55861,
+    "cost_usd": null
+  },
+  "archived_evidence_sha256": "4cee195752394a9e7e3fc18fa30f6bb37f069ecc275cfe8df7dde701cc5e45ed",
+  "archive_note": "The original writer evidence and prompt hashes refer to the local inputs. The archived evidence replaces two absolute interpreter paths with $TORCH_PYTHON. The manuscript includes editorial corrections after generation. An earlier interrupted dispatch produced no draft. The successful dispatch included the joint prediction counts.",
+  "original_manuscript_sha256": "218069d9ec1b96d6ba9b30598a42c4531af96a7c7cc91b2e927e637728ae862a",
+  "editing": "Codex substantially revised the initial Antigravity draft for clarity and claim scope, added the transfer table, figure and review notes, and checked the reported effects against the archived analysis. No human author approval or peer review is recorded.",
+  "archived_manuscript_sha256": "3160c44e8b60886ec830babd4beff980ca36661193052d57753478b992ddff47"
+}

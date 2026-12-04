@@ -924,6 +924,12 @@
       "seed": 12000,
       "mae_days_cuda": 10.650793075561523,
       "speedup": 27.96154744552957
+    },
+    "joint_diagnostics": {
+      "site_years": 42,
+      "predictions_changed_removing_chilling_after_refit": 1,
+      "retained_predictions_changed_under_prior_warming": 2,
+      "interpretation": "The retained model predicts green-up 5.25 days early on average in joint transfer. Include that bias, the primary contrast and the small ablation difference in the abstract."
     }
   }
 }
