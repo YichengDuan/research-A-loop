@@ -131,3 +131,24 @@ def test_locked_transfer_roundtrip_and_no_overwrite(bench, tmp_path, monkeypatch
     (lock/"model.py").write_text("changed")
     with pytest.raises(ValueError, match="selection lock"):
         final.score(tmp_path, lock, tmp_path/"another", "cpu")
+
+
+def test_archived_cell_errors_match_the_locked_study():
+    import hashlib
+    import json
+    directory = BENCH.parents[2] / "docs/phase12"
+    read = lambda name: json.loads((directory/name).read_text())
+    lock = read("lock/lock.json")
+    study = read("study.json")["analysis"]
+    assert study["fit"]["lock"] == lock
+    for key, path in {"heat": BENCH/"gdd.py", "chill": BENCH/"chill.py",
+                      "selected": directory/"lock/model.py", "first": directory/"lock/first.py"}.items():
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == lock["models"][key]
+    for split, report in study["transfer"].items():
+        cells = [c for c in read("cells.json") if c["split"] == split]
+        assert len(cells) == report["blocks"]
+        assert sum(c["sites"] for c in cells) == report["sites"]
+        assert sum(c["rows"] for c in cells) == report["rows"]
+        for name in cells[0]["mae"]:
+            mae = sum(c["sites"] * c["mae"][name] for c in cells) / report["sites"]
+            assert mae == pytest.approx(report["models"][name]["mae"]["days"])

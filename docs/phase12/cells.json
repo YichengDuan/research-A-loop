@@ -1,0 +1,646 @@
+[
+  {
+    "split": "joint",
+    "block": "17,-42",
+    "sites": 5,
+    "rows": 10,
+    "mae": {
+      "median": 15.333333333333334,
+      "heat": 20.333333333333332,
+      "chill": 20.333333333333332,
+      "selected": 9.9,
+      "light_only": 9.9,
+      "cold_only": 19.03333333333333
+    }
+  },
+  {
+    "split": "joint",
+    "block": "19,-48",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 7.666666666666667,
+      "heat": 11.666666666666666,
+      "chill": 11.0,
+      "selected": 8.333333333333334,
+      "light_only": 8.333333333333334,
+      "cold_only": 12.666666666666666
+    }
+  },
+  {
+    "split": "joint",
+    "block": "21,-37",
+    "sites": 9,
+    "rows": 22,
+    "mae": {
+      "median": 6.537037037037037,
+      "heat": 8.61111111111111,
+      "chill": 8.018518518518519,
+      "selected": 5.537037037037037,
+      "light_only": 5.537037037037037,
+      "cold_only": 7.444444444444445
+    }
+  },
+  {
+    "split": "joint",
+    "block": "21,-44",
+    "sites": 1,
+    "rows": 1,
+    "mae": {
+      "median": 6.0,
+      "heat": 4.0,
+      "chill": 5.0,
+      "selected": 9.0,
+      "light_only": 9.0,
+      "cold_only": 3.0
+    }
+  },
+  {
+    "split": "joint",
+    "block": "22,-38",
+    "sites": 1,
+    "rows": 1,
+    "mae": {
+      "median": 9.0,
+      "heat": 8.0,
+      "chill": 8.0,
+      "selected": 2.0,
+      "light_only": 3.0,
+      "cold_only": 8.0
+    }
+  },
+  {
+    "split": "joint",
+    "block": "22,-43",
+    "sites": 2,
+    "rows": 5,
+    "mae": {
+      "median": 8.5,
+      "heat": 6.0,
+      "chill": 8.916666666666666,
+      "selected": 2.0833333333333335,
+      "light_only": 2.0833333333333335,
+      "cold_only": 7.25
+    }
+  },
+  {
+    "split": "space",
+    "block": "17,-42",
+    "sites": 7,
+    "rows": 80,
+    "mae": {
+      "median": 13.621661998132586,
+      "heat": 19.878349673202614,
+      "chill": 19.401505602240896,
+      "selected": 12.628361344537815,
+      "light_only": 12.644234360410831,
+      "cold_only": 18.847082166199815
+    }
+  },
+  {
+    "split": "space",
+    "block": "19,-48",
+    "sites": 1,
+    "rows": 2,
+    "mae": {
+      "median": 11.0,
+      "heat": 10.5,
+      "chill": 10.5,
+      "selected": 4.0,
+      "light_only": 4.0,
+      "cold_only": 11.0
+    }
+  },
+  {
+    "split": "space",
+    "block": "21,-37",
+    "sites": 13,
+    "rows": 74,
+    "mae": {
+      "median": 7.62457264957265,
+      "heat": 8.301923076923076,
+      "chill": 8.586324786324786,
+      "selected": 4.276709401709402,
+      "light_only": 4.257478632478632,
+      "cold_only": 7.345726495726495
+    }
+  },
+  {
+    "split": "space",
+    "block": "21,-44",
+    "sites": 1,
+    "rows": 8,
+    "mae": {
+      "median": 13.125,
+      "heat": 3.0,
+      "chill": 2.875,
+      "selected": 10.125,
+      "light_only": 10.25,
+      "cold_only": 2.875
+    }
+  },
+  {
+    "split": "space",
+    "block": "22,-38",
+    "sites": 1,
+    "rows": 7,
+    "mae": {
+      "median": 14.857142857142858,
+      "heat": 8.857142857142858,
+      "chill": 10.285714285714286,
+      "selected": 2.2857142857142856,
+      "light_only": 2.142857142857143,
+      "cold_only": 10.571428571428571
+    }
+  },
+  {
+    "split": "space",
+    "block": "22,-43",
+    "sites": 2,
+    "rows": 23,
+    "mae": {
+      "median": 12.901515151515152,
+      "heat": 12.704545454545453,
+      "chill": 12.484848484848484,
+      "selected": 2.640151515151515,
+      "light_only": 2.6363636363636367,
+      "cold_only": 12.268939393939394
+    }
+  },
+  {
+    "split": "time",
+    "block": "17,-38",
+    "sites": 1,
+    "rows": 1,
+    "mae": {
+      "median": 31.0,
+      "heat": 12.0,
+      "chill": 10.0,
+      "selected": 0.0,
+      "light_only": 0.0,
+      "cold_only": 10.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "17,-40",
+    "sites": 1,
+    "rows": 2,
+    "mae": {
+      "median": 42.0,
+      "heat": 22.5,
+      "chill": 17.5,
+      "selected": 11.5,
+      "light_only": 11.5,
+      "cold_only": 15.5
+    }
+  },
+  {
+    "split": "time",
+    "block": "17,-43",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 30.0,
+      "heat": 22.0,
+      "chill": 20.333333333333332,
+      "selected": 2.3333333333333335,
+      "light_only": 2.0,
+      "cold_only": 20.333333333333332
+    }
+  },
+  {
+    "split": "time",
+    "block": "18,-40",
+    "sites": 4,
+    "rows": 8,
+    "mae": {
+      "median": 27.25,
+      "heat": 9.166666666666666,
+      "chill": 8.333333333333334,
+      "selected": 3.3333333333333335,
+      "light_only": 3.4583333333333335,
+      "cold_only": 7.083333333333333
+    }
+  },
+  {
+    "split": "time",
+    "block": "18,-41",
+    "sites": 2,
+    "rows": 5,
+    "mae": {
+      "median": 8.0,
+      "heat": 9.166666666666666,
+      "chill": 9.583333333333334,
+      "selected": 12.666666666666666,
+      "light_only": 12.666666666666666,
+      "cold_only": 10.333333333333334
+    }
+  },
+  {
+    "split": "time",
+    "block": "18,-42",
+    "sites": 2,
+    "rows": 4,
+    "mae": {
+      "median": 17.0,
+      "heat": 14.5,
+      "chill": 14.0,
+      "selected": 4.0,
+      "light_only": 4.0,
+      "cold_only": 14.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "18,-44",
+    "sites": 3,
+    "rows": 7,
+    "mae": {
+      "median": 23.88888888888889,
+      "heat": 28.333333333333332,
+      "chill": 24.444444444444446,
+      "selected": 3.7777777777777777,
+      "light_only": 3.7777777777777777,
+      "cold_only": 26.11111111111111
+    }
+  },
+  {
+    "split": "time",
+    "block": "18,-47",
+    "sites": 2,
+    "rows": 4,
+    "mae": {
+      "median": 11.333333333333334,
+      "heat": 19.5,
+      "chill": 19.666666666666664,
+      "selected": 10.833333333333334,
+      "light_only": 11.0,
+      "cold_only": 19.166666666666668
+    }
+  },
+  {
+    "split": "time",
+    "block": "19,-38",
+    "sites": 1,
+    "rows": 2,
+    "mae": {
+      "median": 19.0,
+      "heat": 8.5,
+      "chill": 8.0,
+      "selected": 2.5,
+      "light_only": 2.5,
+      "cold_only": 9.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "19,-39",
+    "sites": 2,
+    "rows": 6,
+    "mae": {
+      "median": 26.5,
+      "heat": 3.333333333333333,
+      "chill": 2.6666666666666665,
+      "selected": 5.666666666666667,
+      "light_only": 5.666666666666667,
+      "cold_only": 2.333333333333333
+    }
+  },
+  {
+    "split": "time",
+    "block": "19,-40",
+    "sites": 4,
+    "rows": 11,
+    "mae": {
+      "median": 16.625,
+      "heat": 7.583333333333333,
+      "chill": 7.166666666666667,
+      "selected": 9.541666666666666,
+      "light_only": 9.541666666666666,
+      "cold_only": 8.333333333333334
+    }
+  },
+  {
+    "split": "time",
+    "block": "19,-44",
+    "sites": 2,
+    "rows": 6,
+    "mae": {
+      "median": 23.666666666666664,
+      "heat": 4.666666666666666,
+      "chill": 5.333333333333334,
+      "selected": 8.333333333333334,
+      "light_only": 8.333333333333334,
+      "cold_only": 4.666666666666666
+    }
+  },
+  {
+    "split": "time",
+    "block": "19,-47",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 11.333333333333334,
+      "heat": 14.666666666666666,
+      "chill": 14.0,
+      "selected": 8.0,
+      "light_only": 8.333333333333334,
+      "cold_only": 14.333333333333334
+    }
+  },
+  {
+    "split": "time",
+    "block": "20,-36",
+    "sites": 2,
+    "rows": 5,
+    "mae": {
+      "median": 5.166666666666667,
+      "heat": 8.333333333333332,
+      "chill": 6.083333333333333,
+      "selected": 9.416666666666666,
+      "light_only": 9.416666666666666,
+      "cold_only": 6.75
+    }
+  },
+  {
+    "split": "time",
+    "block": "20,-37",
+    "sites": 2,
+    "rows": 6,
+    "mae": {
+      "median": 12.166666666666668,
+      "heat": 5.166666666666666,
+      "chill": 7.5,
+      "selected": 4.166666666666667,
+      "light_only": 4.166666666666667,
+      "cold_only": 5.5
+    }
+  },
+  {
+    "split": "time",
+    "block": "20,-38",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 6.333333333333333,
+      "heat": 7.333333333333333,
+      "chill": 7.0,
+      "selected": 5.333333333333333,
+      "light_only": 5.666666666666667,
+      "cold_only": 6.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "20,-39",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 9.333333333333334,
+      "heat": 2.6666666666666665,
+      "chill": 3.3333333333333335,
+      "selected": 5.666666666666667,
+      "light_only": 5.666666666666667,
+      "cold_only": 1.6666666666666667
+    }
+  },
+  {
+    "split": "time",
+    "block": "20,-49",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 1.6666666666666667,
+      "heat": 8.666666666666666,
+      "chill": 3.6666666666666665,
+      "selected": 7.666666666666667,
+      "light_only": 7.666666666666667,
+      "cold_only": 9.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-36",
+    "sites": 7,
+    "rows": 21,
+    "mae": {
+      "median": 5.190476190476191,
+      "heat": 10.428571428571429,
+      "chill": 9.523809523809524,
+      "selected": 5.571428571428571,
+      "light_only": 5.619047619047619,
+      "cold_only": 8.714285714285714
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-38",
+    "sites": 2,
+    "rows": 4,
+    "mae": {
+      "median": 11.5,
+      "heat": 10.166666666666668,
+      "chill": 10.666666666666668,
+      "selected": 3.833333333333333,
+      "light_only": 3.833333333333333,
+      "cold_only": 9.833333333333332
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-41",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 6.0,
+      "heat": 4.333333333333333,
+      "chill": 5.333333333333333,
+      "selected": 7.666666666666667,
+      "light_only": 7.666666666666667,
+      "cold_only": 6.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-43",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 15.333333333333334,
+      "heat": 18.0,
+      "chill": 17.333333333333332,
+      "selected": 13.333333333333334,
+      "light_only": 13.333333333333334,
+      "cold_only": 11.666666666666666
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-45",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 5.666666666666667,
+      "heat": 3.6666666666666665,
+      "chill": 4.333333333333333,
+      "selected": 3.0,
+      "light_only": 3.0,
+      "cold_only": 3.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "21,-49",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 3.3333333333333335,
+      "heat": 7.0,
+      "chill": 9.0,
+      "selected": 3.0,
+      "light_only": 2.3333333333333335,
+      "cold_only": 8.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-35",
+    "sites": 2,
+    "rows": 2,
+    "mae": {
+      "median": 11.5,
+      "heat": 6.5,
+      "chill": 5.5,
+      "selected": 10.0,
+      "light_only": 10.0,
+      "cold_only": 5.5
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-36",
+    "sites": 4,
+    "rows": 11,
+    "mae": {
+      "median": 7.5,
+      "heat": 11.625,
+      "chill": 14.041666666666668,
+      "selected": 1.7916666666666667,
+      "light_only": 1.9583333333333335,
+      "cold_only": 10.75
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-37",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 2.6666666666666665,
+      "heat": 16.0,
+      "chill": 17.0,
+      "selected": 7.0,
+      "light_only": 7.0,
+      "cold_only": 16.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-39",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 2.6666666666666665,
+      "heat": 10.333333333333334,
+      "chill": 10.666666666666666,
+      "selected": 3.3333333333333335,
+      "light_only": 3.6666666666666665,
+      "cold_only": 10.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-45",
+    "sites": 2,
+    "rows": 6,
+    "mae": {
+      "median": 6.333333333333334,
+      "heat": 5.666666666666666,
+      "chill": 11.5,
+      "selected": 4.833333333333334,
+      "light_only": 4.333333333333333,
+      "cold_only": 10.333333333333332
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-46",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 7.333333333333333,
+      "heat": 7.333333333333333,
+      "chill": 14.0,
+      "selected": 6.0,
+      "light_only": 5.333333333333333,
+      "cold_only": 14.0
+    }
+  },
+  {
+    "split": "time",
+    "block": "22,-47",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 5.0,
+      "heat": 11.0,
+      "chill": 12.0,
+      "selected": 6.666666666666667,
+      "light_only": 6.333333333333333,
+      "cold_only": 12.333333333333334
+    }
+  },
+  {
+    "split": "time",
+    "block": "23,-36",
+    "sites": 1,
+    "rows": 3,
+    "mae": {
+      "median": 6.666666666666667,
+      "heat": 20.666666666666668,
+      "chill": 23.0,
+      "selected": 8.0,
+      "light_only": 8.0,
+      "cold_only": 20.666666666666668
+    }
+  },
+  {
+    "split": "time",
+    "block": "23,-45",
+    "sites": 2,
+    "rows": 6,
+    "mae": {
+      "median": 9.166666666666666,
+      "heat": 7.333333333333333,
+      "chill": 12.666666666666668,
+      "selected": 5.5,
+      "light_only": 5.0,
+      "cold_only": 13.333333333333332
+    }
+  },
+  {
+    "split": "time",
+    "block": "23,-46",
+    "sites": 1,
+    "rows": 1,
+    "mae": {
+      "median": 15.0,
+      "heat": 3.0,
+      "chill": 13.0,
+      "selected": 0.0,
+      "light_only": 1.0,
+      "cold_only": 5.0
+    }
+  }
+]

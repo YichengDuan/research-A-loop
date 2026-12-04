@@ -1,5 +1,7 @@
 # Phase 12 · Can winter weather improve estimates of spring green-up?
 
+[Results and figure](RESULTS.md) · [Run journal](JOURNAL.md) · [English draft](paper/manuscript.md) · [Data credits](CREDITS.md)
+
 This observational pilot tests whether winter information improves predictions beyond
 spring heat accumulation. It cannot identify a causal effect of warming. We use observed
 daily weather through each predicted crossing, so this exercise measures retrospective
@@ -104,3 +106,19 @@ transfer outcomes. It refuses to overwrite the output directory. To reproduce th
 archived comparison on matching processed inputs, use the archived lock directory
 instead. Run `python scripts/phase12_figure.py "$root" transfer.png` with Matplotlib and
 NumPy for the figure from this campaign, which includes the day-length ablation.
+
+
+## Drafting from a completed study
+
+The optional `analysis` object in a study JSON file supplies results obtained outside the
+search database. It appears as a separate `ANALYSIS` source in the paper evidence.
+Use the archived [study file](study.json) only with this exact run. For a new campaign,
+supply its own methods, references and verified transfer results. Inspect the preview
+for private text before asking Antigravity to write. A live export takes a fresh snapshot
+and uses ACP quota. See the [writing setup](../phase11/README.md#draft-from-recorded-evidence)
+for the optional SCI-Skills guide.
+
+```bash
+uv run researchloop paper -c "$cfg" --study "$root/study.json" --prepare-only -o "$root/preview"
+uv run researchloop paper -c "$cfg" --study "$root/study.json" -o "$root/paper"
+```

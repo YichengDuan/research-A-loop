@@ -25,8 +25,9 @@ def draw(root, out):
                                        ([r for r in test if r["split"] != "time"], "Reserved cells", orange, "^")]:
         points = sorted({(r["lon"], r["lat"]) for r in rows})
         geo.scatter(*zip(*points), color=color, marker=marker, s=32, alpha=.8, label=label)
-    geo.set(xlabel="Longitude (°E)", ylabel="Latitude (°N)", xlim=(-101,-64), ylim=(34,51))
+    geo.set(xlabel="Longitude (°W)", ylabel="Latitude (°N)", xlim=(-101,-64), ylim=(34,51))
     geo.legend(frameon=False, loc="upper left")
+    geo.xaxis.set_major_formatter(lambda v, _: f"{abs(v):g}")
     scatter.set_title("B   New cells in 2021–2023", loc="left")
     for name, label, color, marker in [("heat","Heat",ink,"o"),("selected","Retained model",teal,"^")]:
         scatter.scatter([r["day"] for r in joint], [r["pred"][name] for r in joint],
@@ -40,7 +41,7 @@ def draw(root, out):
     gains.axvline(0, color="#7e909b", lw=1)
     keys = ["space","time","joint"]
     for j,(name,label,color,mark) in enumerate([("chill","Fixed chill model",orange,"s"),
-                                                 ("light_only","Day length alone",ink,"o"),
+                                                 ("light_only","Heat + day length",ink,"o"),
                                                  ("selected","Retained model",teal,"^")]):
         for i,k in enumerate(keys):
             result = stats[k]["models"][name]["gain_over_heat"]

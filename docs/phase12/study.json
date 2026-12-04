@@ -1,0 +1,929 @@
+{
+  "methods": "# Phase 12 · Can winter weather improve estimates of spring green-up?\n\nThis observational pilot tests whether winter information improves predictions beyond\nspring heat accumulation. It cannot identify a causal effect of warming. We use observed\ndaily weather through each predicted crossing, so this exercise measures retrospective\nreconstruction accuracy. Operational forecasting would need weather forecasts.\n\n## Protocol fixed before agent search\n\n* **Observations.** Use the [public PhenoCam roster](https://phenocam.nau.edu/api/roilists/)\n  and provisional one-day transition files, restricted to 2000–2023. These files change.\n  The [v3 data paper](https://essd.copernicus.org/articles/17/6531/2025/) describes the\n  network. The login-gated versioned download and the public snapshot can differ.\n  Select DB regions starting before 2021 with transition links, 35–50° N and 65–100° W.\n  Exclude Harvard, inspected during format discovery. DB describes the camera region.\n  Some sites are urban. Do not infer species-level budburst.\n* **Target.** Use the rising 25% transition of daily mean green chromatic coordinate.\n  Require a date in days 1–181 inside its reported bounds with width at most 21 days.\n  Keep one qualifying event per region-year, dropping ambiguous multiples. Take the\n  median across available regions at each site-year. This favors clear seasonal signals.\n* **Weather.** At the site pixel use [Daymet V4](https://doi.org/10.3334/ORNLDAAC/2129)\n  daily mean of minimum and maximum temperature, precipitation and day length.\n  Require complete prior days 275–365 and current days 1–181. Daymet omits December 31\n  in leap years. All days are indexed by calendar day of year.\n* **Partition.** Hash two-degree latitude/longitude cells with a fixed salt. Reserve\n  one residue out of five for geographic transfer. Independently reserve 2021–2023.\n  Development uses 502 site-years. The three disjoint tests cover reserved cells through\n  2020 (194), later years in development cells (160), and both shifts (42). Adjacent\n  cells can share weather. Temporal transfer need not imply a previously observed site.\n  Store tests separately. Enforce the embargo by protocol and input selection, without\n  claiming process isolation. Never use test scores to select or revise this campaign.\n* **Selection.** Fit on years through 2017 outside each validation fold. Predict 2018–2020\n  inside that fold. Pool predictions across five folds, average absolute error within\n  each site, then average sites equally. The runner tries 4,096 scrambled Sobol vectors\n  per fit and picks the first minimum. A missing crossing predicts day 182. Two hypotheses\n  may change only the daily response model. Require at least two paired search seeds,\n  a 2% mean improvement, the runtime statistical gate and independent review for promotion.\n  Seed variation measures numerical search stability. It does not give biological replication.\n* **Final comparison.** Lock the retained source before reading test outcomes. Refit each\n  model on all development rows at seed 12000 with the same search budget. Primary contrast\n  is fixed chill versus heat alone on joint transfer. Report the selected model separately.\n  The chill model increases required heat as the fraction of prior days between 0 and 7.2 °C\n  falls. This autumn to early winter window is a limited proxy for dormancy. Include the\n  development median date as a simple reference. Report site-balanced MAE, signed bias\n  and paired differences with descriptive 95% percentile intervals from 2,000 resamples\n  of whole geographic cells (seed 12012). Only six cells contribute to joint transfer.\n  As a sensitivity check add 2 °C to prior-window temperatures with spring weather held\n  fixed. Report modeled date shifts separately from observed errors.\n* **Compute.** Compare identical heat-model searches on two CPU threads and one GPU.\n  Exclude one warm-up per device, alternate order and compare median elapsed time across\n  three runs. Check paired predictions. Timings exclude file reading and agent calls.\n\n\nCodex proposed both hypotheses, Claude Code implemented them, and separate Antigravity reviews informed runtime decisions. Study readers are ecologists. The biological endpoint is canopy green-up. Search measurements are development MAEs in days, lower is better. Pairs vary the scrambled parameter search, not the observations. Use the recorded search decisions, independent held-out results and the limitations below.\nThe fixed heat model starts January 1 and sums positive daily degrees above a fitted base (-5 to 10 C) to a target (10 to 1000 degree-days). The fixed chill comparison increases this target by a factor 1 + k(1-f), with k between zero and two and f the fraction of preceding days 275–365 at 0 to 7.2 C. The first autonomous revision weights heat by both cumulative triangular chilling fulfillment through yesterday (peak 5 C, zero outside -5 to 15 C) and a day-length ramp from 10 to 14 hours. It accumulates chilling into spring. Each gate has a fitted suppression strength. Day length also encodes calendar and latitude. The second revision removes chilling from the first.\nANALYSIS contains held-out results and timing. The primary contrast is the fixed chill model versus heat on joint transfer. The comparison was specified before autonomous search. After seeing the first development results and before opening test outcomes we added exploratory refits disabling each gate separately. The light_only model retains heat and day length. cold_only retains heat and triangular chilling. These diagnostics have no role in selection. The second autonomous revision is equivalent to light_only. first and selected refer to their recorded source hashes and can coincide. Count identical models only once. Median predicts the pooled development median date. Error gains are comparator MAE minus model MAE in days. Positive means smaller error. Positive bias means late predictions. Intervals resample geographic cells with replacement, retain all observations in each sampled cell and recompute equal-site means. They are descriptive, conditional on one fitted parameter search, and particularly unstable with six cells. Time means 2021–2023 in development cells. Space means held-out cells through 2020. Joint combines both shifts. Prior warming shifts compare model predictions under +2 C on the prior 91 days only to unperturbed predictions. Positive means later. These modeled shifts cannot establish a causal effect or represent all of winter. The earlier and later calendar periods share regional weather. Some cameras may be near other sites. Public provisional transitions can be revised. No species-level inference or peer review. Distinguish aggregate loop GPU seconds from the isolated timing comparison.\n",
+  "references": [
+    "Fu YH et al. (2015). Declining global warming effects on the phenology of spring leaf unfolding. Nature 526, 104–107. [DOI](https://doi.org/10.1038/nature15402).",
+    "Young AM et al. (2025). Tracking vegetation phenology across diverse biomes using Version 3.0 of the PhenoCam Dataset. Earth System Science Data 17, 6531–6556. [DOI](https://doi.org/10.5194/essd-17-6531-2025). Network and methods background.",
+    "PhenoCam Network. [Public regions and provisional transition files](https://phenocam.nau.edu/api/roilists/). Snapshot retrieved 3 December 2026. Site URLs and file hashes are recorded in the study manifest.",
+    "Thornton MM et al. (2022). Daymet daily surface weather data for North America, Version 4 R1. ORNL DAAC. [DOI](https://doi.org/10.3334/ORNLDAAC/2129). [Single-pixel service](https://daymet.ornl.gov/single-pixel-tool-guide)."
+  ],
+  "analysis": {
+    "transfer": {
+      "joint": {
+        "rows": 42,
+        "sites": 19,
+        "blocks": 6,
+        "models": {
+          "median": {
+            "mae": {
+              "days": 9.219298245614036,
+              "interval95": [
+                6.638888888888889,
+                13.877192982456142
+              ]
+            },
+            "bias": {
+              "days": -0.4473684210526312,
+              "interval95": [
+                -6.291927083333333,
+                8.444444444444445
+              ]
+            },
+            "gain_over_heat": {
+              "days": 2.087719298245614,
+              "interval95": [
+                -1.1442857142857141,
+                3.9285714285714284
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -2.7017543859649122,
+              "interval95": [
+                -5.347222222222222,
+                -0.5476190476190476
+              ]
+            },
+            "no_crossing": 0
+          },
+          "heat": {
+            "mae": {
+              "days": 11.307017543859649,
+              "interval95": [
+                6.761904761904761,
+                17.595238095238095
+              ]
+            },
+            "bias": {
+              "days": 0.008771929824560905,
+              "interval95": [
+                -13.835119047619049,
+                8.107589285714283
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.7894736842105265,
+              "interval95": [
+                -8.787037037037038,
+                -1.3888888888888893
+              ]
+            },
+            "no_crossing": 0
+          },
+          "chill": {
+            "mae": {
+              "days": 11.350877192982455,
+              "interval95": [
+                7.708333333333332,
+                17.833333333333332
+              ]
+            },
+            "bias": {
+              "days": -1.0350877192982457,
+              "interval95": [
+                -16.309523809523807,
+                7.625
+              ]
+            },
+            "gain_over_heat": {
+              "days": -0.04385964912280705,
+              "interval95": [
+                -1.5,
+                0.5
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.8333333333333334,
+              "interval95": [
+                -0.09090909090909091,
+                2.3596491228070176
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.833333333333333,
+              "interval95": [
+                -8.898148148148147,
+                -1.611111111111111
+              ]
+            },
+            "no_crossing": 0
+          },
+          "selected": {
+            "mae": {
+              "days": 6.464912280701754,
+              "interval95": [
+                3.9285714285714293,
+                9.048809523809517
+              ]
+            },
+            "bias": {
+              "days": -5.254385964912281,
+              "interval95": [
+                -8.761904761904761,
+                -1.9982142857142955
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.842105263157895,
+              "interval95": [
+                1.541666666666667,
+                8.935185185185185
+              ]
+            },
+            "prior_warming_shift": {
+              "days": -0.03508771929824562,
+              "interval95": [
+                -0.2727272727272727,
+                0.06666666666666667
+              ]
+            },
+            "gain_over_light": {
+              "days": 0.05263157894736842,
+              "interval95": [
+                0.0,
+                0.3
+              ]
+            },
+            "no_crossing": 0
+          },
+          "first": {
+            "mae": {
+              "days": 6.464912280701754,
+              "interval95": [
+                3.9285714285714293,
+                9.048809523809517
+              ]
+            },
+            "bias": {
+              "days": -5.254385964912281,
+              "interval95": [
+                -8.761904761904761,
+                -1.9982142857142955
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.842105263157895,
+              "interval95": [
+                1.541666666666667,
+                8.935185185185185
+              ]
+            },
+            "prior_warming_shift": {
+              "days": -0.03508771929824562,
+              "interval95": [
+                -0.2727272727272727,
+                0.06666666666666667
+              ]
+            },
+            "gain_over_light": {
+              "days": 0.05263157894736842,
+              "interval95": [
+                0.0,
+                0.3
+              ]
+            },
+            "no_crossing": 0
+          },
+          "light_only": {
+            "mae": {
+              "days": 6.517543859649122,
+              "interval95": [
+                4.239670138888889,
+                9.11987577639751
+              ]
+            },
+            "bias": {
+              "days": -5.30701754385965,
+              "interval95": [
+                -8.833333333333332,
+                -2.196078431372549
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.7894736842105265,
+              "interval95": [
+                1.3888888888888893,
+                8.787037037037038
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "no_crossing": 0
+          },
+          "cold_only": {
+            "mae": {
+              "days": 10.543859649122806,
+              "interval95": [
+                6.863636363636363,
+                16.644846491228037
+              ]
+            },
+            "bias": {
+              "days": -0.8070175438596489,
+              "interval95": [
+                -14.771929824561404,
+                7.282608695652174
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.7631578947368421,
+              "interval95": [
+                -0.75,
+                1.161764705882353
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.25438596491228066,
+              "interval95": [
+                -0.7093750000000001,
+                1.1428571428571428
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.026315789473684,
+              "interval95": [
+                -7.833333333333333,
+                -0.9578598484848507
+              ]
+            },
+            "no_crossing": 0
+          }
+        }
+      },
+      "space": {
+        "rows": 194,
+        "sites": 25,
+        "blocks": 6,
+        "models": {
+          "median": {
+            "mae": {
+              "days": 10.370250063661828,
+              "interval95": [
+                8.181008953168044,
+                13.682438920012448
+              ]
+            },
+            "bias": {
+              "days": -3.190903064256006,
+              "interval95": [
+                -9.927798392084108,
+                5.141533094719368
+              ]
+            },
+            "gain_over_heat": {
+              "days": 1.4233371954842542,
+              "interval95": [
+                -4.171049783549783,
+                4.759860071301246
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -3.74935217723453,
+              "interval95": [
+                -9.346861471861473,
+                -2.034564659197012
+              ]
+            },
+            "no_crossing": 0
+          },
+          "heat": {
+            "mae": {
+              "days": 11.793587259146085,
+              "interval95": [
+                7.896626984126984,
+                18.256651202147527
+              ]
+            },
+            "bias": {
+              "days": -0.15828855784738224,
+              "interval95": [
+                -15.710928175089483,
+                8.612682094015291
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -5.172689372718785,
+              "interval95": [
+                -7.91715042077437,
+                -3.003994708994709
+              ]
+            },
+            "no_crossing": 0
+          },
+          "chill": {
+            "mae": {
+              "days": 11.84252690773279,
+              "interval95": [
+                8.078981481481481,
+                17.953251925770306
+              ]
+            },
+            "bias": {
+              "days": 0.12874259400729982,
+              "interval95": [
+                -15.44405020491151,
+                8.883903974813066
+              ]
+            },
+            "gain_over_heat": {
+              "days": -0.048939648586707435,
+              "interval95": [
+                -0.4136904761904762,
+                0.3839802436125966
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.4877826585179526,
+              "interval95": [
+                -0.051887383652734535,
+                1.4264155000636618
+              ]
+            },
+            "gain_over_light": {
+              "days": -5.221629021305492,
+              "interval95": [
+                -7.8824676368481255,
+                -3.1761562998405104
+              ]
+            },
+            "no_crossing": 0
+          },
+          "selected": {
+            "mae": {
+              "days": 6.62747075800017,
+              "interval95": [
+                3.6193020768913624,
+                11.391503267973857
+              ]
+            },
+            "bias": {
+              "days": -4.812030642560054,
+              "interval95": [
+                -9.923249299719888,
+                -1.0467397186147185
+              ]
+            },
+            "gain_over_heat": {
+              "days": 5.166116501145914,
+              "interval95": [
+                2.995066137566138,
+                7.903596514363321
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.020444444444444442,
+              "interval95": [
+                0.0,
+                0.06133333333333333
+              ]
+            },
+            "gain_over_light": {
+              "days": -0.006572871572871572,
+              "interval95": [
+                -0.03468614718614719,
+                0.028604497354497355
+              ]
+            },
+            "no_crossing": 0
+          },
+          "first": {
+            "mae": {
+              "days": 6.62747075800017,
+              "interval95": [
+                3.6193020768913624,
+                11.391503267973857
+              ]
+            },
+            "bias": {
+              "days": -4.812030642560054,
+              "interval95": [
+                -9.923249299719888,
+                -1.0467397186147185
+              ]
+            },
+            "gain_over_heat": {
+              "days": 5.166116501145914,
+              "interval95": [
+                2.995066137566138,
+                7.903596514363321
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.020444444444444442,
+              "interval95": [
+                0.0,
+                0.06133333333333333
+              ]
+            },
+            "gain_over_light": {
+              "days": -0.006572871572871572,
+              "interval95": [
+                -0.03468614718614719,
+                0.028604497354497355
+              ]
+            },
+            "no_crossing": 0
+          },
+          "light_only": {
+            "mae": {
+              "days": 6.620897886427298,
+              "interval95": [
+                3.5929103964818245,
+                11.408943160597572
+              ]
+            },
+            "bias": {
+              "days": -4.844159069688482,
+              "interval95": [
+                -9.957420375557628,
+                -1.1416396103896105
+              ]
+            },
+            "gain_over_heat": {
+              "days": 5.172689372718785,
+              "interval95": [
+                3.003994708994709,
+                7.91715042077437
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "no_crossing": 0
+          },
+          "cold_only": {
+            "mae": {
+              "days": 11.05633307868602,
+              "interval95": [
+                7.2770105820105835,
+                17.491940943043883
+              ]
+            },
+            "bias": {
+              "days": -0.5141309736015617,
+              "interval95": [
+                -15.155327985739751,
+                8.023151154401155
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.7372541804600626,
+              "interval95": [
+                -0.49033704390847255,
+                0.9416394335511982
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.14342657669128264,
+              "interval95": [
+                -0.2857969576719577,
+                0.8885489612511672
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.435435192258722,
+              "interval95": [
+                -7.681857439945676,
+                -2.330914407230197
+              ]
+            },
+            "no_crossing": 0
+          }
+        }
+      },
+      "time": {
+        "rows": 160,
+        "sites": 62,
+        "blocks": 34,
+        "models": {
+          "median": {
+            "mae": {
+              "days": 13.201612903225808,
+              "interval95": [
+                9.93061447811448,
+                16.798935231854834
+              ]
+            },
+            "bias": {
+              "days": 6.6639784946236595,
+              "interval95": [
+                1.3480226608187134,
+                12.162330246913573
+              ]
+            },
+            "gain_over_heat": {
+              "days": -2.559139784946236,
+              "interval95": [
+                -6.423760593220337,
+                0.9183911145351814
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -7.260752688172045,
+              "interval95": [
+                -11.080131464580619,
+                -3.6853790412486096
+              ]
+            },
+            "no_crossing": 0
+          },
+          "heat": {
+            "mae": {
+              "days": 10.64247311827957,
+              "interval95": [
+                8.636445308882097,
+                12.937891628145868
+              ]
+            },
+            "bias": {
+              "days": 0.14784946236559168,
+              "interval95": [
+                -4.755092894393741,
+                4.532721938106476
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.701612903225807,
+              "interval95": [
+                -7.245856672562893,
+                -2.2271726321991516
+              ]
+            },
+            "no_crossing": 0
+          },
+          "chill": {
+            "mae": {
+              "days": 10.93548387096774,
+              "interval95": [
+                9.084866352201258,
+                12.917234848484846
+              ]
+            },
+            "bias": {
+              "days": 1.424731182795699,
+              "interval95": [
+                -3.231290849673203,
+                5.6649241727941115
+              ]
+            },
+            "gain_over_heat": {
+              "days": -0.29301075268817206,
+              "interval95": [
+                -1.2737169471153849,
+                0.5328118077093486
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.3037634408602152,
+              "interval95": [
+                -0.056604516806722766,
+                0.6723213400733471
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.994623655913978,
+              "interval95": [
+                -7.413481770833334,
+                -2.5123863636363652
+              ]
+            },
+            "no_crossing": 0
+          },
+          "selected": {
+            "mae": {
+              "days": 5.943548387096775,
+              "interval95": [
+                4.839117110067815,
+                7.183638518966907
+              ]
+            },
+            "bias": {
+              "days": -0.4166666666666667,
+              "interval95": [
+                -2.489013541174619,
+                1.5571831088992942
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.698924731182795,
+              "interval95": [
+                2.166532258064516,
+                7.246558481179009
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.016129032258064516,
+              "interval95": [
+                -0.0196078431372549,
+                0.05849603848330495
+              ]
+            },
+            "gain_over_light": {
+              "days": -0.0026881720430107577,
+              "interval95": [
+                -0.08773720014321518,
+                0.06624999999999995
+              ]
+            },
+            "no_crossing": 0
+          },
+          "first": {
+            "mae": {
+              "days": 5.943548387096775,
+              "interval95": [
+                4.839117110067815,
+                7.183638518966907
+              ]
+            },
+            "bias": {
+              "days": -0.4166666666666667,
+              "interval95": [
+                -2.489013541174619,
+                1.5571831088992942
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.698924731182795,
+              "interval95": [
+                2.166532258064516,
+                7.246558481179009
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.016129032258064516,
+              "interval95": [
+                -0.0196078431372549,
+                0.05849603848330495
+              ]
+            },
+            "gain_over_light": {
+              "days": -0.0026881720430107577,
+              "interval95": [
+                -0.08773720014321518,
+                0.06624999999999995
+              ]
+            },
+            "no_crossing": 0
+          },
+          "light_only": {
+            "mae": {
+              "days": 5.940860215053763,
+              "interval95": [
+                4.845620370370371,
+                7.166949152542373
+              ]
+            },
+            "bias": {
+              "days": -0.5430107526881718,
+              "interval95": [
+                -2.5891067351598176,
+                1.396800794833578
+              ]
+            },
+            "gain_over_heat": {
+              "days": 4.701612903225807,
+              "interval95": [
+                2.227172632199146,
+                7.245856672562891
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gain_over_light": {
+              "days": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "no_crossing": 0
+          },
+          "cold_only": {
+            "mae": {
+              "days": 10.32258064516129,
+              "interval95": [
+                8.517048453996981,
+                12.515333624708624
+              ]
+            },
+            "bias": {
+              "days": 0.3709677419354837,
+              "interval95": [
+                -4.139908854166668,
+                4.478876186906543
+              ]
+            },
+            "gain_over_heat": {
+              "days": 0.3198924731182796,
+              "interval95": [
+                -0.5487185846560846,
+                1.0171095142602495
+              ]
+            },
+            "prior_warming_shift": {
+              "days": 0.3306451612903227,
+              "interval95": [
+                0.006664473684210534,
+                0.6736979166666663
+              ]
+            },
+            "gain_over_light": {
+              "days": -4.381720430107526,
+              "interval95": [
+                -6.836538149350648,
+                -2.141309994146915
+              ]
+            },
+            "no_crossing": 0
+          }
+        }
+      }
+    },
+    "fit": {
+      "lock": {
+        "run_id": "phase12-20261203-211131-a22c",
+        "commits": {
+          "selected": "3fe2c2b94ba4f08b03780e215b2db4a4c4c79d76",
+          "first": "3fe2c2b94ba4f08b03780e215b2db4a4c4c79d76"
+        },
+        "data": {
+          "data/dev.json": "344409c67ccad6f6827df869d65c6feb465fabf68021178754f6d92712f33dfd",
+          "holdout/test.json": "9e5d7a787883c014c8729c0a44bcacfb6249e9026925d1eec66876c26672ddac"
+        },
+        "models": {
+          "heat": "c1ad7c89e155d61e5e4e23c8d73cbd7968d0f968a2943616ed670213c36c2921",
+          "chill": "1e35671199b42e245706ed134d10734a063e9cef70f70c00680c8992c1e79909",
+          "selected": "d63fdd0d4fff1807394494168df62c363f2c2b91d5a2d37ff8223eaa1d758876",
+          "first": "d63fdd0d4fff1807394494168df62c363f2c2b91d5a2d37ff8223eaa1d758876"
+        }
+      },
+      "seed": 12000,
+      "median": 124.0,
+      "parameters": {
+        "heat": [
+          0.9478849172592163,
+          0.0675794780254364,
+          0.23409123718738556,
+          0.21612827479839325,
+          0.9932107925415039,
+          0.6127099394798279
+        ],
+        "chill": [
+          0.8540113568305969,
+          0.05343477055430412,
+          0.6396816968917847,
+          0.09991815686225891,
+          0.0169895701110363,
+          0.8930168747901917
+        ],
+        "selected": [
+          0.3151964545249939,
+          0.28624191880226135,
+          0.46919938921928406,
+          0.1202765554189682,
+          0.8978179693222046,
+          0.5435377955436707
+        ],
+        "first": [
+          0.3151964545249939,
+          0.28624191880226135,
+          0.46919938921928406,
+          0.1202765554189682,
+          0.8978179693222046,
+          0.5435377955436707
+        ],
+        "light_only": [
+          0.3151964545249939,
+          0.28624191880226135,
+          0.46919938921928406,
+          0.1202765554189682,
+          0.8978179693222046,
+          0.5435377955436707
+        ],
+        "cold_only": [
+          0.9548256397247314,
+          0.05461425334215164,
+          0.8386948704719543,
+          0.803911030292511,
+          0.9539169669151306,
+          0.2491164654493332
+        ]
+      }
+    },
+    "timing": {
+      "seconds": {
+        "cpu": [
+          6.092255275987554,
+          6.452418114000466,
+          6.378831720008748
+        ],
+        "cuda": [
+          0.22812870898633264,
+          0.22548525899765082,
+          0.228149107992067
+        ]
+      },
+      "max_prediction_difference_days": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpu_threads": 2,
+      "gpu": "NVIDIA GeForce RTX 3070 Ti",
+      "torch": "2.8.0+cu129",
+      "seed": 12000,
+      "mae_days_cuda": 10.650793075561523,
+      "speedup": 27.96154744552957
+    }
+  }
+}
