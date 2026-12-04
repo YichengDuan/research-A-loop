@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/YichengDuan/research-A-loop"
 url: "https://github.com/YichengDuan/research-A-loop"
 license: MIT
-version: "0.1.0"
-date-released: "2026-11-28"
+version: "0.2.0"
+date-released: "2026-12-03"
 keywords:
   - autonomous-research
   - ai-agents

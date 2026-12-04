@@ -1,6 +1,6 @@
 [project]
 name = "researchloop"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lightweight, recoverable, harness-agnostic runtime for autonomous research experiment loops"
 authors = [
     { name = "Yicheng Duan", email = "yxd245@case.edu" }
