@@ -75,3 +75,59 @@ def test_paired_cell_bootstrap_uses_equal_site_weights(bench):
     gain = result["models"]["chill"]["gain_over_heat"]
     assert gain["days"] == 0 and gain["interval95"] == [-2, 2]
     assert result["models"]["chill"]["prior_warming_shift"]["days"] == 1
+
+
+def test_gate_ablation_preserves_inputs_and_other_columns(bench):
+    t = pytest.importorskip("torch")
+    final = bench("final")
+    u = t.ones(2, 6)
+    disabled = final.disable(lambda x, v: v, 3)(None, u)
+    assert t.all(u == 1)
+    assert disabled[0].tolist() == [1, 1, 1, 0, 1, 1]
+
+
+def test_search_rejects_transfer_rows(bench):
+    pytest.importorskip("torch")
+    run = bench("run")
+    with pytest.raises(ValueError, match="development"):
+        run.evaluate(None, [dict(split="joint", year=2023)], 1, "cpu")
+
+
+def test_locked_transfer_roundtrip_and_no_overwrite(bench, tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    import json
+    import shutil
+    final, prep = bench("final"), bench("prepare")
+    original_fit = final.fit
+    monkeypatch.setattr(final, "fit", lambda *a: original_fit(*a, draws=8))
+    for name in ("data", "holdout", "lock"):
+        (tmp_path/name).mkdir()
+    coords = {}
+    for lon in range(-100, -65):
+        block, spatial, fold = prep.group(42, lon)
+        coords[spatial] = (lon, block, fold)
+    def row(spatial, year):
+        lon, block, fold = coords[spatial]
+        return dict(site=str(lon), lat=42, lon=lon, block=block, fold=fold, year=year,
+                    split=prep.split(spatial, year), x=[[7., 11., 0.]]*272, day=80)
+    dev = tmp_path/"data/dev.json"
+    test = tmp_path/"holdout/test.json"
+    dev.write_text(json.dumps([row(False, 2010)]))
+    test.write_text(json.dumps([row(True, 2010), row(False, 2021), row(True, 2021)]))
+    data = {str(p.relative_to(tmp_path)): prep.digest(p) for p in (dev, test)}
+    (tmp_path/"manifest.json").write_text(json.dumps(dict(hashes=data)))
+    lock = tmp_path/"lock"
+    shutil.copyfile(BENCH/"gdd.py", lock/"model.py")
+    models = dict(heat=prep.digest(BENCH/"gdd.py"), chill=prep.digest(BENCH/"chill.py"),
+                  selected=prep.digest(lock/"model.py"))
+    (lock/"lock.json").write_text(json.dumps(dict(data=data, models=models)))
+    out = tmp_path/"transfer"
+    final.score(tmp_path, lock, out, "cpu")
+    result = json.loads((out/"summary.json").read_text())
+    assert set(result) == {"space", "time", "joint"}
+    assert result["joint"]["models"]["selected"]["gain_over_heat"]["days"] == 0
+    with pytest.raises(FileExistsError):
+        final.score(tmp_path, lock, out, "cpu")
+    (lock/"model.py").write_text("changed")
+    with pytest.raises(ValueError, match="selection lock"):
+        final.score(tmp_path, lock, tmp_path/"another", "cpu")

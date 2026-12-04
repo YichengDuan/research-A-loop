@@ -86,3 +86,21 @@ day length (zero-based indexing). Refit with the same seed and budget. Compare t
 model with day length alone using paired cell resampling. These contrasts can distinguish
 predictive contributions conditional on the fitted family and search budget. They cannot
 identify a physiological mechanism. They have no role in agent selection.
+
+## Lock and evaluate
+
+After the run stops, export its retained Git source. For this particular first revision
+only, append `--first-gates` to the lock command to reproduce the two exploratory refits.
+A new autonomous run may implement completely different parameters. Verify the source
+before importing it. Keep the lock under version control before evaluating transfer.
+
+```bash
+uv run python scripts/phase12_lock.py "$root" "$root/lock"
+CUDA_VISIBLE_DEVICES="$GPU_UUID" "$TORCH_PYTHON" -B examples/phenology/bench/final.py "$root" "$root/lock" "$root/transfer"
+```
+
+The evaluator checks the processed data and model hashes, saves fits, then reads the
+transfer outcomes. It refuses to overwrite the output directory. To reproduce the
+archived comparison on matching processed inputs, use the archived lock directory
+instead. Run `python scripts/phase12_figure.py "$root" transfer.png` with Matplotlib and
+NumPy for the figure from this campaign, which includes the day-length ablation.

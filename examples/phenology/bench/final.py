@@ -59,7 +59,7 @@ def score(root, lock, out, device):
     if "first" in expected["models"]:
         paths["first"] = lock/"first.py"
     actual = {name: digest(path) for name, path in paths.items()}
-    if actual != expected["models"] or digest(root/"manifest.json") != expected["manifest"]:
+    if actual != expected["models"] or any(hashes[k] != expected["data"][k] for k in ("data/dev.json", "holdout/test.json")):
         raise ValueError("Source or data manifest differs from the selection lock")
     dev = root/"data/dev.json"
     if digest(dev) != hashes["data/dev.json"]:
