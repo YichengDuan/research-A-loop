@@ -94,3 +94,20 @@ def test_sci_skills_loads_companions_and_exports_provisional_contract(tmp_path, 
     write_paper(*finished, directory, skill=skill)
     assert "Verify interpretation." in (directory / "audit.md").read_text()
     assert yaml.safe_load((directory / "expert-result.yaml").read_text())["task_status"] == "PROVISIONAL"
+
+
+def test_external_analysis_has_its_own_evidence_record(tmp_path, finished, monkeypatch):
+    study = tmp_path / "study.json"
+    study.write_text(json.dumps(dict(methods="Blocked comparison", analysis={"mae_days": 4.5})))
+
+    def fake(self, task, on_started):
+        assert "Blocked comparison" in task.prompt
+        reply = response()
+        reply["results"].append(dict(text="External evaluation.", sources=["ANALYSIS"]))
+        return AgentResult(status=AgentStatus.SUCCEEDED, output=reply)
+
+    monkeypatch.setattr(AcpAdapter, "run_task", fake)
+    article = write_paper(*finished, tmp_path / "paper", study=study)
+    assert 'id="source-analysis"' in article.read_text()
+    evidence = json.loads(article.with_name("evidence.json").read_text())
+    assert evidence["ANALYSIS"] == {"mae_days": 4.5}

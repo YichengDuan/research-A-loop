@@ -35,6 +35,7 @@ class Draft(BaseModel):
 class Study(BaseModel):
     model_config = ConfigDict(extra="forbid")
     methods: str
+    analysis: dict | None = None
     references: list[str] = Field(default_factory=list)
 
 
@@ -59,10 +60,12 @@ Return one JSON object matching the schema. No code fences. Each paragraph must 
 supporting record IDs in sources. Use B records for literature. The renderer appends source
 links, a complete measurement table and the supplied bibliography. Do not invent citations,
 authors, datasets, experiments, significance or numeric results. No inline reference codes.
-Write for ML researchers. Use a short descriptive title, a standalone abstract of 120–180
+Write for researchers in the field of the supplied study. Use a short descriptive title, a standalone abstract of 120–180
 words, and about 900–1400 words of main text. Prefer short sentences. Avoid semicolons,
-introductory colons and inflated claims. Round BPB to four decimals, percentages to two,
-throughput to whole bytes/s and memory to whole MiB. Keep raw precision in evidence.json.
+introductory colons and inflated claims. Use the study's units and meaningful precision.
+When ANALYSIS is present, cite it for operator-supplied analyses outside the runtime.
+Report its primary contrast, uncertainty and limits separately from search decisions.
+Distinguish observed outcomes from modeled scenarios. Never infer causation from fit alone.
 Report failures, pending human review, inconclusive comparisons and selection bias.
 Distinguish plans from execution, validation from test, baseline from paired references,
 and short measurements from full ones. Report how much evidence supports each decision.
@@ -76,7 +79,7 @@ Compare paired arms at the same horizon. Report both the candidate and reference
 the number of full pairs, the paired mean and interval when available, and the recorded
 verdict for each iteration. Keep short comparisons separate. Name the retained revision.
 Do not imply that the original baseline seed or best_metrics alone estimates a paired effect.
-The retained primary checkpoint may differ from the lowest individual score. Verify any
+The retained revision may differ from the best individual measurement. Verify any
 superlative against every measurement. Report tiny changes with enough precision to show
 their sign. Never report negative zero. Distinguish a two-sided interval from a one-sided bound.
 Use at most a few directly relevant sources per paragraph. Cite literature only for the
@@ -142,13 +145,14 @@ def render_paper(records: dict, draft: Draft) -> str:
             label = f"{row['experiment_id']} · {row['commit'] or 'no commit'}"
         elif key.startswith("I"):
             label = f"Iteration {row['iteration']} · {row['decision'] or row['state']}"
-        elif key.startswith("A"):
+        elif key.startswith("A") and key[1:].isdigit():
             label = f"{row['harness']} · {row['kind']} · {row['status']}"
         elif key.startswith("D"):
             label = f"Iteration {row['iteration']} · {row['proposed']} → {row['final']}"
         else:
             label = {"RUN": "Run status and selected revision", "PROTOCOL": "Recorded protocol",
-                     "METHODS": "Operator-supplied methods"}[key]
+                     "METHODS": "Operator-supplied methods",
+                     "ANALYSIS": "Operator-supplied analysis outside the search loop"}[key]
         lines += [f'<a id="source-{key.lower()}"></a>**{key}** {label}', ""]
     return "\n".join(lines)
 
@@ -159,6 +163,8 @@ def write_paper(db: Path, run_id: str | None, output: Path, *, skill: Path | Non
     if study:
         notes = Study.model_validate_json(study.read_text())
         records["METHODS"] = notes.methods
+        if notes.analysis is not None:
+            records["ANALYSIS"] = notes.analysis
         records.update({f"B{i}": ref for i, ref in enumerate(notes.references, 1)})
     if skill and skill.is_dir():
         skill = skill / "SKILL.md"
