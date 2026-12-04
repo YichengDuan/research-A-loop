@@ -62,6 +62,7 @@ def snapshot(db: Path, run_id: str | None = None) -> dict:
             result = json.loads(e.pop("result_json") or "{}")
             e.update(commit=spec.get("git_commit"), metrics=result.get("metrics", {}),
                      devices=[devices.get(uid, "unknown") for uid in result.get("gpu_uuids", [])],
+                     peak_vram_mb=result.get("peak_vram_mb"),
                      elapsed_s=result.get("elapsed_time"), failure=result.get("failure_reason"))
             if "seconds" in spec.get("benchmark_params", {}):
                 e["budget_seconds"] = spec["benchmark_params"]["seconds"]

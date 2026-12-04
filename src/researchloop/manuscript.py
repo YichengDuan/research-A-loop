@@ -59,11 +59,25 @@ Return one JSON object matching the schema. No code fences. Each paragraph must 
 supporting record IDs in sources. Use B records for literature. The renderer appends source
 links, a complete measurement table and the supplied bibliography. Do not invent citations,
 authors, datasets, experiments, significance or numeric results. No inline reference codes.
-Use clear prose without semicolons or introductory colons. Give exact observed values and
-units. Report failures, pending human review, inconclusive comparisons and selection bias.
+Write for ML researchers. Use a short descriptive title, a standalone abstract of 120–180
+words, and about 900–1400 words of main text. Prefer short sentences. Avoid semicolons,
+introductory colons and inflated claims. Round BPB to four decimals, percentages to two,
+throughput to whole bytes/s and memory to whole MiB. Keep raw precision in evidence.json.
+Report failures, pending human review, inconclusive comparisons and selection bias.
 Distinguish plans from execution, validation from test, baseline from paired references,
 and short measurements from full ones. Report how much evidence supports each decision.
+The recorded final decision and paired verdict govern runtime acceptance. A hypothesis is a
+proposal, not policy. Never invent acceptance requirements. Component ablations help attribute
+effects. Longer training and unseen tests assess generalization. These are separate from the
+runtime decision unless explicitly required by the recorded protocol. Do not present any of
+them or author sign-off as a condition of runtime acceptance without evidence.
 Do not call a run final while it is running or paused. Explain what further evidence is needed.
+Compare paired arms at the same horizon. Report both the candidate and reference values,
+the number of full pairs, the paired mean and interval when available, and the recorded
+verdict for each iteration. Keep short comparisons separate. Name the retained revision.
+Do not imply that the original baseline seed or best_metrics alone estimates a paired effect.
+Use at most a few directly relevant sources per paragraph. Cite literature only for the
+background or method it supports. Avoid listing all records in the abstract.
 Write paragraphs of connected prose. Include study-specific rationale and uncertainty.
 If there is only a baseline, describe feasibility and avoid comparative claims.
 Schema\n""" + encode(schema) + "\nWriting guide\n" + skill + "\nRecords\n" + encode(records)
@@ -81,6 +95,7 @@ def render_paper(records: dict, draft: Draft) -> str:
               and e["metrics"].get(objective) is not None}
     if not scored:
         raise ValueError("no successful objective measurement")
+    notes = []
     for section in Draft.model_fields:
         if section == "title":
             continue
@@ -91,8 +106,12 @@ def render_paper(records: dict, draft: Draft) -> str:
             if unknown:
                 raise ValueError(f"unknown evidence IDs {sorted(unknown)}")
             cited.update(p.sources)
-            links = " ".join(f"[{key}](#source-{key.lower()})" for key in dict.fromkeys(p.sources))
-            lines += [p.text + "  " + links, ""]
+            keys = list(dict.fromkeys(p.sources))
+            links = " ".join(f"[{key}](#source-{key.lower()})" for key in keys)
+            n = len(notes) + 1
+            notes.append(f'<a id="note-{n}"></a>**{n}** · {section.title()} · {links}')
+            refs = " ".join(f"[{key}](#source-{key.lower()})" for key in keys if key.startswith("B"))
+            lines += [f"{p.text} {refs} [Evidence {n}](#note-{n})", ""]
         if section == "results":
             if not scored.intersection(cited):
                 raise ValueError("results must cite a successful measurement")
@@ -111,7 +130,8 @@ def render_paper(records: dict, draft: Draft) -> str:
         lines += ["## References", ""]
         for k in refs:
             lines += [f'<a id="source-{k.lower()}"></a>**{k}** {records[k]}', ""]
-    lines += ["## Evidence index", "", "Full records are preserved in [evidence.json](evidence.json).", ""]
+    lines += ["## Evidence index", "", "Full records are preserved in [evidence.json](evidence.json).", "",
+              *notes, "", "### Source records", ""]
     for key, row in records.items():
         if key in refs:
             continue
