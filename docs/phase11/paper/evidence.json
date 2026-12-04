@@ -1,0 +1,768 @@
+{
+  "RUN": {
+    "run_id": "phase11-20261203-191251-d6bf",
+    "status": "stopped",
+    "state": "STOP",
+    "current_iteration": 2,
+    "stop_reason": "max_iterations reached (2)",
+    "baseline_commit": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "best_commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "best_iteration": 1,
+    "agent_calls": 7,
+    "gpu_seconds": 3010.8671226501465,
+    "best_metrics": {
+      "bytes_per_sec": 241394.48407270532,
+      "correctness_passed": true,
+      "params": 10844416,
+      "peak_alloc_mb": 1509.87646484375,
+      "peak_vram_mb": 1802.0,
+      "seed": 2148195219,
+      "steps": 8841,
+      "train_bytes": 72425472,
+      "train_seconds": 300.0295233680081,
+      "val_bpb": 1.5485627479471122,
+      "validation_bytes": 1144247
+    }
+  },
+  "PROTOCOL": {
+    "goal": "Minimize WikiText-103 validation bits per byte after 300 seconds of single-GPU training from scratch.",
+    "objective": {
+      "direction": "minimize",
+      "min_improvement_pct": 0.5,
+      "name": "val_bpb",
+      "noise_sigma": 2.0
+    },
+    "constraints": [
+      {
+        "metric": "correctness_passed",
+        "op": "==",
+        "relative_to_baseline": false,
+        "value": true
+      }
+    ],
+    "budget": {
+      "directed_grace": true,
+      "max_agent_calls": 24,
+      "max_consecutive_failures": 3,
+      "max_cost_usd": null,
+      "max_experiment_retries": 2,
+      "max_gpu_seconds": 4500.0,
+      "max_iterations": 2,
+      "max_wall_seconds": 7200.0,
+      "no_progress_iterations": 2,
+      "target_value": null
+    },
+    "policy": "adaptive_v1",
+    "stats": {
+      "accept_rule": "significant_and_min",
+      "alpha": 0.05,
+      "max_pairs": 3,
+      "min_df_accept": 1.0,
+      "min_own_pairs_accept": 2,
+      "min_pairs": 2,
+      "pairing": "always",
+      "prior_noise_pct": 3.0,
+      "strong_effect_min_df": null,
+      "strong_effect_sigma": 8.0,
+      "unpaired_noise_pct": 6.0
+    },
+    "config_hash": "117feb1087f4ff49b176582fa6dbeb8c4b8b20ad23b27f79aa2997898d6cdf7b",
+    "max_peak_vram_mb": 7500.0,
+    "frozen": {
+      "train.bin": "1f9f77ec26e7477b7bf3c80c72a2e365749731f3b41b81af08ef16d29a4c0c80",
+      "validation.bin": "8ef749789ca0693435d20b3f81d5638c19edcebc5a68586dcf09bdf47ef9542f",
+      "manifest.json": "84ad2b118ed7f000b92a9e6eee4ca47101d5b4008b37b8f9c038e29a3c5735d1",
+      "run.py": "571de4e88bf28d2ed3de235b9780f75b265939de3ffe900714ffdfe91603da4f"
+    }
+  },
+  "I1": {
+    "iteration": 1,
+    "state": "NEXT_ITERATION",
+    "parent": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "hypothesis": {
+      "acceptance_criteria": "Require runtime eligibility, correctness_passed=true, at least 0.5% paired improvement and the proposed noise_sigma=2.0 criterion. Preserve parameter limits, causality, reload consistency and timing fairness. Unresolved correctness or budget issues block acceptance. The actual decision rule is recorded in the protocol.",
+      "expected_improvement": "Relative positions may generalize across windows. A higher peak learning rate and faster second-moment adaptation may speed early fitting. Late annealing may lower validation loss. Fused updates may offset rotary overhead. The target is at least a 0.5% relative reduction in validation BPB.",
+      "expected_risks": "Rotary operations can reduce throughput or change attention kernel selection through dtype conversion. The higher rate and lower beta2 may destabilize training. Joint changes confound attribution. Check buffer placement, all supported lengths, CPU inference, strict weight reload and the absence of cross-window caching or future information.",
+      "experiment_plan": "Commit only train.py in the assigned worktree. Inspect the diff and interface. Use paired seeds under the fixed budgets. Compare validation BPB, updates, training bytes, throughput and memory. If performance regresses or the two horizons disagree, retain the optimizer changes and restore the original position encoding to isolate the effect of RoPE. If instability dominates, lower only the peak rate.",
+      "hypothesis_id": "h-rope-adamw-schedule",
+      "problem": "The baseline learns absolute positions from zero initialization and trains with AdamW at a constant learning rate of 0.0003. Relative positions may matter for local byte dependencies. A fixed rate may limit both early progress and late convergence. The baseline completed 11,597 updates in 300 seconds at 1.693203285 validation bits per byte.",
+      "proposed_change": "Change only train.py. Replace learned absolute positions with RoPE across all query and key head dimensions. Precompute 256 positions with base 10,000, register nonpersistent buffers and preserve query and key precision. Use fused CUDA AdamW with betas (0.9, 0.95) and weight decay 0.1 on two-dimensional weights only. Warm up linearly from 0.0001 to 0.001 over the first 3% of elapsed training time, hold until 65%, then decay by cosine to 0.00005. Keep batch size 32, six layers, width 384, six heads, GELU, causal SDPA, BF16 and gradient clipping.",
+      "tunable_params": {}
+    },
+    "evaluation": {
+      "valid": true,
+      "correctness_passed": true,
+      "constraints": [
+        {
+          "metric": "correctness_passed",
+          "op": "==",
+          "threshold": true,
+          "actual": true,
+          "passed": true,
+          "reason": ""
+        },
+        {
+          "metric": "peak_vram_mb",
+          "op": "<=",
+          "threshold": 7500.0,
+          "actual": 1802.0,
+          "passed": true,
+          "reason": ""
+        }
+      ],
+      "all_constraints_passed": true,
+      "objective": "val_bpb",
+      "direction": "minimize",
+      "candidate_value": 1.5485627479471122,
+      "baseline_value": 1.6932032850827996,
+      "best_value": 1.6932032850827996,
+      "improvement_vs_baseline_pct": 8.542420063200757,
+      "improvement_vs_best_pct": 8.795519450263606,
+      "noise_pct": null,
+      "significant": true,
+      "improved": true,
+      "acceptable": true,
+      "needs_repeat": false,
+      "anomaly": false,
+      "suggestion": "ACCEPT",
+      "summary": "val_bpb=1.54856 vs best=1.6932032850827996 (+8.54%, threshold 0.50%); constraints ok | paired vs fresh reference (2 pairs): mean +8.80%, CI [+7.40, +10.19] at alpha/look 0.0250, verdict accept; constraints on all 2 full runs ok"
+    },
+    "paired": {
+      "n": 2,
+      "min_effect": 0.5,
+      "alpha_look": 0.025,
+      "mean": 8.795519450263606,
+      "ss_own": 0.006014554362241704,
+      "df_own": 1,
+      "variance": "own",
+      "sd": 0.07755355802438534,
+      "se": 0.054838646784187255,
+      "df": 1.0,
+      "ci_low": 7.399782686973829,
+      "ci_high": 10.191256213553384,
+      "verdict": "accept",
+      "pool_df": 0.0
+    },
+    "acquisition_stop": "sequential test verdict 'accept' after 2 pairs",
+    "reference": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "reused_from": null,
+    "review": {
+      "findings": [
+        "Only train.py changed. The implementation matches the proposed RoPE, AdamW and learning-rate schedule changes.",
+        "Causal attention, full-target loss, BF16 training and gradient clipping are preserved. RoPE buffers contain only deterministic positional values. Independent CPU causality, sequence-length and strict reload checks passed.",
+        "The frozen runner synchronizes CUDA after every update and includes model construction in the training budget. The primary run completed in 300.030 seconds, within tolerance. No timing manipulation or skipped work was found.",
+        "Both full-budget pairs improved validation bits per byte by 8.74% and 8.85%. The independently recomputed mean of 8.80% and confidence interval of [7.40%, 10.19%] exceed the 0.5% acceptance threshold.",
+        "Training throughput fell 23.77% against the historical baseline, but validation quality improved under the same time budget. The combined experiment cannot isolate each change's contribution."
+      ],
+      "statistical_only": false,
+      "summary": "The paired evidence supports acceptance of the combined changes. All reported constraints passed, and no blocking correctness, integrity or budget fairness issue was found.",
+      "verdict": "approve"
+    },
+    "decision": "ACCEPT",
+    "direction": null,
+    "translated": true
+  },
+  "I2": {
+    "iteration": 2,
+    "state": "NEXT_ITERATION",
+    "parent": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "commit": "fdab19241e03158a881eb077139aaefeed71dd87",
+    "hypothesis": {
+      "acceptance_criteria": "Accept only if the runtime evaluator marks the candidate acceptable under its paired improvement threshold of 0.5%, noise_sigma of 2.0 and all correctness constraints. Preserve the documented model interface, parameter limits, strict checkpoint reload, causal semantics and full training-clock accounting. Throughput improvement alone is insufficient, and unresolved correctness hazards block acceptance.",
+      "expected_improvement": "Reducing intermediate tensor traffic and kernel launches may increase the number of training bytes processed within the fixed budget while retaining the accepted model's positional representation and optimization behavior. The objective is a further validation BPB reduction of at least 0.5% relative to the incumbent. The magnitude of any throughput gain is unmeasured.",
+      "expected_risks": "Compilation time counts against the training budget and may outweigh steady-state savings. Packed strided views or generated backward kernels may introduce copies, inhibit fusion or degrade SDPA dispatch. Incorrect broadcasting, rotation ordering or gradient handling could silently change model semantics. Fused arithmetic may also introduce small numerical differences. Avoid in-place writes to shared QKV storage, asynchronous work outside the measured step and persistent cross-call activation caches.",
+      "experiment_plan": "Implement and commit only train.py in the assigned worktree. Review the diff for unchanged causal attention, position indexing, gradient flow, checkpoint compatibility and clock accounting. Verify packed rotation against the existing eager formula for forward values and input gradients using synthetic CPU tensors, including short sequences and noncontiguous views. Leave all GPU experiments to the frozen runner. Compare paired validation BPB, completed steps, training bytes, throughput and peak memory against f6809fb. If compilation overhead or layout changes erase the benefit, isolate packing from compilation in the next controlled experiment.",
+      "hypothesis_id": "h-fused-packed-rope",
+      "problem": "The accepted candidate improved paired validation BPB by 8.80%, but its recorded throughput was 241394 bytes/s versus 316666 bytes/s for the original baseline. Code inspection identifies a plausible source of overhead. Every attention block applies RoPE separately to Q and K using multiple eager elementwise operations and concatenations, with corresponding backward operations. The throughput measurements do not establish how much of the slowdown comes from RoPE.",
+      "proposed_change": "Starting from f6809fb, replace the separate eager Q and K rotations with one packed, PyTorch-compiled rotary function shared across all six blocks. Keep Q and K together in a [B,T,2,H,D] view of the projection, broadcast the existing cosine and sine tables over both, and preserve the current split-half rotation convention. Use torch.compile on this small pure function for CUDA training so forward and backward pointwise operations can be fused. Leave V untouched and preserve causal SDPA-compatible layouts. Use the equivalent eager implementation for CPU inference and evaluation. Keep the architecture, batch size, initialization, optimizer, learning-rate schedule and loss unchanged.",
+      "tunable_params": {}
+    },
+    "evaluation": {
+      "valid": true,
+      "correctness_passed": true,
+      "constraints": [
+        {
+          "metric": "correctness_passed",
+          "op": "==",
+          "threshold": true,
+          "actual": true,
+          "passed": true,
+          "reason": ""
+        },
+        {
+          "metric": "peak_vram_mb",
+          "op": "<=",
+          "threshold": 7500.0,
+          "actual": 1746.0,
+          "passed": true,
+          "reason": ""
+        }
+      ],
+      "all_constraints_passed": true,
+      "objective": "val_bpb",
+      "direction": "minimize",
+      "candidate_value": 1.5557864019234695,
+      "baseline_value": 1.6932032850827996,
+      "best_value": 1.5485627479471122,
+      "improvement_vs_baseline_pct": 8.115793559460892,
+      "improvement_vs_best_pct": 0.20488487197486704,
+      "noise_pct": null,
+      "significant": false,
+      "improved": false,
+      "acceptable": false,
+      "needs_repeat": false,
+      "anomaly": false,
+      "suggestion": "REJECT",
+      "summary": "val_bpb=1.55579 vs best=1.5485627479471122 (-0.47%, threshold 0.50%); constraints ok | paired vs fresh reference (2 pairs): mean +0.20%, CI [-0.75, +1.16] at alpha/look 0.0250, verdict continue; constraints on all 2 full runs ok"
+    },
+    "paired": {
+      "n": 2,
+      "min_effect": 0.5,
+      "alpha_look": 0.025,
+      "mean": 0.20488487197486704,
+      "ss_own": 0.08801141108284963,
+      "df_own": 1,
+      "variance": "pooled",
+      "sd": 0.2168247742361229,
+      "se": 0.1533182681916047,
+      "df": 2.0,
+      "ci_low": -0.7465081554700024,
+      "ci_high": 1.1562778994197365,
+      "verdict": "continue",
+      "pool_df": 1.0
+    },
+    "acquisition_stop": "stop acquiring; the frozen evaluator and the paired test decide",
+    "reference": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "reused_from": null,
+    "review": {
+      "findings": [
+        "The two full paired runs improved validation BPB by 0.415% and -0.005%. The mean improvement of 0.205% falls below the required 0.5%, and the reported confidence interval of [-0.747%, 1.156%] includes zero. The evaluator explicitly marks the candidate unacceptable.",
+        "Recorded throughput increased by 9.57% relative to the historical incumbent, but this does not establish the required validation BPB improvement.",
+        "Only train.py changed. Independent synthetic CPU checks confirmed exact eager forward and gradient agreement in FP32 and BF16 across multiple sequence lengths, including noncontiguous QKV views. Strict checkpoint loading and CPU logits also matched. Compiled CUDA numerical equivalence was not independently tested.",
+        "Causal attention, optimization, precision and validation coverage are preserved. The compile wrapper is created before the clock starts, but graph compilation is lazy and occurs during timed training. The runner synchronizes CUDA after every update. No benchmark manipulation or skipped work was identified."
+      ],
+      "statistical_only": false,
+      "summary": "Reject promotion because the paired evidence fails the mandatory improvement threshold. The implementation appears sound, and the throughput increase is promising, but the measured validation benefit remains inconclusive.",
+      "verdict": "reject"
+    },
+    "decision": "REJECT",
+    "direction": "Branch from f6809fb and test a controlled architectural change targeting learning efficiency, such as per-head query and key normalization before RoPE. Preserve the incumbent optimizer, schedule, batch size and eager rotation implementation. Avoid further isolated compilation tweaks until stronger validation gains are demonstrated."
+  },
+  "A1": {
+    "iteration": 1,
+    "role": "coordinator",
+    "harness": "codex",
+    "kind": "hypothesize",
+    "status": "succeeded",
+    "summary": null
+  },
+  "A2": {
+    "iteration": 1,
+    "role": "engineer",
+    "harness": "antigravity",
+    "kind": "implement",
+    "status": "succeeded",
+    "summary": "Changed only train.py. Replaced learned absolute positions with precomputed rotary buffers for queries and keys. Configured AdamW with betas (0.9, 0.95), fused CUDA updates and 0.1 decay only on matrices. Added a time-based learning rate with 3% warmup, a plateau through 65% and cosine decay to 0.00005. Preserved batch size, depth, width, heads, GELU, causal attention, BF16 and clipping. The engineer reports passing the interface and CPU checks for parameter count, buffer persistence, reload, variable lengths, rotary properties, causality, precision, optimizer groups, schedule boundaries and updates with noncontiguous inputs.",
+    "translated": true
+  },
+  "A3": {
+    "iteration": 1,
+    "role": "reviewer",
+    "harness": "codex",
+    "kind": "review",
+    "status": "succeeded",
+    "summary": "The paired evidence supports acceptance of the combined changes. All reported constraints passed, and no blocking correctness, integrity or budget fairness issue was found.",
+    "verdict": "approve",
+    "findings": [
+      "Only train.py changed. The implementation matches the proposed RoPE, AdamW and learning-rate schedule changes.",
+      "Causal attention, full-target loss, BF16 training and gradient clipping are preserved. RoPE buffers contain only deterministic positional values. Independent CPU causality, sequence-length and strict reload checks passed.",
+      "The frozen runner synchronizes CUDA after every update and includes model construction in the training budget. The primary run completed in 300.030 seconds, within tolerance. No timing manipulation or skipped work was found.",
+      "Both full-budget pairs improved validation bits per byte by 8.74% and 8.85%. The independently recomputed mean of 8.80% and confidence interval of [7.40%, 10.19%] exceed the 0.5% acceptance threshold.",
+      "Training throughput fell 23.77% against the historical baseline, but validation quality improved under the same time budget. The combined experiment cannot isolate each change's contribution."
+    ]
+  },
+  "A4": {
+    "iteration": 2,
+    "role": "coordinator",
+    "harness": "codex",
+    "kind": "hypothesize",
+    "status": "succeeded",
+    "summary": null
+  },
+  "A5": {
+    "iteration": 2,
+    "role": "engineer",
+    "harness": "antigravity",
+    "kind": "implement",
+    "status": "succeeded",
+    "summary": "Replaced separate eager Q and K rotary projections in train.py with a single packed QK RoPE helper (_apply_rope_qk) operating on a [B, T, 2, H, D] split view of QKV with broadcast [1, T, 1, 1, D//2] cos/sin buffers and returning SDPA-compatible [B, H, T, D] Q and K tensors while leaving V untouched. Shared one module-level torch.compile(_apply_rope_qk, fullgraph=True) wrapper across all six attention blocks for CUDA training with gradients enabled, falling back to the equivalent eager function for CPU inference and evaluation. Kept architecture, parameters (10,844,416), strict state_dict compatibility, optimizer, LR schedule, and step accounting unchanged. Verified with bench/check.py and synthetic CPU forward/backward equivalence tests against f6809fb across short sequences, noncontiguous views, float32/bfloat16, compiled execution, strict checkpoint reload, and causality."
+  },
+  "A6": {
+    "iteration": 2,
+    "role": "reviewer",
+    "harness": "codex",
+    "kind": "review",
+    "status": "succeeded",
+    "summary": "Reject promotion because the paired evidence fails the mandatory improvement threshold. The implementation appears sound, and the throughput increase is promising, but the measured validation benefit remains inconclusive.",
+    "verdict": "reject",
+    "findings": [
+      "The two full paired runs improved validation BPB by 0.415% and -0.005%. The mean improvement of 0.205% falls below the required 0.5%, and the reported confidence interval of [-0.747%, 1.156%] includes zero. The evaluator explicitly marks the candidate unacceptable.",
+      "Recorded throughput increased by 9.57% relative to the historical incumbent, but this does not establish the required validation BPB improvement.",
+      "Only train.py changed. Independent synthetic CPU checks confirmed exact eager forward and gradient agreement in FP32 and BF16 across multiple sequence lengths, including noncontiguous QKV views. Strict checkpoint loading and CPU logits also matched. Compiled CUDA numerical equivalence was not independently tested.",
+      "Causal attention, optimization, precision and validation coverage are preserved. The compile wrapper is created before the clock starts, but graph compilation is lazy and occurs during timed training. The runner synchronizes CUDA after every update. No benchmark manipulation or skipped work was identified."
+    ]
+  },
+  "A7": {
+    "iteration": 2,
+    "role": "coordinator",
+    "harness": "codex",
+    "kind": "decide",
+    "status": "succeeded",
+    "summary": null
+  },
+  "D1": {
+    "iteration": 1,
+    "proposed": "ACCEPT",
+    "final": "ACCEPT",
+    "rationale": "auto-decide (clear accept): val_bpb=1.54856 vs best=1.6932032850827996 (+8.54%, threshold 0.50%); constraints ok | paired vs fresh reference (2 pairs): mean +8.80%, CI [+7.40, +10.19] at alpha/look 0.0250, verdict accept; constraints on all 2 full runs ok",
+    "override_reason": null
+  },
+  "D2": {
+    "iteration": 2,
+    "proposed": "REJECT",
+    "final": "REJECT",
+    "rationale": "The evaluator marks the candidate unacceptable. Across two full paired runs, mean validation BPB improvement was 0.205%, below the required 0.5%, with a confidence interval of [-0.747%, 1.156%]. All constraints passed. The diff preserves causal attention and budget fairness, but the measured 9.57% throughput increase did not establish a sufficient validation improvement. Retain f6809fb as the incumbent.",
+    "override_reason": null
+  },
+  "E1": {
+    "experiment_id": "phase11-20261203-191251-d6bf-baseline",
+    "iteration": null,
+    "kind": "baseline",
+    "status": "succeeded",
+    "fidelity": null,
+    "arm": null,
+    "pair": null,
+    "attempt": null,
+    "commit": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "metrics": {
+      "val_bpb": 1.6932032850827996,
+      "correctness_passed": true,
+      "params": 10942720,
+      "seed": 11000,
+      "steps": 11597,
+      "train_seconds": 300.0093076200137,
+      "train_bytes": 95002624,
+      "bytes_per_sec": 316665.58865676454,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1402.1201171875
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1686.0,
+    "elapsed_s": 304.92175579071045,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E2": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-val-interface",
+    "iteration": 1,
+    "kind": "validation",
+    "status": "succeeded",
+    "fidelity": null,
+    "arm": null,
+    "pair": null,
+    "attempt": null,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {},
+    "devices": [],
+    "peak_vram_mb": null,
+    "elapsed_s": 1.5730054378509521,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E3": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0-L2-p0-ref",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 2,
+    "arm": "ref",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "metrics": {
+      "val_bpb": 2.0134932221447355,
+      "correctness_passed": true,
+      "params": 10942720,
+      "seed": 2234263952,
+      "steps": 2523,
+      "train_seconds": 60.0262075530045,
+      "train_bytes": 20668416,
+      "bytes_per_sec": 344323.20219046524,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1402.1201171875
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1686.0,
+    "elapsed_s": 65.04741168022156,
+    "failure": null,
+    "budget_seconds": 60
+  },
+  "E4": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0-L2-p0-cand",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 2,
+    "arm": "cand",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.7514442394057779,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 2234263952,
+      "steps": 2309,
+      "train_seconds": 60.002921544990386,
+      "train_bytes": 18915328,
+      "bytes_per_sec": 315240.11686359684,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 64.99982810020447,
+    "failure": null,
+    "budget_seconds": 60
+  },
+  "E5": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0-L4-p0-ref",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "ref",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "metrics": {
+      "val_bpb": 1.6968817667951153,
+      "correctness_passed": true,
+      "params": 10942720,
+      "seed": 2148195219,
+      "steps": 12017,
+      "train_seconds": 300.01414716600266,
+      "train_bytes": 98443264,
+      "bytes_per_sec": 328128.73969416437,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1402.1201171875
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1686.0,
+    "elapsed_s": 305.1171510219574,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E6": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "cand",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.5485627479471122,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 2148195219,
+      "steps": 8841,
+      "train_seconds": 300.0295233680081,
+      "train_bytes": 72425472,
+      "bytes_per_sec": 241394.48407270532,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 305.54540634155273,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E7": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0-L4-p1-cand",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "cand",
+    "pair": 1,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.5674812424452593,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 1410952292,
+      "steps": 8884,
+      "train_seconds": 300.0208037609991,
+      "train_bytes": 72777728,
+      "bytes_per_sec": 242575.6050502944,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 305.4790222644806,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E8": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it1-r0-L4-p1-ref",
+    "iteration": 1,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "ref",
+    "pair": 1,
+    "attempt": 0,
+    "commit": "0e049ce10c87b4fe36798d2442b34c218590bd22",
+    "metrics": {
+      "val_bpb": 1.719678991294524,
+      "correctness_passed": true,
+      "params": 10942720,
+      "seed": 1410952292,
+      "steps": 11952,
+      "train_seconds": 300.01809899399814,
+      "train_bytes": 97910784,
+      "bytes_per_sec": 326349.5913356837,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1402.1201171875
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1686.0,
+    "elapsed_s": 304.5634078979492,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E9": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-val-interface",
+    "iteration": 2,
+    "kind": "validation",
+    "status": "succeeded",
+    "fidelity": null,
+    "arm": null,
+    "pair": null,
+    "attempt": null,
+    "commit": "fdab19241e03158a881eb077139aaefeed71dd87",
+    "metrics": {},
+    "devices": [],
+    "peak_vram_mb": null,
+    "elapsed_s": 2.5990281105041504,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E10": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0-L2-p0-ref",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 2,
+    "arm": "ref",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.773292437723551,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 1623738733,
+      "steps": 2096,
+      "train_seconds": 60.01912185498804,
+      "train_bytes": 17170432,
+      "bytes_per_sec": 286082.6928038936,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 65.48944211006165,
+    "failure": null,
+    "budget_seconds": 60
+  },
+  "E11": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0-L2-p0-cand",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 2,
+    "arm": "cand",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "fdab19241e03158a881eb077139aaefeed71dd87",
+    "metrics": {
+      "val_bpb": 1.787185065241966,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 1623738733,
+      "steps": 2091,
+      "train_seconds": 60.002206560995546,
+      "train_bytes": 17129472,
+      "bytes_per_sec": 285480.7011569974,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1472.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1746.0,
+    "elapsed_s": 66.43694519996643,
+    "failure": null,
+    "budget_seconds": 60
+  },
+  "E12": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0-L4-p0-ref",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "ref",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.5622644916329502,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 2565979320,
+      "steps": 9329,
+      "train_seconds": 300.00663963900297,
+      "train_bytes": 76423168,
+      "bytes_per_sec": 254738.2554331456,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 305.50723671913147,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E13": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "cand",
+    "pair": 0,
+    "attempt": 0,
+    "commit": "fdab19241e03158a881eb077139aaefeed71dd87",
+    "metrics": {
+      "val_bpb": 1.5557864019234695,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 2565979320,
+      "steps": 9687,
+      "train_seconds": 300.0160295750102,
+      "train_bytes": 79355904,
+      "bytes_per_sec": 264505.5469616479,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1472.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1746.0,
+    "elapsed_s": 306.41382122039795,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E14": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0-L4-p1-cand",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "cand",
+    "pair": 1,
+    "attempt": 0,
+    "commit": "fdab19241e03158a881eb077139aaefeed71dd87",
+    "metrics": {
+      "val_bpb": 1.5472825951792786,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 3718527115,
+      "steps": 9787,
+      "train_seconds": 300.02332119000494,
+      "train_bytes": 80175104,
+      "bytes_per_sec": 267229.5729611801,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1472.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1746.0,
+    "elapsed_s": 306.34800386428833,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "E15": {
+    "experiment_id": "phase11-20261203-191251-d6bf-it2-r0-L4-p1-ref",
+    "iteration": 2,
+    "kind": "benchmark",
+    "status": "succeeded",
+    "fidelity": 4,
+    "arm": "ref",
+    "pair": 1,
+    "attempt": 0,
+    "commit": "f6809fb77fa997111e6c28ff1aedcfe8feb28888",
+    "metrics": {
+      "val_bpb": 1.547206929066666,
+      "correctness_passed": true,
+      "params": 10844416,
+      "seed": 3718527115,
+      "steps": 9990,
+      "train_seconds": 300.01095753899426,
+      "train_bytes": 81838080,
+      "bytes_per_sec": 272783.6365422186,
+      "validation_bytes": 1144247,
+      "peak_alloc_mb": 1509.87646484375
+    },
+    "devices": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "peak_vram_mb": 1802.0,
+    "elapsed_s": 304.99769043922424,
+    "failure": null,
+    "budget_seconds": 300
+  },
+  "METHODS": "This is a feasibility pilot of open code search, with at most two hypotheses. The fixed task uses the train and validation splits of Salesforce WikiText-103 raw v1, revision b08601e04326c79dfdd32d625aee71d232d685c3. Text rows are concatenated in shard order without added delimiters and encoded as UTF-8 bytes. Training draws random contiguous 256-byte inputs with next-byte targets. The test split was withheld. Every measurement starts from scratch. Training time includes model construction, compilation if used, sampling and synchronized updates. One final step may overrun by at most the larger of two seconds and one percent. Loading the corpus, saving and scoring are outside this clock. Each measurement saves weights and code. Validation uses the reloaded weights and all 1,144,247 next-byte targets, resetting context every 256 bytes and including the final partial block. Bits per byte equal summed negative log likelihood in nats divided by the target count and ln(2). Lower is better. A finite-logit check and a prefix invariance probe screen obvious errors without proving causality. The baseline is a six-block decoder with width 384, six attention heads, learned positional embeddings, GELU, pre-normalization, BF16 autocast, a batch of 32 and AdamW at 0.0003. The allowed range is 10 to 30 million parameters. Codex proposes changes. Antigravity implements changes to train.py. A separate Codex session reviews the candidate. ResearchLoop schedules measurements and enforces decisions. The initial baseline uses a separate seed. Match reference and candidate by iteration, fidelity, attempt, pair and seed. Seeds govern initialization and sampling. Architectures or batch sizes can consume the randomness differently. L2 uses 60 seconds for a short comparison. L4 uses 300 seconds for each arm. Only L4 evidence can support acceptance. For each full pair the improvement is 100 times (reference BPB minus candidate BPB) divided by reference BPB. At least two valid pairs are required. The configured two-sided paired t rule uses alpha 0.05 divided by two planned looks (after two and three pairs), yielding a per-look alpha of 0.025 and a 97.5 percent two-sided interval, a lower confidence limit above zero and a mean improvement of at least 0.5 percent. Inspect the saved verdict and variance source, since previous full measurements can contribute to variance estimation. This rule does not control error across the whole adaptive search. Validation is reused for selection. There is no held-out test estimate, long-horizon confirmation or comparison against other research systems in this pilot. Treat this description as the planned protocol. Use measured records for what actually ran. Three pairs are a ceiling. Acquisition may end earlier with an inconclusive statistical verdict. Distinguish stopping measurement from accepting a candidate. For throughput compare each candidate only with the fresh reference in the same pair. A reviewer may also describe comparisons against historical checkpoints. Compiler caches were not isolated between measurements. The second implementation creates the compile wrapper on import and uses lazy compilation during training. First-use and cached costs can differ. Component ablations are needed to isolate individual effects, outside the runtime decision rule.",
+  "B1": "Merity S, Xiong C, Bradbury J, Socher R. Pointer Sentinel Mixture Models. [arXiv:1609.07843](https://arxiv.org/abs/1609.07843).",
+  "B2": "Vaswani A et al. Attention Is All You Need. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).",
+  "B3": "Salesforce AI Research. [WikiText, wikitext-103-raw-v1, pinned dataset revision](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1).",
+  "B4": "Su J et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864).",
+  "B5": "Loshchilov I, Hutter F. Decoupled Weight Decay Regularization. [arXiv:1711.05101](https://arxiv.org/abs/1711.05101)."
+}

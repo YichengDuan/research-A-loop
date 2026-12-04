@@ -1,0 +1,56 @@
+diff --git a/train.py b/train.py
+index 7e6f7fe..e81a18c 100644
+--- a/train.py
++++ b/train.py
+@@ -21,12 +21,19 @@ def _build_rope_cache(max_seq_len, head_dim, base=ROPE_BASE):
+     inv_freq = 1.0 / (base ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / head_dim))
+     positions = torch.arange(max_seq_len, dtype=torch.float32)
+     angles = torch.outer(positions, inv_freq)
+-    return angles.cos().view(1, 1, max_seq_len, -1), angles.sin().view(1, 1, max_seq_len, -1)
++    return angles.cos().view(1, max_seq_len, 1, 1, -1), angles.sin().view(1, max_seq_len, 1, 1, -1)
+
+
+-def _apply_rope(x, cos, sin):
+-    x1, x2 = x.chunk(2, dim=-1)
+-    return torch.cat((x1 * cos - x2 * sin, x2 * cos + x1 * sin), dim=-1)
++def _apply_rope_qk(qk, cos, sin):
++    c = cos.to(dtype=qk.dtype)
++    s = sin.to(dtype=qk.dtype)
++    x1, x2 = qk.chunk(2, dim=-1)
++    rot = torch.cat((x1 * c - x2 * s, x2 * c + x1 * s), dim=-1)
++    q, k = rot.unbind(2)
++    return q.transpose(1, 2), k.transpose(1, 2)
++
++
++_apply_rope_qk_compiled = torch.compile(_apply_rope_qk, fullgraph=True)
+
+
+ def _lr_for_progress(progress):
+@@ -50,11 +57,11 @@ class Block(nn.Module):
+
+     def forward(self, x, cos, sin):
+         b, t, d = x.shape
+-        q, k, v = self.qkv(self.norm(x)).view(b, t, 3, HEADS, d // HEADS).permute(2, 0, 3, 1, 4)
+-        c = cos.to(dtype=q.dtype)
+-        s = sin.to(dtype=q.dtype)
+-        q = _apply_rope(q, c, s)
+-        k = _apply_rope(k, c, s)
++        qkv = self.qkv(self.norm(x)).view(b, t, 3, HEADS, d // HEADS)
++        qk, v = qkv.split((2, 1), dim=2)
++        rope_fn = _apply_rope_qk_compiled if (self.training and qk.is_cuda and torch.is_grad_enabled()) else _apply_rope_qk
++        q, k = rope_fn(qk, cos, sin)
++        v = v.squeeze(2).transpose(1, 2)
+         h = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+         x = x + self.out(h.transpose(1, 2).reshape(b, t, d))
+         return x + self.ff(x)
+@@ -74,8 +81,8 @@ class Model(nn.Module):
+         t = ids.size(1)
+         x = self.token(ids)
+         dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
+-        cos = self.cos[:, :, :t, :].to(dtype=dtype)
+-        sin = self.sin[:, :, :t, :].to(dtype=dtype)
++        cos = self.cos[:, :t].to(dtype=dtype)
++        sin = self.sin[:, :t].to(dtype=dtype)
+         for layer in self.layers:
+             x = layer(x, cos, sin)
+         return self.head(x)

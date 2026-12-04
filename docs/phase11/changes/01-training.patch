@@ -1,0 +1,112 @@
+diff --git a/train.py b/train.py
+index b2542d1..7e6f7fe 100644
+--- a/train.py
++++ b/train.py
+@@ -1,4 +1,5 @@
+ """Editable byte language model. Keep the interface documented in README.md."""
++import math
+ import torch
+ from torch import nn
+ import torch.nn.functional as F
+@@ -6,6 +7,36 @@ import torch.nn.functional as F
+ BATCH = 32
+ WIDTH = 384
+ HEADS = 6
++MAX_SEQ_LEN = 256
++ROPE_BASE = 10000.0
++
++LR_INIT = 1e-4
++LR_MAX = 1e-3
++LR_MIN = 5e-5
++WARMUP_END = 0.03
++DECAY_START = 0.65
++
++
++def _build_rope_cache(max_seq_len, head_dim, base=ROPE_BASE):
++    inv_freq = 1.0 / (base ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / head_dim))
++    positions = torch.arange(max_seq_len, dtype=torch.float32)
++    angles = torch.outer(positions, inv_freq)
++    return angles.cos().view(1, 1, max_seq_len, -1), angles.sin().view(1, 1, max_seq_len, -1)
++
++
++def _apply_rope(x, cos, sin):
++    x1, x2 = x.chunk(2, dim=-1)
++    return torch.cat((x1 * cos - x2 * sin, x2 * cos + x1 * sin), dim=-1)
++
++
++def _lr_for_progress(progress):
++    p = min(max(float(progress), 0.0), 1.0)
++    if p < WARMUP_END:
++        return LR_INIT + (LR_MAX - LR_INIT) * (p / WARMUP_END)
++    if p <= DECAY_START:
++        return LR_MAX
++    t = (p - DECAY_START) / (1.0 - DECAY_START)
++    return LR_MIN + 0.5 * (LR_MAX - LR_MIN) * (1.0 + math.cos(math.pi * t))
+
+
+ class Block(nn.Module):
+@@ -17,9 +48,13 @@ class Block(nn.Module):
+         self.ff = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, 4 * WIDTH),
+                                 nn.GELU(), nn.Linear(4 * WIDTH, WIDTH))
+
+-    def forward(self, x):
++    def forward(self, x, cos, sin):
+         b, t, d = x.shape
+         q, k, v = self.qkv(self.norm(x)).view(b, t, 3, HEADS, d // HEADS).permute(2, 0, 3, 1, 4)
++        c = cos.to(dtype=q.dtype)
++        s = sin.to(dtype=q.dtype)
++        q = _apply_rope(q, c, s)
++        k = _apply_rope(k, c, s)
+         h = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+         x = x + self.out(h.transpose(1, 2).reshape(b, t, d))
+         return x + self.ff(x)
+@@ -29,19 +64,45 @@ class Model(nn.Module):
+     def __init__(self):
+         super().__init__()
+         self.token = nn.Embedding(256, WIDTH)
+-        self.pos = nn.Parameter(torch.zeros(256, WIDTH))
+-        self.layers = nn.Sequential(*(Block() for _ in range(6)))
++        self.layers = nn.ModuleList(Block() for _ in range(6))
+         self.head = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, 256))
++        cos, sin = _build_rope_cache(MAX_SEQ_LEN, WIDTH // HEADS)
++        self.register_buffer("cos", cos, persistent=False)
++        self.register_buffer("sin", sin, persistent=False)
+
+     def forward(self, ids):
+-        return self.head(self.layers(self.token(ids) + self.pos[:ids.size(1)]))
++        t = ids.size(1)
++        x = self.token(ids)
++        dtype = torch.get_autocast_dtype(x.device.type) if torch.is_autocast_enabled(x.device.type) else x.dtype
++        cos = self.cos[:, :, :t, :].to(dtype=dtype)
++        sin = self.sin[:, :, :t, :].to(dtype=dtype)
++        for layer in self.layers:
++            x = layer(x, cos, sin)
++        return self.head(x)
+
+
+ def optimizer(model):
+-    return torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
++    decay = []
++    no_decay = []
++    for param in model.parameters():
++        if not param.requires_grad:
++            continue
++        if param.ndim == 2:
++            decay.append(param)
++        else:
++            no_decay.append(param)
++    use_fused = bool(decay or no_decay) and all(p.is_cuda for p in decay + no_decay)
++    groups = [
++        {"params": decay, "weight_decay": 0.1},
++        {"params": no_decay, "weight_decay": 0.0},
++    ]
++    return torch.optim.AdamW(groups, lr=LR_INIT, betas=(0.9, 0.95), fused=use_fused)
+
+
+ def step(model, opt, x, y, progress):
++    lr = _lr_for_progress(progress)
++    for group in opt.param_groups:
++        group["lr"] = lr
+     opt.zero_grad(set_to_none=True)
+     with torch.autocast("cuda", dtype=torch.bfloat16):
+         loss = F.cross_entropy(model(x).float().flatten(0, 1), y.flatten())

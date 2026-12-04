@@ -1,0 +1,20 @@
+{
+  "run_id": "phase11-20261203-191251-d6bf",
+  "status": "stopped",
+  "evidence_sha256": "2b0617b985d8b761efd46c4ff69283b5bf2dce2a7b3c62e982ec40ad8e802b3c",
+  "prompt_sha256": "e9d74ebaa8f733e4fbdc1b71693aaf56553369cde25768c947c65d9ef9121ff7",
+  "skill": "sci-skills-manuscript-writing",
+  "skill_sha256": "2b0e5bdbf8f3f618a4db948da115c8d1fcd83b4af9c15aea890916152219abcf",
+  "writer": "agy acp",
+  "dispatched": true,
+  "writer_status": "succeeded",
+  "agent": {
+    "name": "Antigravity ACP Server",
+    "version": "1.5.14"
+  },
+  "usage": {
+    "input_tokens": 29585,
+    "output_tokens": 45629,
+    "cost_usd": null
+  }
+}

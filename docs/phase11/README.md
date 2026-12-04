@@ -1,5 +1,7 @@
 # Phase 11 · Open training on WikiText
 
+See the [first two iterations](RESULTS.md) for paired measurements and the exact candidate changes.
+
 This pilot asks whether ResearchLoop can improve a small language model under a fixed
 training clock. The [editable baseline](../../examples/mini-gpt/train.py) starts from random
 weights. The coordinator chooses hypotheses, Antigravity edits the training code, and a
