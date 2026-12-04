@@ -1,0 +1,1290 @@
+{
+  "counts": {
+    "dev": {
+      "blocks": 37,
+      "rows": 502,
+      "sites": 77
+    },
+    "joint": {
+      "blocks": 6,
+      "rows": 42,
+      "sites": 19
+    },
+    "space": {
+      "blocks": 6,
+      "rows": 194,
+      "sites": 25
+    },
+    "time": {
+      "blocks": 34,
+      "rows": 160,
+      "sites": 62
+    }
+  },
+  "hashes": {
+    "data/dev.json": "344409c67ccad6f6827df869d65c6feb465fabf68021178754f6d92712f33dfd",
+    "holdout/test.json": "9e5d7a787883c014c8729c0a44bcacfb6249e9026925d1eec66876c26672ddac",
+    "raw/NEON.D01.BART.DP1.00033.weather.csv": "6eb660c6fc7b807ede3229063ab9d13fd7631bbc1c77b359c41fa0635e318b35",
+    "raw/NEON.D01.BART.DP1.00033_DB_1000.csv": "540f8d048abc81794ec51c614f493fd6d8c84d99ad467501eb0b09eaa2db716d",
+    "raw/NEON.D01.HARV.DP1.00033.weather.csv": "98021ffa10c2b066dc30205bafb7e763dcc81879472fba320bf14e460067f042",
+    "raw/NEON.D01.HARV.DP1.00033_DB_1000.csv": "4b3a56b308275c67c25c0292ee435a2ba70f5d769885000625e7fcc57b0a3a94",
+    "raw/NEON.D02.BLAN.DP1.00033.weather.csv": "aee582f807bae3e9c5dd35d7d420848fd3936632c84b3bc49ce6814078d632e7",
+    "raw/NEON.D02.BLAN.DP1.00033_DB_1000.csv": "485cf1bc117114a799c277f1e6c08706ff2be660a72a68d08329d09024c6f5c4",
+    "raw/NEON.D02.SCBI.DP1.00033.weather.csv": "3bf2cdf1705c01c36aac2eadc716ae34cfdc6669afd4ff7185d19e66fd231a32",
+    "raw/NEON.D02.SCBI.DP1.00033_DB_1000.csv": "ef7151f89aff85741aeaf6407b33ca526bee9eda85c73d45348cf1b9f3ba111e",
+    "raw/NEON.D02.SERC.DP1.00033.weather.csv": "6dc0f8cacc614863ebf5a2a5575cbf85e3efc09463c53b8601d07797ed44c468",
+    "raw/NEON.D02.SERC.DP1.00033_DB_1000.csv": "994068ac4cf3a68661db9eadc2bd31f8275866ade520a60ed55e92379a4c287d",
+    "raw/NEON.D05.STEI.DP1.00033.weather.csv": "81bdef5d2d4393bbb278e73e9d8dc4a4f45d32d1e1946596f62583e8926ad276",
+    "raw/NEON.D05.STEI.DP1.00033_DB_1000.csv": "728f11450e2cb183bf27fb3253edf472a756db7c5cd3269396fcab03a7ce94b1",
+    "raw/NEON.D05.TREE.DP1.00033.weather.csv": "3c2bb5e42899265a685fce5d2eec08f1868ab37c439e82adbc153418b05c745e",
+    "raw/NEON.D05.TREE.DP1.00033_DB_1000.csv": "ab5e9da7bedc04c9380b886c521c458e6d89f2c35e63033e4462ed0a321af10a",
+    "raw/NEON.D05.UNDE.DP1.00033.weather.csv": "63d883898713c55aef06c26c2e3dcc5f1c1831f161d7060b40bfeff27c0971f0",
+    "raw/NEON.D05.UNDE.DP1.00033_DB_1000.csv": "1d4434d3245ebbd2b286d69365cf1f12f3743e2078036fdae0df70aeb6a202b4",
+    "raw/NEON.D06.UKFS.DP1.00033.weather.csv": "678328a59b5ad357c321e6143c92c346c097f5237de2d1520575d72de4b5ad92",
+    "raw/NEON.D06.UKFS.DP1.00033_DB_1000.csv": "389868617ce31f0dd74e69e0fe965a346fee9c9cb6050d99e26221d6cb49a59f",
+    "raw/NEON.D07.GRSM.DP1.00033.weather.csv": "d69b55c85111d28ed7329228411eb74b6fce0c65cd028e3425bffdd5c80a16a9",
+    "raw/NEON.D07.GRSM.DP1.00033_DB_1000.csv": "85b53d1bbc967918200b075eaf7e0bb8e35c75b05bcf7ea689c940dca03be992",
+    "raw/NEON.D07.MLBS.DP1.00033.weather.csv": "08dbc7c829d065f5cdf3fe3d9b42831cb666d8468408b4a53b80669af3413d79",
+    "raw/NEON.D07.MLBS.DP1.00033_DB_2000.csv": "117819faacc163420a7d80b900f19506564a2aa3cb74eb5b3096e46da5d62d90",
+    "raw/NEON.D07.ORNL.DP1.00033.weather.csv": "7f5c48737f8472a47dbcb07a5c7c8d1e8229e20805626df220d098f78803a495",
+    "raw/NEON.D07.ORNL.DP1.00033_DB_1000.csv": "6a14acdeca23334ff98b1ce9537baeca01302fe2907a066d66def69f59e47c7f",
+    "raw/acadia.weather.csv": "2374691dd1ac330443cdf7d5f0857d7dc1ee7423d89cb1273ed6cc038fa57641",
+    "raw/acadia_DB_1000.csv": "59bfe07d7cff84ec1d7053ee6ed83c688cb174fb9385325986df0a7aa607f4d4",
+    "raw/acadia_DB_2000.csv": "2f25de163f4d3a5d95394842af477f516178d6d1642592b37eaf8a71f7ecf28c",
+    "raw/alligatorriver.weather.csv": "03bdb4af5a9894e9dbdfddcd49a521148d4d37f6c0972a55c87a43e89bf32a92",
+    "raw/alligatorriver_DB_1000.csv": "0549bd5f2e890958d27408bd7f6291207b62eb7cb13741d55f0394d08aee1141",
+    "raw/arbutuslake.weather.csv": "4e86910da2ed6064a1a847db23a1e8631d1405ff15355eaaac47ad7cad0f20db",
+    "raw/arbutuslake_DB_1000.csv": "accd0a7040fd363521cca1534af6fa97e231a2164156b9944b49ae04c59edba7",
+    "raw/arbutuslakeinlet.weather.csv": "02e523e99f8784abf0ef5f1fa4a4da47427485d06f8b191a2c6ed68ed0e57db3",
+    "raw/arbutuslakeinlet_DB_1000.csv": "4679baed4c8ce49960c71f3a1eaf7957f2acaa3bac972ed8c8cab5a159b3e18f",
+    "raw/arbutuslakeinlet_DB_2000.csv": "856e4f0569ed409315d66a1aac84da1b87c1ac31e04a431b8c045bdd3f7c94b9",
+    "raw/ashbottoms.weather.csv": "5e3eb96d31c237aafbc54c6e33fca9e83e98cb4059e13791f03e89c57481018f",
+    "raw/ashbottoms_DB_1000.csv": "82c18abc7cac27702e7c3e23f83bca71290025868fc42b97a1f288f6fd55e026",
+    "raw/ashburnham.weather.csv": "564407d0b824c00129f02b8d752d0b62034d03cb92f2d9bf3b21dca68f444a60",
+    "raw/ashburnham_DB_1000.csv": "188438b52ca3df2192f21fabd08b120564b57aa9fc4f03ba8e3f5eea383f29ed",
+    "raw/ashburnham_DB_2000.csv": "0906cd35e4ccc4146a6e5501c0550dbdbdadae7e1ece75a4376f7ae984900a91",
+    "raw/asuhighlands.weather.csv": "e1b1aa600c129121e0a685acd92302f30167ce3ba184111b5737c8490e7aa2e3",
+    "raw/asuhighlands_DB_1000.csv": "07c61053fc58fb80a39eed87581b71792309d5d1f41c856f7c4f77438d7dc329",
+    "raw/asuhighlands_DB_1001.csv": "7690a59d5273b8ae843043c9e1c6c14caee5e7146e8a737d04a7b0e6a2869ee8",
+    "raw/bartlett.weather.csv": "cff0f5be3de66abe085640d391ddcf4fcbcd7455bf3016ef4a876199badea251",
+    "raw/bartlett_DB_1000.csv": "4de4ad2f753083f06394ba2d12be86abce5d2b68ecf95e932352a317dcbe47dc",
+    "raw/bartlett_DB_2000.csv": "403996f69bb4dea8ae7561de26dfea3ac6cc896d52970c6be64247e7dedb7eb3",
+    "raw/bartlett_DB_3000.csv": "b0ce4ff84a47056b9a38afaaa1aa179ea8c3720c6e76eea5675301c96757f149",
+    "raw/bartlettir.weather.csv": "cff0f5be3de66abe085640d391ddcf4fcbcd7455bf3016ef4a876199badea251",
+    "raw/bartlettir_DB_1000.csv": "456d3179bd45a9c45aab5f6d0e31915cf8c4f9ab58f92b0ac95cdee9e7f2e7fa",
+    "raw/bartlettir_DB_2000.csv": "7a359a822e7a3383a3c4f9a1beee36149427ad0fd128b9d12a5eb796326d3d82",
+    "raw/bbc1.weather.csv": "3db2333253865a88adf990ec23bca33595f41477575577a460692a6982fafc9b",
+    "raw/bbc1_DB_1000.csv": "93e2e62b5269fd6182238562871c617be1c96a8cec88c2ea79d8be78bb95bc2a",
+    "raw/bbc2.weather.csv": "6dee913be613cc9b2d1d7925f331e4a89e1de80372f0be0212421e742029e5ac",
+    "raw/bbc2_DB_1000.csv": "91acf257ad5655021bb13df141a04a9373b48f3feaa2c2cb2b6992d38790e27e",
+    "raw/bbc5.weather.csv": "da010717a3210c73ed5c8cc839071c08b7709f55297c7df0e767f86293eb874a",
+    "raw/bbc5_DB_1000.csv": "208a8a8c8781c95fbcb1f5155221d1f1f10425157d9ed2c19cb15aefa8b6780b",
+    "raw/bbc7.weather.csv": "cff0f5be3de66abe085640d391ddcf4fcbcd7455bf3016ef4a876199badea251",
+    "raw/bbc7_DB_1000.csv": "65a552fea60851eb05232afcee9b575ef5a59b50893c10a630db5845c02f8549",
+    "raw/blackrockforest.weather.csv": "0323cf01453d81871c10f7e3bdef2d8af4655eba3d9e7eb36e67c80cab8931c6",
+    "raw/blackrockforest_DB_1000.csv": "bd6dca977491d00abe8f749e235aa481ac3ac63c7933fcfa8e6afbb514d48ece",
+    "raw/bostoncommon.weather.csv": "80bc228dbf594499b75f79f33253919ccc467ff012069cd1554f9bde328bba4f",
+    "raw/bostoncommon_DB_1000.csv": "fcb5d9bf91a91db2fbb118dc76178701f9d9fcfe3374d3aaceea7343dd28f81f",
+    "raw/bostoncommon_DB_2000.csv": "07be8034c10dc74e889269531de9b8eb96d6bbe09a5323acdf15fa36181b0252",
+    "raw/bostoncommon_DB_3000.csv": "cb1d3950cf248ec44fe00733e365631b91e2c1e6411d319309137af2268a54e9",
+    "raw/bostonu.weather.csv": "3b5ae0c914b9e608db410e51e95e41526b1497e92a00dc322e836ac53f4f8215",
+    "raw/bostonu_DB_1000.csv": "952d56d8f578b925f2d8918c90aba801d89d51267ea98cbfef496791b2864c95",
+    "raw/bostonu_DB_2000.csv": "d6b5f5b9759cca4bdf2c4b8d8a1a2e303898ba5117914fcc9dd18a969954e0c2",
+    "raw/boundarywaters.weather.csv": "29280a2e32a747a0910298c0d586164598f22ccd9b5bb884dd391eba7b8c9416",
+    "raw/boundarywaters_DB_1000.csv": "914b7e31d80b0964298bcdf91bca2e3a6dfdcda14bee4aba183319d3ccddee7f",
+    "raw/boundarywaters_DB_2000.csv": "99c5a0ca502fb89b4a5f3c3be76dee6b9303125c5f80a659d489f7c0cc627e18",
+    "raw/boundarywaters_DB_3000.csv": "20ef8167e6c6ac01f850cb59966d4d6c5a5cdea3f407a77b55621cd9bb118f00",
+    "raw/boundarywaters_DB_4000.csv": "97379aa2b893005ee4a0b24fb95bef9570bc39bc7c0d8063b961a18bb511eb90",
+    "raw/bullshoals.weather.csv": "64dd404091fda642aaaa7436896ebd7189a283f0d77e3885948598ac94a09f08",
+    "raw/bullshoals_DB_1000.csv": "60bff7e9078495e4c2adba2de4daccb823ecbbdf45e04df53cd4fd2aac51e8d4",
+    "raw/caryinstitute.weather.csv": "deefca111138be88bc370e0e69a7faa649790044cf91a7dcd5bab8ba0fb1a1a1",
+    "raw/caryinstitute_DB_1000.csv": "6b21383226c6f2ad78b4aa3476eea6362043ff414fe5e2eebfa21518c86e753b",
+    "raw/cedarcreek.weather.csv": "801b9a5bddf91712e46d7b08a9fa0aa8f831fc5a88525604867c4f9d6055e006",
+    "raw/cedarcreek2.weather.csv": "801b9a5bddf91712e46d7b08a9fa0aa8f831fc5a88525604867c4f9d6055e006",
+    "raw/cedarcreek2_DB_1000.csv": "cca8e475ce3a6d949b455ca9e5618d5921202f182b869761068dc91a98a3b563",
+    "raw/cedarcreek_DB_1000.csv": "a83ef6997155687024cfff37beea3d4262f29e34c449e3b0c5c34190a730f538",
+    "raw/columbiamissouri.weather.csv": "5063ac163bcae59bf4eec353cdff7a07dde0c6dd050871405a4e2bf4fdf46f15",
+    "raw/columbiamissouri_DB_1000.csv": "26b1aa315992284ce2dea434bc6a38ff906738a15a6785ecb0adeb524df821c1",
+    "raw/coweeta.weather.csv": "0f86d70538512b76fe3bae9104cd566b1945f27b5afde30b8b4213d38fdc97b9",
+    "raw/coweeta_DB_1000.csv": "492cde624d51b902335827bdf7568abd971fc21ade66b7c3ebbf49319b61c654",
+    "raw/coweeta_DB_2000.csv": "ad7a9d1f10ae9cc1f688594f450db5234de4127dd81c50283711107a1f5023aa",
+    "raw/dollysods.weather.csv": "1d50658461c15cf238b64c5564afcba583e5caec92c8a1614c9baa0a9ebaf6a3",
+    "raw/dollysods_DB_1000.csv": "e8c614831f490a9b9befb882da5a5b944b4d8eb988a959cd73fa7b1eb7bd0ae9",
+    "raw/doverdesaltmarsh.weather.csv": "ebdc17565c446a0ae3d99d43f8d012b6e9121e3b4d5e74828242694f05a86724",
+    "raw/doverdesaltmarsh_DB_1000.csv": "3d4422679063d845cdc532d34c2d69c0ad18aa286934f1f1c063abf6b27e8331",
+    "raw/downerwoods.weather.csv": "dbb23cba996ded4266d208cf410c9b2ad6148c6e7770a24820c6357d7ff1f16d",
+    "raw/downerwoods_DB_1000.csv": "95e338aae4ebc08558e33274c19d42c208e6a6759e7ab0e735b080c8186cb0a5",
+    "raw/dukehw.weather.csv": "756748a5d553854479b9f3483fb5d4662a1cc62867daf47387d267aa2661ef09",
+    "raw/dukehw_DB_1000.csv": "6e0410033f2bcf61d736ad0f25555811be6ca2163de4761c6c6717c0a29836df",
+    "raw/fernow.weather.csv": "e0855fdc45f44d82a5c914fb74c4eca47b3abd024ee2c5cbfac181a9446dc7a1",
+    "raw/fernow_DB_1000.csv": "d0d1f2bb2748ef368560dd13d772952a6b1dc6b057a292f48325036ecc34bf7a",
+    "raw/greenridge1.weather.csv": "3dd1d726425bd2c80a3455a6348c311f0a260063362847c9d8eaf4f832ea4c38",
+    "raw/greenridge1_DB_1000.csv": "79172254cdec1d169c54b3c3edf39c79a0102f18cf67ccaba14f9a7cd58b07ca",
+    "raw/greenridge2.weather.csv": "1c59d9b6276568a68fd72493da27f5944f9d7bab5f938ac038c9fc195a494640",
+    "raw/greenridge2_DB_1000.csv": "2fd268645394a16332b20083f7a7b8c7f4a9abb11d1a11841e45da2a162f8285",
+    "raw/groundhog.weather.csv": "b21b63c5a2feb94b1fa906f357432f8741da5c0b0938a1aa90c6981113aa04ad",
+    "raw/groundhog_DB_1000.csv": "913b38445b70e5fa3f4e5e00ec4d411df6d718cb9ff11db188acbed2270ddd5f",
+    "raw/groundhog_DB_2000.csv": "6d590a4a4eccacc5c2180fb876e77664695598824555c41eb72ea4ad13da74d9",
+    "raw/harvardbarn.weather.csv": "5524d3b8f6843e4258ec975ce1a276e11f4554281b213ba14c12ee794062bcd9",
+    "raw/harvardbarn2.weather.csv": "5524d3b8f6843e4258ec975ce1a276e11f4554281b213ba14c12ee794062bcd9",
+    "raw/harvardbarn2_DB_1000.csv": "019d6da05c34f979798d5ae497cae27068e449f054a2ad98ef033cfa0cd28735",
+    "raw/harvardbarn2_DB_2000.csv": "5e3ddeb13eedaff50f0d90626d083c574fe531078ffff65deb460922ba4c11b5",
+    "raw/harvardbarn_DB_1000.csv": "24de912f1c686779edcc3bc54a0ca89a9ef58c06807f23b7df4ec3c8e2e2cb05",
+    "raw/harvardchill.weather.csv": "f4034c28838ae161a816714187efb88889dcbe5c53b4799070e8550ea55a5228",
+    "raw/harvardchill_DB_1000.csv": "3a6b18df98b3c2e428c66f568e0524e5ab514cefa465792059ffa8f51bcd3465",
+    "raw/harvardfarmsouth.weather.csv": "515c5f9a0b8ca61a4dec198d50168a50500644da656337d083152a6cc631bcb8",
+    "raw/harvardfarmsouth_DB_1000.csv": "e734e88a6285b6e8f45c6d4b0ff3cc180252b15d706e84829b57d20192238d90",
+    "raw/harvardhemlock.weather.csv": "459d381c09513fd6508b724838da31e4725f6a9aeee956bd66d3e0db73115346",
+    "raw/harvardhemlock_DB_1000.csv": "270261f8c84feaba8bc59b2360c1a1a1d8f0a380e96658dce0e1b2e2051827c4",
+    "raw/harvardhemlock_DB_2000.csv": "fe39748a738fc90233d18b6435abb5faf511182bb1638fd28fde7d6381e43657",
+    "raw/harvardlph.weather.csv": "6dee913be613cc9b2d1d7925f331e4a89e1de80372f0be0212421e742029e5ac",
+    "raw/harvardlph_DB_1000.csv": "ec325639232cd34e57739fcd76b379929d3c4c2052dcdb3e3519e803ed19134b",
+    "raw/harvardlph_DB_2000.csv": "b45b90858288100e5385bcf9b04abfb1ebea6e9931a9e247dbd8013b87fd3d98",
+    "raw/harvardlph_DB_3000.csv": "d1b4b6fea5fe42b1fcc0dde0c9dad0ae539580195349ed12f143a16ebeec345d",
+    "raw/hawbeckereddy.weather.csv": "85474312fe8a2b0f4e1369f95a7a402a5085553bbbfa24e9f0a05bcc6f386842",
+    "raw/hawbeckereddy_DB_1000.csv": "aeba1e0af9ea76af2be5bd38d0403c7078bf3e561a7ae6d0c073a06b14530a71",
+    "raw/homesteadsprings.weather.csv": "60297a3e1b91aa9a85411d4fdf40fadecbe08e6a3c515e7712e85fd6293037df",
+    "raw/homesteadsprings_DB_1000.csv": "2ef3102ef5497d62c9ddf7c2308b28c1f99eaea02e28cf7afbd3a761250dda76",
+    "raw/howland2.weather.csv": "efbe3d6353ad6aa58c18beec2a3f3778699b10bda6894c0d653d8ea6db25564b",
+    "raw/howland2_DB_1000.csv": "cf5914aab5a995618d752586b1fa8fb801b5c7ee72eca6bdd58a01a3912e7f95",
+    "raw/howland2_DB_2000.csv": "2d1f0683459e4e35b52fc32e123c86ad8d91c14ecab33aefa132c94b2b862bb0",
+    "raw/hubbardbrook.weather.csv": "d853139cef277041ffe00ac46b899790fa34f340a10892296dbef6ddaa9d0e27",
+    "raw/hubbardbrook_DB_1000.csv": "d709784a1f097521346540f6ae413d56ee8484a923eeb9f74b56c1dfac78cc1b",
+    "raw/hubbardbrook_DB_2000.csv": "f7b1628c432ed50c8fbd1ef8a0ea5f29927edc6af423bbaf62dcc5f69eac1527",
+    "raw/hubbardbrook_DB_3000.csv": "0bf3a16cbcc76bf44cd21cc68ff783c53ae80bbde40be0f21d08c7b7e8d6ce84",
+    "raw/hubbardbrooknfws.weather.csv": "11ca12f6d28e067c73fecd485cb868f053a7317ae58ef001db9e2d0c0cd0070d",
+    "raw/hubbardbrooknfws_DB_1000.csv": "80abc28877b6c86f92f5a6ec48453ead09380436ae3a3b48b0fec55aa9621663",
+    "raw/hubbardbrooknfws_DB_2000.csv": "e0290a2a9d36d514cdd96eb66fc737c37ee8e30cf9ec39e17818c682536f201b",
+    "raw/hubbardbrooksfws.weather.csv": "fc3c9acbe70248afcd105cb815cf8c36e6195b34b3563eddb298312f1fe2ef8e",
+    "raw/hubbardbrooksfws_DB_1000.csv": "b6c94b8caa3b2afd352c7544a64165d4dee63bd1af1f234b67dc4b15dd706ecb",
+    "raw/hubbardbrooksfws_DB_2000.csv": "e08888918752709fc4e8aa2a95b515ebf5fe9cfa48ec504182efe40c1fa725a1",
+    "raw/hubbardbrooksfws_DB_3000.csv": "5cb24c2682d2c5dfeb43708584d6816375dcfcaacde9f736b89d0e1974ba8f06",
+    "raw/huyckpreserveny.weather.csv": "c1b6501f26219a5f242d4386654125d8ba03426e9a6c8cc996c7d6b7886eca87",
+    "raw/huyckpreserveny_DB_1000.csv": "f7dab0434315beb0dfa735195f64cb451daf4dbf07ea789751f9e78f035ab587",
+    "raw/intervale.weather.csv": "66ddbc111c67d2b4ac3eef7bd921cc1ad8c1e433cadfebf2cb110291b7f9f5e4",
+    "raw/intervale_DB_1000.csv": "c57c668f1d4e9ce79c5e6a0b1f0706d14cfe02dfcae080bd2fe8da5f77e40eef",
+    "raw/joycekilmer.weather.csv": "209949915d0a6e917c727a6c19a1af180fb01050eeda61675f66fbd173447b7c",
+    "raw/joycekilmer_DB_1000.csv": "1747ffd003381b3b566545d0d2ba53544b80ade2e37a5a991bc0bc77d9276cb9",
+    "raw/joycekilmer_DB_2000.csv": "404c9762be0f06e4997b15271a932a70a1fc4f8c1d30fd270714ba2d95310f58",
+    "raw/kingmanfarm.weather.csv": "9992fdf46a2f03a74be0b312f9b2db447ccbbf32056e19147a8fa13631bbcaf9",
+    "raw/kingmanfarm_DB_1000.csv": "893d8aae6ede7d3c73d54fc6c8fdcd9c293dcf8e19312a638e7d53fb2c05173d",
+    "raw/lacclair.weather.csv": "a1d2977c526e007e02c27a1531cd1a8a4b83ea5406dc27a63f9c941d6a87b66a",
+    "raw/lacclair_DB_1000.csv": "8e1af9ebb1d994c8a2b94520d20acccbfd9a0fdf00ea1184f5c56f3942511f52",
+    "raw/laurentides.weather.csv": "e6ea0816e564c0250e5aeb9ca055f2a6ed6599be169cef87022de190456509c0",
+    "raw/laurentides_DB_1000.csv": "4e544dc7590fc19133d443f49c596410be6e0f693c884753a6dd32dde652dece",
+    "raw/ldeocam.weather.csv": "35d96ec6cdc56c54949212ebfd659b663e25437aed9800407b66a7c8ae172055",
+    "raw/ldeocam_DB_1000.csv": "f929ae04ee5fa565e39b06e3ac02144324d3c9ef5625488965a1b64115ed71be",
+    "raw/macleish.weather.csv": "4ec69373d81196f62a94b947ddba5508b8c261af057d56c10037d06091f8365c",
+    "raw/macleish_DB_1000.csv": "9839c122a1ad4b157a81d521d481456b3666ffbc1ac8a73f33d8907d7d4c334d",
+    "raw/macordway.weather.csv": "fedcb2c17a775a904bf8aa8f9a05afd0bb72fa1c84fa114feb6a661f2cd9977b",
+    "raw/macordway_DB_1000.csv": "aeea476294790e55bf0fe4b97f6492ecc8b18694c8d6bd5141ceb0d40374cdbd",
+    "raw/mammothcave.weather.csv": "ec353ac9f26606cca908b55342ff333ad63f82fa18fedd8a52a413eefed31522",
+    "raw/mammothcave_DB_1000.csv": "504f21c6ccec7f1b163d595bc5fd119fbfcfd99e785f98188b9d04ed1d9efb74",
+    "raw/mammothcave_DB_2000.csv": "73b58b542ef7807983cf0068036b1e09c359e306f472dff3020a112356995805",
+    "raw/mammothcave_DB_3000.csv": "65243d92a3c87a57d960deb69cc2a615ec36a3c7cf048b223d67f58b2233a9b9",
+    "raw/mammothcave_DB_4000.csv": "ea2b046b13f95134d6c58efc75e0b5b1822e1cb08bde065c8289bf6d272ec64e",
+    "raw/marcell.weather.csv": "6922c313e148175af8bbae83f166d4f2474f521f8927af983171e200394f3f00",
+    "raw/marcell_DB_1000.csv": "1c1355fda8c15dc42951d3b98cb0edd3713fc9f9cede86398ad3cccd100d551c",
+    "raw/missouriozarks.weather.csv": "55df1618774952e710ec6df84543361298763d68b66590c4becd4cb3d28ec5b4",
+    "raw/missouriozarks_DB_1000.csv": "10272f3a34833dbe7ef296d7da9944343cd8073a1d95ca06dbc3236dbcd033db",
+    "raw/montmegmsj.weather.csv": "bc900dd7f4c9c93a0c7bb9d3d5b653ae112798d9f1bbe5bc445e0b55001856c8",
+    "raw/montmegmsj_DB_1000.csv": "b575571b8add7947dec7b2c97852f469bfafde31a299cf3ac2279a6c2ffa5cda",
+    "raw/morganmonroe.weather.csv": "1d9a55f5a2ddc66aa76e5ad2e861108a31354ae08bce9d28745cba4550bfc089",
+    "raw/morganmonroe2.weather.csv": "1d9a55f5a2ddc66aa76e5ad2e861108a31354ae08bce9d28745cba4550bfc089",
+    "raw/morganmonroe2_DB_1000.csv": "11d58be1836bd29420e364acbcfc153f1c919fdda01b79c6dcb3ac9bdebc2039",
+    "raw/morganmonroe_DB_1000.csv": "4ab51da324f843890b79e4915b62b7df3d62f72a8eb2125f33f532ca5a3cdf3e",
+    "raw/nashvillewest.weather.csv": "2bed45c7a2ef1133ded1f3902689dde2a6e53b132c120fb31f0601f83a62fc36",
+    "raw/nashvillewest_DB_1000.csv": "c34ef2a9dba0cd25e2797728265e7ddc915105e5e30277f0b8163c15978bbce1",
+    "raw/nationalcapital.weather.csv": "4f59bc4cc4d3efc8d35ec568681c7fef8a0906a2791858c184633e498b7894dc",
+    "raw/nationalcapital_DB_1000.csv": "732688fd67604d9be71cba68aade224649c910791edd9b7e4cb9e76180e2b14c",
+    "raw/nationalcapital_DB_2000.csv": "92f7ecae1babfe6ce10d0a064364646bef3f2a5776a62c22f2720257f9432580",
+    "raw/ncssm.weather.csv": "ba9f68a472e86995877387daf1b5b38d3cad5618633d5bbc51ce1d41ce0415b3",
+    "raw/ncssm_DB_1000.csv": "c27c5c06436f07140b7c01d80e319bb24fa67df681597479559cb8191c35d0ef",
+    "raw/ncssm_DB_2000.csv": "bfa3636f3e5ea77ac6a64609efbb3a663b9b92af9a2947f30a73348a0809f8d9",
+    "raw/ninemileprairie.weather.csv": "c0ec3cf9a216ca6b0bbae7d570364b9fcad1da2bbeb35f516f8c3c5ccd0b9be8",
+    "raw/ninemileprairie_DB_1000.csv": "ab47fbf5367b68da1b34422b54e65899d914d1fbceadddfb6a58c934bd5f7cd9",
+    "raw/ninemileprairie_DB_2000.csv": "0eb22dcd9084b509603a1b12d5a692141961e77da8935f3c9f7eb9d4cf68fe1b",
+    "raw/nist.weather.csv": "0a40dc171c369342b8372f7f0259968b948be00008e1e65e5f35cd09d2d492f0",
+    "raw/nist_DB_1000.csv": "394d20d7d410eca1f9710af44a75efc4100db1c0e26dc96a5a22cd445eacc6ae",
+    "raw/northattleboroma.weather.csv": "504358f5cbfba29e83559c4e50761d79ae46f378fea7869e7794eecd9cc13f48",
+    "raw/northattleboroma_DB_1000.csv": "1a6b32d192d9fc2906aec3c1f37e7e5619c32f55bc14f666a80e40f8b90210a3",
+    "raw/oakridge1.weather.csv": "a19425ceca9a6670e0ba73b8557a20f4c2e852344bacd9c3e85ea2c37e0089bc",
+    "raw/oakridge1_DB_1000.csv": "4775821e605b127ecd62abc23632279e5d1b277890d273f8b793605b321ab329",
+    "raw/oakridge1_DB_2000.csv": "43cfb0c07f5d89821baa51da6dc852719c9cc89937d1804f2273c6d4989e6fdb",
+    "raw/oakridge2.weather.csv": "a19425ceca9a6670e0ba73b8557a20f4c2e852344bacd9c3e85ea2c37e0089bc",
+    "raw/oakridge2_DB_1000.csv": "03a84d0d972345d20b624cbd5d23a70430ad834347cc57b96a5699e13edfb810",
+    "raw/pace.weather.csv": "625ca555dfca5d80e64fad552b505fa888ddad81f44feba0b8b050a388cf5635",
+    "raw/pace_DB_1000.csv": "a8bf2215c038c5e13a54e69eedb705d3929291104c405e5e3d94466adebbea42",
+    "raw/proctor.weather.csv": "b7e8a9da75b40678c1bb589cfb8b1e7a595583d3c422e1e0527111fb52211403",
+    "raw/proctor_DB_1000.csv": "84ea1346e9e666e34f4592f1fcab4efadedf53b530fb28fa2d699ab649051311",
+    "raw/queens.weather.csv": "bcfcedc705096894df81a4e384c26bf4a31bd0117a673076296b4b78e00d4d26",
+    "raw/queens_DB_1000.csv": "d838263c6b31b720c193b80e84c59019670f91ca832b053600fb6b915f7e5834",
+    "raw/queens_DB_2000.csv": "74459c09de2e5e69d9483a41dd690665156edcf8ce62bfac0a5c92df2b5071c5",
+    "raw/readingma.weather.csv": "0d85176e285fab02f443eda5ec6ab6d1b36f68b8687d90107dc3b2f1f0f81142",
+    "raw/readingma_DB_1000.csv": "fcf13e3ab133a85f339036a2b64a6223a2692f8a348c5ff57850bc8faf1b8f06",
+    "raw/robinson.weather.csv": "78ffc90fa1612eebc2f1b68548dec916edfafd437af4c852fc3ccb8ee45f36e5",
+    "raw/robinson2.weather.csv": "78ffc90fa1612eebc2f1b68548dec916edfafd437af4c852fc3ccb8ee45f36e5",
+    "raw/robinson2_DB_1000.csv": "2fc6392b320f1e597829c80a497c13d6344b20cd026bc63f7773bf469cca5838",
+    "raw/robinson_DB_1000.csv": "8233461678709fab41b20f6beb3a4a8b1e7487488cf28a3747899426b8662d02",
+    "raw/roster.json": "239184029622b869ae7605736caf8f374be9c4fc5b6e73de5c66620e52490a89",
+    "raw/sanford.weather.csv": "fcb4e0df11579c1d4bcb2f0291c91b3bbc74b877a3aaf82f01c054517bad756d",
+    "raw/sanford_DB_1000.csv": "753d83ef86a61caff245c64bf3dadc439ddcb3219cfb6af0381ba1aedc16b9f9",
+    "raw/shalehillsczo.weather.csv": "1006d54eeb841f830f9f8e0062018629c264adad13644684f779c8054d96a224",
+    "raw/shalehillsczo_DB_1000.csv": "f15cff9f2ee5d9ae214d0f4ab63eb56aeb82d639af9b4ffacf23049d9484a1bc",
+    "raw/shalehillsczo_DB_2000.csv": "75b19d86d15b645bd8f7dd52034bf3e50540d94ca9467aef58c24c7fa1814b32",
+    "raw/shenandoah.weather.csv": "2205dccc943dd5da021f98491ed7a21baa4c274e6dd0921613d1d8c1e70d8863",
+    "raw/shenandoah_DB_1000.csv": "78ce11c85258797362ecd857b252236f7a3461bee3e4a408b3e836599c9a3ffc",
+    "raw/shiningrock.weather.csv": "7545ec9d947ac0740482005e5b9c6eb7edd1769a18f2a64fe20763bd8d36783d",
+    "raw/shiningrock_DB_1000.csv": "663d80480b8341883e1e7c7a7c416d28104ff719a388938bb08804927575d032",
+    "raw/shiningrock_DB_2000.csv": "86630ce2fcf1df3343a1634353a77301df678741e8d2c26c335a16a72db3cd54",
+    "raw/shiningrock_DB_3000.csv": "4d6f1f13f4fabf2ba4b055a9b4b6201e20f5999d0fc844a8e7d4cb82e15c2132",
+    "raw/silaslittle.weather.csv": "6e7ac584c64fb33f073ecc1c9f5cf83d914d380076c9abbf3e5fc6a0c68e9fe6",
+    "raw/silaslittle_DB_1000.csv": "74f54e0dfe5e6e3fa9f0e590cdbca4e0a652e94d7c5d2e088912459818bc814b",
+    "raw/smokylook.weather.csv": "3eb7523597d8e06881d461d988d4ccddedb66cc200db22a8d0f9c7af25535bbb",
+    "raw/smokylook_DB_1000.csv": "06c78bdbeb66bdd972d74671847ee2d57fbdad2e512f76fb35cfe6988b9fd757",
+    "raw/smokylook_DB_2000.csv": "ed7b85a0aaf38bf0b97101636dd76509470f0fb0c570e93a657e59bd7b76076f",
+    "raw/smokylook_DB_3000.csv": "348b7887aaec876bd4f283ebb5b426a6eb7487d0e69364355a24e376e55f2cbe",
+    "raw/smokypurchase.weather.csv": "7449123d0710d193bf3f97afb79008d3a62e265f2dba9cbd298076c369b6390b",
+    "raw/smokypurchase_DB_1000.csv": "8f103b0d0eb48f02df7afc2b37714d7de109d335b5fd8c416c9192d528ae3eaf",
+    "raw/smokypurchase_DB_2000.csv": "ecff51e07828379da8254c519d7c53f26ed39b98c700d6b448327fc7b386c466",
+    "raw/smokypurchase_DB_3000.csv": "2cbcdfe97516203ff7813d6dc78f876d66f00fbd20e32b35106d5853f188ca4d",
+    "raw/smokypurchase_DB_4000.csv": "fbcd83906745bb99ea049b766a54fd7fa387cbaaa3187182e4a3c1251d875e4d",
+    "raw/smokypurchase_DB_5000.csv": "a14cbcb9f71d3e41e7f913cbc6be674d55f3f75829a5bc3d648136d40eb5fa29",
+    "raw/snakerivermn.weather.csv": "14a48ea3215fa3cc3c2e5de0d4a7de7526b4e2f5c18a33fbaa6486b85f2cf0cb",
+    "raw/snakerivermn_DB_1000.csv": "08ffeb7de27a7fba443f42b905c1c6e3c176ca46da108150814b8925ef69c9f8",
+    "raw/snakerivermn_DB_2000.csv": "ee4fd4428d042bf8659801fd15964d233de3896a4d183ecb3777c846a243c733",
+    "raw/springfieldma.weather.csv": "1d51d3e9e5c59cc778a16fc67b4487f4e187dc78038dcc144aeb576fcc2c6ac5",
+    "raw/springfieldma_DB_1000.csv": "83a2d8eff2790ac315298ff16390337c957555c39a1c4d4fe3133fdd1d8fd0a5",
+    "raw/springfieldma_DB_2000.csv": "778faf43be87656dd6307537feb4761d09a2066fef47b271ccf0b47bf9343567",
+    "raw/springfieldma_DB_3000.csv": "2d6842e67f1e605033e67efc6e641212847fd17ca13d6443e8f7a0e4f9c98b00",
+    "raw/sweetbriar.weather.csv": "7d2efbce450b006072b79fdddb1d901425d71fc2df087d1de46504e7abe941cf",
+    "raw/sweetbriar_DB_1000.csv": "8c4512678b91be4d2f7096f0d7244d1c66231ccda36a27afbc8c3bd6a52bb63f",
+    "raw/sweetbriargrass.weather.csv": "9aad3014e3a172c3ce17097f4dff1db8fdf99f67255cc770db8c0c8553d2d746",
+    "raw/sweetbriargrass_DB_1000.csv": "42a43c8d8416b41536bdad04ddafebb26b5994115dc13e8a5cf8c5954e7a7c49",
+    "raw/sylvania.weather.csv": "fbd74558c496d8446215a40e2cbe900022f76cb72fd1850a37c71a3a53ece31f",
+    "raw/sylvania_DB_1000.csv": "435a01c92ac1c2e130f1fdbe3b6b9602e5e1530a58e9a6bfa3b67483b20540fc",
+    "raw/tfforest.weather.csv": "c3a6c5a15b61bc063dc3c380c47ee5d4be689254552894dbceed7205cd23329d",
+    "raw/tfforest_DB_1000.csv": "9bf3856ee0b5db06aaf66bbbd12bf3958b12e0485a3faa913297c651b924f4a8",
+    "raw/tfforest_DB_1001.csv": "f6cd53a4cdf729b13cde4ca0625c99b659f47b9fc2e626f266a5a2cb16a7d1c1",
+    "raw/tfforest_DB_1002.csv": "80f63f187a85e23d9b75a53ef83cc18b9748739d41749e9a52f7188d0095778c",
+    "raw/thompsonfarm2N.weather.csv": "c3a6c5a15b61bc063dc3c380c47ee5d4be689254552894dbceed7205cd23329d",
+    "raw/thompsonfarm2N_DB_1000.csv": "706fa07108a082c6a681a853482cc7e34ac80878a2c0cbbc2314d0c4446fa151",
+    "raw/thompsonfarm2N_DB_2000.csv": "cd6e982c3c05a79c87e911b646b760788741776ee9aeb869067d0a7af53f7ca4",
+    "raw/tsubiology.weather.csv": "4869bf4e9454e1faeacff6db17537ec355138ed296e7024a86a2b44233c8ffcf",
+    "raw/tsubiology2.weather.csv": "595eeb0b7684e159b60a4d2b0e150f6a809028c3e65ed373597aff730bc407ca",
+    "raw/tsubiology2_DB_1000.csv": "8cf3c6e150061ba2b0a7cb6a67c84be15b9e63cffc0407cee2ed8bca522b7ca8",
+    "raw/tsubiology_DB_1000.csv": "85ce64019f037a4891a7003e5cece263701b8348889a5ea2e4035f10b78293a0",
+    "raw/tsubiology_DB_2000.csv": "1023303c88f616643faf082b95ac7da4c42f1279cdb7586523bad0e971666190",
+    "raw/turkeypointdbf.weather.csv": "c1ed5f60c955f26892acd57d47d888a4b544d6028c2a694a789c1b2bd15299ac",
+    "raw/turkeypointdbf_DB_1000.csv": "e910ba312708e2a43f7c6ef46fa9daf920d7e4368ad2fd3943fb1d51fd9b5364",
+    "raw/turkeypointdbf_DB_2000.csv": "eee026ad1c5608be194709a150ee3586be85b5882a7fae28e3cc997100485b73",
+    "raw/umichbiological.weather.csv": "80c95345f52694e3bf08dbf8e3e3da426d20d31e11b679bd80d66ada9ca9aadd",
+    "raw/umichbiological2.weather.csv": "ed5d849e3d76304b47cbc29d080bc4bcd8948ca06101096f287fb8a6929bfc78",
+    "raw/umichbiological2_DB_1000.csv": "87e6e8271b5264518bc5e099a89e51091b4cfae4eff8e4233e091ec011db0b00",
+    "raw/umichbiological2_DB_2000.csv": "e98497193f82ffa1e728b634364677c6dda236e6f4f4ddaee070f316cf5b5ce9",
+    "raw/umichbiological_DB_1000.csv": "9b42311ccfb5157d8c17f037a68475d177408f572cd031fd1fe63cf58ff0b9ce",
+    "raw/umichbiological_DB_2000.csv": "d7cb8f836ad29ffad5fd72ce61a27905fe1feb3d546fb0037742c53465d4e644",
+    "raw/unca.weather.csv": "790e1264a8c3e20093e2b1f149fd9ebd18d38707ea7d34b3739e2d263c76eff5",
+    "raw/unca_DB_1000.csv": "004a72d4b28d525e79bcc4e522ef3f3198a3d3aac3ab5d656e250b69e8d4e0b2",
+    "raw/upperbuffalo.weather.csv": "6a6b157f1e37f2fb07d2121edcaded2d7887661038d215c71eaae0c3676e79a0",
+    "raw/upperbuffalo_DB_1000.csv": "b09b065ba0b523dd6138bdf9f3f2cecf3a69c46d7bd653613e6770e28d8dbe58",
+    "raw/upperbuffalo_DB_2000.csv": "f1c5547928e63ea8a7e73692e0bdd100070b1a73346e06a09a5fe10096922cb9",
+    "raw/upperbuffalo_DB_3000.csv": "621db523179d5e0476b7d3908964e67e32d9dc429fb7a258d02d320238227735",
+    "raw/upperbuffalo_DB_4000.csv": "3890032126e626350a14ea726b4dcd3f4bd8719df641c5e1e03f5cc62c35ade0",
+    "raw/upperbuffalo_DB_5000.csv": "ec2c96481d85a1173c219726d6ef3066b3c96b43952c081b29e45f17d276af67",
+    "raw/usgseros.weather.csv": "64512856f67064338a37fec8d49bbba63fe4560b2c3fb9a34bbeda29bd9d88a7",
+    "raw/usgseros_DB_1000.csv": "ca040f601d09fbfd78a0d5582f1e37b2e633347d4f2f9e72106b2e77a3b86bc7",
+    "raw/usgseros_DB_2000.csv": "037f4dc13d17a9a8659c9bb2a0a0484b73b24f8a553d488c3c95aa223d7d30ae",
+    "raw/usgsreston.weather.csv": "f8bef64453bc6f6792948fdf82126dd409599f0d8a044b19c1bf3f42d4d704ba",
+    "raw/usgsreston_DB_1000.csv": "4e9ec1a961f7dbf7438cc0032c1fa3eabda251459ea068a4226956ee598a5ed1",
+    "raw/uwmfieldsta.weather.csv": "c29a8deccc454a6853f96d28dc71c30889ba1d83b0b3c547679b5bbc69cdc232",
+    "raw/uwmfieldsta_DB_1000.csv": "529cc26d0f6de95c2c90b3bd84ee2da3a6073917bcefbbe0b0b63ed3741992ba",
+    "raw/westedge.weather.csv": "fdc2130ae1370e7289f02312198449e16d35eb8fd6fb935c8b700e78d0095f49",
+    "raw/westedge_DB_1000.csv": "2edc94e5d22d6528261cd23ad8a3045feb081428d658b93806c16c2582aa1ce3",
+    "raw/willowcreek.weather.csv": "e649a97e3173f401600002cfdc52d70bcc1ea1c945c1db101ae40eddaa29f344",
+    "raw/willowcreek_DB_1000.csv": "0c82ee7f030ff36e4c47a422502eb5f150b67830bd45c884731444df3271f1da",
+    "raw/witnesstree.weather.csv": "8ca7a1d80abaf2a916445a19e84b05192cf801c2af47fc9e65e6190cd39b9901",
+    "raw/witnesstree_DB_1000.csv": "4e7c4add390cf8ea8b4bed8f660b569f9bccbe257a8404c028cdcf4fac73ae1d",
+    "raw/woodshole.weather.csv": "da010717a3210c73ed5c8cc839071c08b7709f55297c7df0e767f86293eb874a",
+    "raw/woodshole_DB_1000.csv": "5834583cfaba5704ccd77b9f365f423896d53793a8f49b4f3d8846c0dd49aa4d",
+    "raw/woodshole_DB_2000.csv": "a4224e20b0d91779794cfd7f501aa24fd3734b1876a1db33b2f18f41f06c2c9e",
+    "raw/woodstockvt.weather.csv": "5906a7086693ef2313b978aca6cbf9b523cb824a3be31acb1661e0287f69fe8d",
+    "raw/woodstockvt_DB_1000.csv": "1e669ee4c77abcce48ec34ae46f0d6a086fd4e11a53bf5f290302fb10a49cc7a",
+    "raw/worcester.weather.csv": "da87e8b2a0f9ceba72c8586797a3c1e6d75fb1656ac1dd11decfcdd192a32efe",
+    "raw/worcester_DB_1000.csv": "652f6bea574a1edfacc3e6c9a5fdcee858933ccfe1f4c419ba1e64a5a8813aa3"
+  },
+  "roster": "https://phenocam.nau.edu/api/roilists/?limit=2000",
+  "sites": {
+    "NEON.D01.BART.DP1.00033": {
+      "lat": 44.063869,
+      "lon": -71.287375,
+      "rois": {
+        "NEON.D01.BART.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D01.BART.DP1.00033/ROI/NEON.D01.BART.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.063869&lon=-71.287375&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D01.HARV.DP1.00033": {
+      "lat": 42.536911,
+      "lon": -72.17265,
+      "rois": {
+        "NEON.D01.HARV.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D01.HARV.DP1.00033/ROI/NEON.D01.HARV.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.536911&lon=-72.17265&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D02.BLAN.DP1.00033": {
+      "lat": 39.033698,
+      "lon": -78.041788,
+      "rois": {
+        "NEON.D02.BLAN.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D02.BLAN.DP1.00033/ROI/NEON.D02.BLAN.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.033698&lon=-78.041788&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D02.SCBI.DP1.00033": {
+      "lat": 38.892925,
+      "lon": -78.139494,
+      "rois": {
+        "NEON.D02.SCBI.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D02.SCBI.DP1.00033/ROI/NEON.D02.SCBI.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.892925&lon=-78.139494&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D02.SERC.DP1.00033": {
+      "lat": 38.89008,
+      "lon": -76.56001,
+      "rois": {
+        "NEON.D02.SERC.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D02.SERC.DP1.00033/ROI/NEON.D02.SERC.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.89008&lon=-76.56001&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D05.STEI.DP1.00033": {
+      "lat": 45.50894,
+      "lon": -89.58637,
+      "rois": {
+        "NEON.D05.STEI.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D05.STEI.DP1.00033/ROI/NEON.D05.STEI.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.50894&lon=-89.58637&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D05.TREE.DP1.00033": {
+      "lat": 45.49373,
+      "lon": -89.58572,
+      "rois": {
+        "NEON.D05.TREE.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D05.TREE.DP1.00033/ROI/NEON.D05.TREE.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.49373&lon=-89.58572&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D05.UNDE.DP1.00033": {
+      "lat": 46.23391,
+      "lon": -89.537254,
+      "rois": {
+        "NEON.D05.UNDE.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D05.UNDE.DP1.00033/ROI/NEON.D05.UNDE.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=46.23391&lon=-89.537254&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D06.UKFS.DP1.00033": {
+      "lat": 39.040431,
+      "lon": -95.19215,
+      "rois": {
+        "NEON.D06.UKFS.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D06.UKFS.DP1.00033/ROI/NEON.D06.UKFS.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.040431&lon=-95.19215&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D07.GRSM.DP1.00033": {
+      "lat": 35.68896,
+      "lon": -83.50195,
+      "rois": {
+        "NEON.D07.GRSM.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D07.GRSM.DP1.00033/ROI/NEON.D07.GRSM.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.68896&lon=-83.50195&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D07.MLBS.DP1.00033": {
+      "lat": 37.378314,
+      "lon": -80.524847,
+      "rois": {
+        "NEON.D07.MLBS.DP1.00033_DB_2000": "https://phenocam.nau.edu/data/archive/NEON.D07.MLBS.DP1.00033/ROI/NEON.D07.MLBS.DP1.00033_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.378314&lon=-80.524847&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "NEON.D07.ORNL.DP1.00033": {
+      "lat": 35.964128,
+      "lon": -84.282588,
+      "rois": {
+        "NEON.D07.ORNL.DP1.00033_DB_1000": "https://phenocam.nau.edu/data/archive/NEON.D07.ORNL.DP1.00033/ROI/NEON.D07.ORNL.DP1.00033_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.964128&lon=-84.282588&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "acadia": {
+      "lat": 44.3769444444,
+      "lon": -68.2608333333,
+      "rois": {
+        "acadia_DB_1000": "https://phenocam.nau.edu/data/archive/acadia/ROI/acadia_DB_1000_1day_transition_dates.csv",
+        "acadia_DB_2000": "https://phenocam.nau.edu/data/archive/acadia/ROI/acadia_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.3769444444&lon=-68.2608333333&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "alligatorriver": {
+      "lat": 35.7879,
+      "lon": -75.9038,
+      "rois": {
+        "alligatorriver_DB_1000": "https://phenocam.nau.edu/data/archive/alligatorriver/ROI/alligatorriver_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.7879&lon=-75.9038&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "arbutuslake": {
+      "lat": 43.98207,
+      "lon": -74.23322,
+      "rois": {
+        "arbutuslake_DB_1000": "https://phenocam.nau.edu/data/archive/arbutuslake/ROI/arbutuslake_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.98207&lon=-74.23322&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "arbutuslakeinlet": {
+      "lat": 43.99336,
+      "lon": -74.24527,
+      "rois": {
+        "arbutuslakeinlet_DB_1000": "https://phenocam.nau.edu/data/archive/arbutuslakeinlet/ROI/arbutuslakeinlet_DB_1000_1day_transition_dates.csv",
+        "arbutuslakeinlet_DB_2000": "https://phenocam.nau.edu/data/archive/arbutuslakeinlet/ROI/arbutuslakeinlet_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.99336&lon=-74.24527&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "ashbottoms": {
+      "lat": 38.8668,
+      "lon": -96.9028,
+      "rois": {
+        "ashbottoms_DB_1000": "https://phenocam.nau.edu/data/archive/ashbottoms/ROI/ashbottoms_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.8668&lon=-96.9028&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "ashburnham": {
+      "lat": 42.6029,
+      "lon": -71.926,
+      "rois": {
+        "ashburnham_DB_1000": "https://phenocam.nau.edu/data/archive/ashburnham/ROI/ashburnham_DB_1000_1day_transition_dates.csv",
+        "ashburnham_DB_2000": "https://phenocam.nau.edu/data/archive/ashburnham/ROI/ashburnham_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.6029&lon=-71.926&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "asuhighlands": {
+      "lat": 36.2076,
+      "lon": -81.7032,
+      "rois": {
+        "asuhighlands_DB_1000": "https://phenocam.nau.edu/data/archive/asuhighlands/ROI/asuhighlands_DB_1000_1day_transition_dates.csv",
+        "asuhighlands_DB_1001": "https://phenocam.nau.edu/data/archive/asuhighlands/ROI/asuhighlands_DB_1001_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.2076&lon=-81.7032&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bartlett": {
+      "lat": 44.0646,
+      "lon": -71.2881,
+      "rois": {
+        "bartlett_DB_1000": "https://phenocam.nau.edu/data/archive/bartlett/ROI/bartlett_DB_1000_1day_transition_dates.csv",
+        "bartlett_DB_2000": "https://phenocam.nau.edu/data/archive/bartlett/ROI/bartlett_DB_2000_1day_transition_dates.csv",
+        "bartlett_DB_3000": "https://phenocam.nau.edu/data/archive/bartlett/ROI/bartlett_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.0646&lon=-71.2881&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bartlettir": {
+      "lat": 44.0646,
+      "lon": -71.2881,
+      "rois": {
+        "bartlettir_DB_1000": "https://phenocam.nau.edu/data/archive/bartlettir/ROI/bartlettir_DB_1000_1day_transition_dates.csv",
+        "bartlettir_DB_2000": "https://phenocam.nau.edu/data/archive/bartlettir/ROI/bartlettir_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.0646&lon=-71.2881&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bbc1": {
+      "lat": 42.53508,
+      "lon": -72.174359,
+      "rois": {
+        "bbc1_DB_1000": "https://phenocam.nau.edu/data/archive/bbc1/ROI/bbc1_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.53508&lon=-72.174359&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bbc2": {
+      "lat": 42.542,
+      "lon": -72.185,
+      "rois": {
+        "bbc2_DB_1000": "https://phenocam.nau.edu/data/archive/bbc2/ROI/bbc2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.542&lon=-72.185&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bbc5": {
+      "lat": 41.5495,
+      "lon": -70.6432,
+      "rois": {
+        "bbc5_DB_1000": "https://phenocam.nau.edu/data/archive/bbc5/ROI/bbc5_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.5495&lon=-70.6432&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bbc7": {
+      "lat": 44.0646,
+      "lon": -71.2881,
+      "rois": {
+        "bbc7_DB_1000": "https://phenocam.nau.edu/data/archive/bbc7/ROI/bbc7_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.0646&lon=-71.2881&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "blackrockforest": {
+      "lat": 41.3974,
+      "lon": -74.0239,
+      "rois": {
+        "blackrockforest_DB_1000": "https://phenocam.nau.edu/data/archive/blackrockforest/ROI/blackrockforest_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.3974&lon=-74.0239&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bostoncommon": {
+      "lat": 42.355912,
+      "lon": -71.064145,
+      "rois": {
+        "bostoncommon_DB_1000": "https://phenocam.nau.edu/data/archive/bostoncommon/ROI/bostoncommon_DB_1000_1day_transition_dates.csv",
+        "bostoncommon_DB_2000": "https://phenocam.nau.edu/data/archive/bostoncommon/ROI/bostoncommon_DB_2000_1day_transition_dates.csv",
+        "bostoncommon_DB_3000": "https://phenocam.nau.edu/data/archive/bostoncommon/ROI/bostoncommon_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.355912&lon=-71.064145&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bostonu": {
+      "lat": 42.35041,
+      "lon": -71.10438,
+      "rois": {
+        "bostonu_DB_1000": "https://phenocam.nau.edu/data/archive/bostonu/ROI/bostonu_DB_1000_1day_transition_dates.csv",
+        "bostonu_DB_2000": "https://phenocam.nau.edu/data/archive/bostonu/ROI/bostonu_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.35041&lon=-71.10438&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "boundarywaters": {
+      "lat": 47.946702,
+      "lon": -91.495506,
+      "rois": {
+        "boundarywaters_DB_1000": "https://phenocam.nau.edu/data/archive/boundarywaters/ROI/boundarywaters_DB_1000_1day_transition_dates.csv",
+        "boundarywaters_DB_2000": "https://phenocam.nau.edu/data/archive/boundarywaters/ROI/boundarywaters_DB_2000_1day_transition_dates.csv",
+        "boundarywaters_DB_3000": "https://phenocam.nau.edu/data/archive/boundarywaters/ROI/boundarywaters_DB_3000_1day_transition_dates.csv",
+        "boundarywaters_DB_4000": "https://phenocam.nau.edu/data/archive/boundarywaters/ROI/boundarywaters_DB_4000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=47.946702&lon=-91.495506&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "bullshoals": {
+      "lat": 36.562833,
+      "lon": -93.06663,
+      "rois": {
+        "bullshoals_DB_1000": "https://phenocam.nau.edu/data/archive/bullshoals/ROI/bullshoals_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.562833&lon=-93.06663&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "caryinstitute": {
+      "lat": 41.7839,
+      "lon": -73.7341,
+      "rois": {
+        "caryinstitute_DB_1000": "https://phenocam.nau.edu/data/archive/caryinstitute/ROI/caryinstitute_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.7839&lon=-73.7341&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "cedarcreek": {
+      "lat": 45.4019,
+      "lon": -93.2042,
+      "rois": {
+        "cedarcreek_DB_1000": "https://phenocam.nau.edu/data/archive/cedarcreek/ROI/cedarcreek_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.4019&lon=-93.2042&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "cedarcreek2": {
+      "lat": 45.4019,
+      "lon": -93.2042,
+      "rois": {
+        "cedarcreek2_DB_1000": "https://phenocam.nau.edu/data/archive/cedarcreek2/ROI/cedarcreek2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.4019&lon=-93.2042&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "columbiamissouri": {
+      "lat": 38.7441,
+      "lon": -92.1997,
+      "rois": {
+        "columbiamissouri_DB_1000": "https://phenocam.nau.edu/data/archive/columbiamissouri/ROI/columbiamissouri_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.7441&lon=-92.1997&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "coweeta": {
+      "lat": 35.0592,
+      "lon": -83.4275,
+      "rois": {
+        "coweeta_DB_1000": "https://phenocam.nau.edu/data/archive/coweeta/ROI/coweeta_DB_1000_1day_transition_dates.csv",
+        "coweeta_DB_2000": "https://phenocam.nau.edu/data/archive/coweeta/ROI/coweeta_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.0592&lon=-83.4275&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "dollysods": {
+      "lat": 39.099529,
+      "lon": -79.427041,
+      "rois": {
+        "dollysods_DB_1000": "https://phenocam.nau.edu/data/archive/dollysods/ROI/dollysods_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.099529&lon=-79.427041&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "doverdesaltmarsh": {
+      "lat": 39.0888,
+      "lon": -75.4368,
+      "rois": {
+        "doverdesaltmarsh_DB_1000": "https://phenocam.nau.edu/data/archive/doverdesaltmarsh/ROI/doverdesaltmarsh_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.0888&lon=-75.4368&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "downerwoods": {
+      "lat": 43.07938,
+      "lon": -87.88076,
+      "rois": {
+        "downerwoods_DB_1000": "https://phenocam.nau.edu/data/archive/downerwoods/ROI/downerwoods_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.07938&lon=-87.88076&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "dukehw": {
+      "lat": 35.973583,
+      "lon": -79.100371,
+      "rois": {
+        "dukehw_DB_1000": "https://phenocam.nau.edu/data/archive/dukehw/ROI/dukehw_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.973583&lon=-79.100371&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "fernow": {
+      "lat": 39.0542,
+      "lon": -79.6875,
+      "rois": {
+        "fernow_DB_1000": "https://phenocam.nau.edu/data/archive/fernow/ROI/fernow_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.0542&lon=-79.6875&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "greenridge1": {
+      "lat": 39.6905,
+      "lon": -78.4067,
+      "rois": {
+        "greenridge1_DB_1000": "https://phenocam.nau.edu/data/archive/greenridge1/ROI/greenridge1_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.6905&lon=-78.4067&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "greenridge2": {
+      "lat": 39.7025,
+      "lon": -78.4638,
+      "rois": {
+        "greenridge2_DB_1000": "https://phenocam.nau.edu/data/archive/greenridge2/ROI/greenridge2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.7025&lon=-78.4638&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "groundhog": {
+      "lat": 48.2174,
+      "lon": -82.1555,
+      "rois": {
+        "groundhog_DB_1000": "https://phenocam.nau.edu/data/archive/groundhog/ROI/groundhog_DB_1000_1day_transition_dates.csv",
+        "groundhog_DB_2000": "https://phenocam.nau.edu/data/archive/groundhog/ROI/groundhog_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=48.2174&lon=-82.1555&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardbarn": {
+      "lat": 42.53532,
+      "lon": -72.1899,
+      "rois": {
+        "harvardbarn_DB_1000": "https://phenocam.nau.edu/data/archive/harvardbarn/ROI/harvardbarn_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.53532&lon=-72.1899&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardbarn2": {
+      "lat": 42.53532,
+      "lon": -72.1899,
+      "rois": {
+        "harvardbarn2_DB_1000": "https://phenocam.nau.edu/data/archive/harvardbarn2/ROI/harvardbarn2_DB_1000_1day_transition_dates.csv",
+        "harvardbarn2_DB_2000": "https://phenocam.nau.edu/data/archive/harvardbarn2/ROI/harvardbarn2_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.53532&lon=-72.1899&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardchill": {
+      "lat": 42.5356,
+      "lon": -72.1896,
+      "rois": {
+        "harvardchill_DB_1000": "https://phenocam.nau.edu/data/archive/harvardchill/ROI/harvardchill_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.5356&lon=-72.1896&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardfarmsouth": {
+      "lat": 42.522466,
+      "lon": -72.182339,
+      "rois": {
+        "harvardfarmsouth_DB_1000": "https://phenocam.nau.edu/data/archive/harvardfarmsouth/ROI/harvardfarmsouth_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.522466&lon=-72.182339&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardhemlock": {
+      "lat": 42.539,
+      "lon": -72.18,
+      "rois": {
+        "harvardhemlock_DB_1000": "https://phenocam.nau.edu/data/archive/harvardhemlock/ROI/harvardhemlock_DB_1000_1day_transition_dates.csv",
+        "harvardhemlock_DB_2000": "https://phenocam.nau.edu/data/archive/harvardhemlock/ROI/harvardhemlock_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.539&lon=-72.18&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "harvardlph": {
+      "lat": 42.542,
+      "lon": -72.185,
+      "rois": {
+        "harvardlph_DB_1000": "https://phenocam.nau.edu/data/archive/harvardlph/ROI/harvardlph_DB_1000_1day_transition_dates.csv",
+        "harvardlph_DB_2000": "https://phenocam.nau.edu/data/archive/harvardlph/ROI/harvardlph_DB_2000_1day_transition_dates.csv",
+        "harvardlph_DB_3000": "https://phenocam.nau.edu/data/archive/harvardlph/ROI/harvardlph_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.542&lon=-72.185&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "hawbeckereddy": {
+      "lat": 40.6608,
+      "lon": -77.848849,
+      "rois": {
+        "hawbeckereddy_DB_1000": "https://phenocam.nau.edu/data/archive/hawbeckereddy/ROI/hawbeckereddy_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=40.6608&lon=-77.848849&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "homesteadsprings": {
+      "lat": 37.2009,
+      "lon": -92.9937,
+      "rois": {
+        "homesteadsprings_DB_1000": "https://phenocam.nau.edu/data/archive/homesteadsprings/ROI/homesteadsprings_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.2009&lon=-92.9937&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "howland2": {
+      "lat": 45.2128,
+      "lon": -68.7418,
+      "rois": {
+        "howland2_DB_1000": "https://phenocam.nau.edu/data/archive/howland2/ROI/howland2_DB_1000_1day_transition_dates.csv",
+        "howland2_DB_2000": "https://phenocam.nau.edu/data/archive/howland2/ROI/howland2_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.2128&lon=-68.7418&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "hubbardbrook": {
+      "lat": 43.9438,
+      "lon": -71.701,
+      "rois": {
+        "hubbardbrook_DB_1000": "https://phenocam.nau.edu/data/archive/hubbardbrook/ROI/hubbardbrook_DB_1000_1day_transition_dates.csv",
+        "hubbardbrook_DB_2000": "https://phenocam.nau.edu/data/archive/hubbardbrook/ROI/hubbardbrook_DB_2000_1day_transition_dates.csv",
+        "hubbardbrook_DB_3000": "https://phenocam.nau.edu/data/archive/hubbardbrook/ROI/hubbardbrook_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.9438&lon=-71.701&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "hubbardbrooknfws": {
+      "lat": 42.958,
+      "lon": -71.7762,
+      "rois": {
+        "hubbardbrooknfws_DB_1000": "https://phenocam.nau.edu/data/archive/hubbardbrooknfws/ROI/hubbardbrooknfws_DB_1000_1day_transition_dates.csv",
+        "hubbardbrooknfws_DB_2000": "https://phenocam.nau.edu/data/archive/hubbardbrooknfws/ROI/hubbardbrooknfws_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.958&lon=-71.7762&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "hubbardbrooksfws": {
+      "lat": 43.9269,
+      "lon": -71.7407,
+      "rois": {
+        "hubbardbrooksfws_DB_1000": "https://phenocam.nau.edu/data/archive/hubbardbrooksfws/ROI/hubbardbrooksfws_DB_1000_1day_transition_dates.csv",
+        "hubbardbrooksfws_DB_2000": "https://phenocam.nau.edu/data/archive/hubbardbrooksfws/ROI/hubbardbrooksfws_DB_2000_1day_transition_dates.csv",
+        "hubbardbrooksfws_DB_3000": "https://phenocam.nau.edu/data/archive/hubbardbrooksfws/ROI/hubbardbrooksfws_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.9269&lon=-71.7407&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "huyckpreserveny": {
+      "lat": 42.5266,
+      "lon": -74.1587,
+      "rois": {
+        "huyckpreserveny_DB_1000": "https://phenocam.nau.edu/data/archive/huyckpreserveny/ROI/huyckpreserveny_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.5266&lon=-74.1587&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "intervale": {
+      "lat": 44.273525,
+      "lon": -73.949244,
+      "rois": {
+        "intervale_DB_1000": "https://phenocam.nau.edu/data/archive/intervale/ROI/intervale_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.273525&lon=-73.949244&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "joycekilmer": {
+      "lat": 35.257,
+      "lon": -83.795,
+      "rois": {
+        "joycekilmer_DB_1000": "https://phenocam.nau.edu/data/archive/joycekilmer/ROI/joycekilmer_DB_1000_1day_transition_dates.csv",
+        "joycekilmer_DB_2000": "https://phenocam.nau.edu/data/archive/joycekilmer/ROI/joycekilmer_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.257&lon=-83.795&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "kingmanfarm": {
+      "lat": 43.1717,
+      "lon": -70.9259,
+      "rois": {
+        "kingmanfarm_DB_1000": "https://phenocam.nau.edu/data/archive/kingmanfarm/ROI/kingmanfarm_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.1717&lon=-70.9259&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "lacclair": {
+      "lat": 46.95209167,
+      "lon": -71.66957778,
+      "rois": {
+        "lacclair_DB_1000": "https://phenocam.nau.edu/data/archive/lacclair/ROI/lacclair_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=46.95209167&lon=-71.66957778&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "laurentides": {
+      "lat": 45.9881,
+      "lon": -74.0055,
+      "rois": {
+        "laurentides_DB_1000": "https://phenocam.nau.edu/data/archive/laurentides/ROI/laurentides_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.9881&lon=-74.0055&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "ldeocam": {
+      "lat": 41.0039,
+      "lon": -73.9053,
+      "rois": {
+        "ldeocam_DB_1000": "https://phenocam.nau.edu/data/archive/ldeocam/ROI/ldeocam_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.0039&lon=-73.9053&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "macleish": {
+      "lat": 42.4484,
+      "lon": -72.6804,
+      "rois": {
+        "macleish_DB_1000": "https://phenocam.nau.edu/data/archive/macleish/ROI/macleish_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.4484&lon=-72.6804&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "macordway": {
+      "lat": 44.8106,
+      "lon": -93.0272,
+      "rois": {
+        "macordway_DB_1000": "https://phenocam.nau.edu/data/archive/macordway/ROI/macordway_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.8106&lon=-93.0272&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "mammothcave": {
+      "lat": 37.1858333333,
+      "lon": -86.1019444444,
+      "rois": {
+        "mammothcave_DB_1000": "https://phenocam.nau.edu/data/archive/mammothcave/ROI/mammothcave_DB_1000_1day_transition_dates.csv",
+        "mammothcave_DB_2000": "https://phenocam.nau.edu/data/archive/mammothcave/ROI/mammothcave_DB_2000_1day_transition_dates.csv",
+        "mammothcave_DB_3000": "https://phenocam.nau.edu/data/archive/mammothcave/ROI/mammothcave_DB_3000_1day_transition_dates.csv",
+        "mammothcave_DB_4000": "https://phenocam.nau.edu/data/archive/mammothcave/ROI/mammothcave_DB_4000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.1858333333&lon=-86.1019444444&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "marcell": {
+      "lat": 47.5139,
+      "lon": -93.46925,
+      "rois": {
+        "marcell_DB_1000": "https://phenocam.nau.edu/data/archive/marcell/ROI/marcell_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=47.5139&lon=-93.46925&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "missouriozarks": {
+      "lat": 38.7441,
+      "lon": -92.2,
+      "rois": {
+        "missouriozarks_DB_1000": "https://phenocam.nau.edu/data/archive/missouriozarks/ROI/missouriozarks_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.7441&lon=-92.2&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "montmegmsj": {
+      "lat": 45.4234,
+      "lon": -71.1258,
+      "rois": {
+        "montmegmsj_DB_1000": "https://phenocam.nau.edu/data/archive/montmegmsj/ROI/montmegmsj_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.4234&lon=-71.1258&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "morganmonroe": {
+      "lat": 39.3231,
+      "lon": -86.4131,
+      "rois": {
+        "morganmonroe_DB_1000": "https://phenocam.nau.edu/data/archive/morganmonroe/ROI/morganmonroe_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.3231&lon=-86.4131&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "morganmonroe2": {
+      "lat": 39.3231,
+      "lon": -86.4131,
+      "rois": {
+        "morganmonroe2_DB_1000": "https://phenocam.nau.edu/data/archive/morganmonroe2/ROI/morganmonroe2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.3231&lon=-86.4131&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "nashvillewest": {
+      "lat": 36.0913,
+      "lon": -87.0048,
+      "rois": {
+        "nashvillewest_DB_1000": "https://phenocam.nau.edu/data/archive/nashvillewest/ROI/nashvillewest_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.0913&lon=-87.0048&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "nationalcapital": {
+      "lat": 38.88818,
+      "lon": -77.069496,
+      "rois": {
+        "nationalcapital_DB_1000": "https://phenocam.nau.edu/data/archive/nationalcapital/ROI/nationalcapital_DB_1000_1day_transition_dates.csv",
+        "nationalcapital_DB_2000": "https://phenocam.nau.edu/data/archive/nationalcapital/ROI/nationalcapital_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.88818&lon=-77.069496&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "ncssm": {
+      "lat": 36.018446,
+      "lon": -78.92075,
+      "rois": {
+        "ncssm_DB_1000": "https://phenocam.nau.edu/data/archive/ncssm/ROI/ncssm_DB_1000_1day_transition_dates.csv",
+        "ncssm_DB_2000": "https://phenocam.nau.edu/data/archive/ncssm/ROI/ncssm_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.018446&lon=-78.92075&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "ninemileprairie": {
+      "lat": 40.86801886,
+      "lon": -96.822080664,
+      "rois": {
+        "ninemileprairie_DB_1000": "https://phenocam.nau.edu/data/archive/ninemileprairie/ROI/ninemileprairie_DB_1000_1day_transition_dates.csv",
+        "ninemileprairie_DB_2000": "https://phenocam.nau.edu/data/archive/ninemileprairie/ROI/ninemileprairie_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=40.86801886&lon=-96.822080664&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "nist": {
+      "lat": 39.139,
+      "lon": -77.2125,
+      "rois": {
+        "nist_DB_1000": "https://phenocam.nau.edu/data/archive/nist/ROI/nist_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.139&lon=-77.2125&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "northattleboroma": {
+      "lat": 41.98369,
+      "lon": -71.31056,
+      "rois": {
+        "northattleboroma_DB_1000": "https://phenocam.nau.edu/data/archive/northattleboroma/ROI/northattleboroma_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.98369&lon=-71.31056&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "oakridge1": {
+      "lat": 35.9311,
+      "lon": -84.3323,
+      "rois": {
+        "oakridge1_DB_1000": "https://phenocam.nau.edu/data/archive/oakridge1/ROI/oakridge1_DB_1000_1day_transition_dates.csv",
+        "oakridge1_DB_2000": "https://phenocam.nau.edu/data/archive/oakridge1/ROI/oakridge1_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.9311&lon=-84.3323&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "oakridge2": {
+      "lat": 35.9311,
+      "lon": -84.3323,
+      "rois": {
+        "oakridge2_DB_1000": "https://phenocam.nau.edu/data/archive/oakridge2/ROI/oakridge2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.9311&lon=-84.3323&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "pace": {
+      "lat": 37.9229,
+      "lon": -78.2739,
+      "rois": {
+        "pace_DB_1000": "https://phenocam.nau.edu/data/archive/pace/ROI/pace_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.9229&lon=-78.2739&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "proctor": {
+      "lat": 44.525,
+      "lon": -72.866,
+      "rois": {
+        "proctor_DB_1000": "https://phenocam.nau.edu/data/archive/proctor/ROI/proctor_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.525&lon=-72.866&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "queens": {
+      "lat": 44.565,
+      "lon": -76.324,
+      "rois": {
+        "queens_DB_1000": "https://phenocam.nau.edu/data/archive/queens/ROI/queens_DB_1000_1day_transition_dates.csv",
+        "queens_DB_2000": "https://phenocam.nau.edu/data/archive/queens/ROI/queens_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.565&lon=-76.324&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "readingma": {
+      "lat": 42.5304,
+      "lon": -71.1272,
+      "rois": {
+        "readingma_DB_1000": "https://phenocam.nau.edu/data/archive/readingma/ROI/readingma_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.5304&lon=-71.1272&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "robinson": {
+      "lat": 37.4671,
+      "lon": -83.1576,
+      "rois": {
+        "robinson_DB_1000": "https://phenocam.nau.edu/data/archive/robinson/ROI/robinson_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.4671&lon=-83.1576&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "robinson2": {
+      "lat": 37.4671,
+      "lon": -83.1576,
+      "rois": {
+        "robinson2_DB_1000": "https://phenocam.nau.edu/data/archive/robinson2/ROI/robinson2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.4671&lon=-83.1576&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "sanford": {
+      "lat": 42.726777,
+      "lon": -84.464482,
+      "rois": {
+        "sanford_DB_1000": "https://phenocam.nau.edu/data/archive/sanford/ROI/sanford_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.726777&lon=-84.464482&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "shalehillsczo": {
+      "lat": 40.6658,
+      "lon": -77.9041,
+      "rois": {
+        "shalehillsczo_DB_1000": "https://phenocam.nau.edu/data/archive/shalehillsczo/ROI/shalehillsczo_DB_1000_1day_transition_dates.csv",
+        "shalehillsczo_DB_2000": "https://phenocam.nau.edu/data/archive/shalehillsczo/ROI/shalehillsczo_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=40.6658&lon=-77.9041&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "shenandoah": {
+      "lat": 38.6167,
+      "lon": -78.35,
+      "rois": {
+        "shenandoah_DB_1000": "https://phenocam.nau.edu/data/archive/shenandoah/ROI/shenandoah_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.6167&lon=-78.35&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "shiningrock": {
+      "lat": 35.390159,
+      "lon": -82.774967,
+      "rois": {
+        "shiningrock_DB_1000": "https://phenocam.nau.edu/data/archive/shiningrock/ROI/shiningrock_DB_1000_1day_transition_dates.csv",
+        "shiningrock_DB_2000": "https://phenocam.nau.edu/data/archive/shiningrock/ROI/shiningrock_DB_2000_1day_transition_dates.csv",
+        "shiningrock_DB_3000": "https://phenocam.nau.edu/data/archive/shiningrock/ROI/shiningrock_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.390159&lon=-82.774967&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "silaslittle": {
+      "lat": 39.9137,
+      "lon": -74.596,
+      "rois": {
+        "silaslittle_DB_1000": "https://phenocam.nau.edu/data/archive/silaslittle/ROI/silaslittle_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.9137&lon=-74.596&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "smokylook": {
+      "lat": 35.632529,
+      "lon": -83.943113,
+      "rois": {
+        "smokylook_DB_1000": "https://phenocam.nau.edu/data/archive/smokylook/ROI/smokylook_DB_1000_1day_transition_dates.csv",
+        "smokylook_DB_2000": "https://phenocam.nau.edu/data/archive/smokylook/ROI/smokylook_DB_2000_1day_transition_dates.csv",
+        "smokylook_DB_3000": "https://phenocam.nau.edu/data/archive/smokylook/ROI/smokylook_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.632529&lon=-83.943113&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "smokypurchase": {
+      "lat": 35.586,
+      "lon": -83.0733,
+      "rois": {
+        "smokypurchase_DB_1000": "https://phenocam.nau.edu/data/archive/smokypurchase/ROI/smokypurchase_DB_1000_1day_transition_dates.csv",
+        "smokypurchase_DB_2000": "https://phenocam.nau.edu/data/archive/smokypurchase/ROI/smokypurchase_DB_2000_1day_transition_dates.csv",
+        "smokypurchase_DB_3000": "https://phenocam.nau.edu/data/archive/smokypurchase/ROI/smokypurchase_DB_3000_1day_transition_dates.csv",
+        "smokypurchase_DB_4000": "https://phenocam.nau.edu/data/archive/smokypurchase/ROI/smokypurchase_DB_4000_1day_transition_dates.csv",
+        "smokypurchase_DB_5000": "https://phenocam.nau.edu/data/archive/smokypurchase/ROI/smokypurchase_DB_5000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.586&lon=-83.0733&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "snakerivermn": {
+      "lat": 46.120556,
+      "lon": -93.24467,
+      "rois": {
+        "snakerivermn_DB_1000": "https://phenocam.nau.edu/data/archive/snakerivermn/ROI/snakerivermn_DB_1000_1day_transition_dates.csv",
+        "snakerivermn_DB_2000": "https://phenocam.nau.edu/data/archive/snakerivermn/ROI/snakerivermn_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=46.120556&lon=-93.24467&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "springfieldma": {
+      "lat": 42.135162,
+      "lon": -72.585972,
+      "rois": {
+        "springfieldma_DB_1000": "https://phenocam.nau.edu/data/archive/springfieldma/ROI/springfieldma_DB_1000_1day_transition_dates.csv",
+        "springfieldma_DB_2000": "https://phenocam.nau.edu/data/archive/springfieldma/ROI/springfieldma_DB_2000_1day_transition_dates.csv",
+        "springfieldma_DB_3000": "https://phenocam.nau.edu/data/archive/springfieldma/ROI/springfieldma_DB_3000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.135162&lon=-72.585972&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "sweetbriar": {
+      "lat": 37.57341,
+      "lon": -79.08482,
+      "rois": {
+        "sweetbriar_DB_1000": "https://phenocam.nau.edu/data/archive/sweetbriar/ROI/sweetbriar_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.57341&lon=-79.08482&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "sweetbriargrass": {
+      "lat": 37.5605,
+      "lon": -79.0884,
+      "rois": {
+        "sweetbriargrass_DB_1000": "https://phenocam.nau.edu/data/archive/sweetbriargrass/ROI/sweetbriargrass_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.5605&lon=-79.0884&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "sylvania": {
+      "lat": 46.242,
+      "lon": -89.348,
+      "rois": {
+        "sylvania_DB_1000": "https://phenocam.nau.edu/data/archive/sylvania/ROI/sylvania_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=46.242&lon=-89.348&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "tfforest": {
+      "lat": 43.1086,
+      "lon": -70.9505,
+      "rois": {
+        "tfforest_DB_1000": "https://phenocam.nau.edu/data/archive/tfforest/ROI/tfforest_DB_1000_1day_transition_dates.csv",
+        "tfforest_DB_1001": "https://phenocam.nau.edu/data/archive/tfforest/ROI/tfforest_DB_1001_1day_transition_dates.csv",
+        "tfforest_DB_1002": "https://phenocam.nau.edu/data/archive/tfforest/ROI/tfforest_DB_1002_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.1086&lon=-70.9505&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "thompsonfarm2N": {
+      "lat": 43.1086,
+      "lon": -70.9505,
+      "rois": {
+        "thompsonfarm2N_DB_1000": "https://phenocam.nau.edu/data/archive/thompsonfarm2N/ROI/thompsonfarm2N_DB_1000_1day_transition_dates.csv",
+        "thompsonfarm2N_DB_2000": "https://phenocam.nau.edu/data/archive/thompsonfarm2N/ROI/thompsonfarm2N_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.1086&lon=-70.9505&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "tsubiology": {
+      "lat": 36.1671,
+      "lon": -86.8295,
+      "rois": {
+        "tsubiology_DB_1000": "https://phenocam.nau.edu/data/archive/tsubiology/ROI/tsubiology_DB_1000_1day_transition_dates.csv",
+        "tsubiology_DB_2000": "https://phenocam.nau.edu/data/archive/tsubiology/ROI/tsubiology_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.1671&lon=-86.8295&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "tsubiology2": {
+      "lat": 36.1171,
+      "lon": -86.8295,
+      "rois": {
+        "tsubiology2_DB_1000": "https://phenocam.nau.edu/data/archive/tsubiology2/ROI/tsubiology2_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=36.1171&lon=-86.8295&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "turkeypointdbf": {
+      "lat": 42.6353,
+      "lon": -80.5576,
+      "rois": {
+        "turkeypointdbf_DB_1000": "https://phenocam.nau.edu/data/archive/turkeypointdbf/ROI/turkeypointdbf_DB_1000_1day_transition_dates.csv",
+        "turkeypointdbf_DB_2000": "https://phenocam.nau.edu/data/archive/turkeypointdbf/ROI/turkeypointdbf_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.6353&lon=-80.5576&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "umichbiological": {
+      "lat": 45.55984,
+      "lon": -84.71382,
+      "rois": {
+        "umichbiological_DB_1000": "https://phenocam.nau.edu/data/archive/umichbiological/ROI/umichbiological_DB_1000_1day_transition_dates.csv",
+        "umichbiological_DB_2000": "https://phenocam.nau.edu/data/archive/umichbiological/ROI/umichbiological_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.55984&lon=-84.71382&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "umichbiological2": {
+      "lat": 45.5625,
+      "lon": -84.6976,
+      "rois": {
+        "umichbiological2_DB_1000": "https://phenocam.nau.edu/data/archive/umichbiological2/ROI/umichbiological2_DB_1000_1day_transition_dates.csv",
+        "umichbiological2_DB_2000": "https://phenocam.nau.edu/data/archive/umichbiological2/ROI/umichbiological2_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.5625&lon=-84.6976&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "unca": {
+      "lat": 35.5951,
+      "lon": -82.5515,
+      "rois": {
+        "unca_DB_1000": "https://phenocam.nau.edu/data/archive/unca/ROI/unca_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.5951&lon=-82.5515&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "upperbuffalo": {
+      "lat": 35.863732,
+      "lon": -93.493222,
+      "rois": {
+        "upperbuffalo_DB_1000": "https://phenocam.nau.edu/data/archive/upperbuffalo/ROI/upperbuffalo_DB_1000_1day_transition_dates.csv",
+        "upperbuffalo_DB_2000": "https://phenocam.nau.edu/data/archive/upperbuffalo/ROI/upperbuffalo_DB_2000_1day_transition_dates.csv",
+        "upperbuffalo_DB_3000": "https://phenocam.nau.edu/data/archive/upperbuffalo/ROI/upperbuffalo_DB_3000_1day_transition_dates.csv",
+        "upperbuffalo_DB_4000": "https://phenocam.nau.edu/data/archive/upperbuffalo/ROI/upperbuffalo_DB_4000_1day_transition_dates.csv",
+        "upperbuffalo_DB_5000": "https://phenocam.nau.edu/data/archive/upperbuffalo/ROI/upperbuffalo_DB_5000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=35.863732&lon=-93.493222&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "usgseros": {
+      "lat": 43.7343,
+      "lon": -96.6234,
+      "rois": {
+        "usgseros_DB_1000": "https://phenocam.nau.edu/data/archive/usgseros/ROI/usgseros_DB_1000_1day_transition_dates.csv",
+        "usgseros_DB_2000": "https://phenocam.nau.edu/data/archive/usgseros/ROI/usgseros_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.7343&lon=-96.6234&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "usgsreston": {
+      "lat": 38.9471,
+      "lon": -77.3676,
+      "rois": {
+        "usgsreston_DB_1000": "https://phenocam.nau.edu/data/archive/usgsreston/ROI/usgsreston_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.9471&lon=-77.3676&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "uwmfieldsta": {
+      "lat": 43.38709,
+      "lon": -88.0229,
+      "rois": {
+        "uwmfieldsta_DB_1000": "https://phenocam.nau.edu/data/archive/uwmfieldsta/ROI/uwmfieldsta_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.38709&lon=-88.0229&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "westedge": {
+      "lat": 43.1421,
+      "lon": -70.9544,
+      "rois": {
+        "westedge_DB_1000": "https://phenocam.nau.edu/data/archive/westedge/ROI/westedge_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.1421&lon=-70.9544&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "willowcreek": {
+      "lat": 45.805986,
+      "lon": -90.07912,
+      "rois": {
+        "willowcreek_DB_1000": "https://phenocam.nau.edu/data/archive/willowcreek/ROI/willowcreek_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=45.805986&lon=-90.07912&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "witnesstree": {
+      "lat": 42.53556197,
+      "lon": -72.18956997,
+      "rois": {
+        "witnesstree_DB_1000": "https://phenocam.nau.edu/data/archive/witnesstree/ROI/witnesstree_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.53556197&lon=-72.18956997&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "woodshole": {
+      "lat": 41.5495,
+      "lon": -70.6432,
+      "rois": {
+        "woodshole_DB_1000": "https://phenocam.nau.edu/data/archive/woodshole/ROI/woodshole_DB_1000_1day_transition_dates.csv",
+        "woodshole_DB_2000": "https://phenocam.nau.edu/data/archive/woodshole/ROI/woodshole_DB_2000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.5495&lon=-70.6432&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "woodstockvt": {
+      "lat": 43.613153,
+      "lon": -72.54449,
+      "rois": {
+        "woodstockvt_DB_1000": "https://phenocam.nau.edu/data/archive/woodstockvt/ROI/woodstockvt_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.613153&lon=-72.54449&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    },
+    "worcester": {
+      "lat": 42.2697,
+      "lon": -71.8428,
+      "rois": {
+        "worcester_DB_1000": "https://phenocam.nau.edu/data/archive/worcester/ROI/worcester_DB_1000_1day_transition_dates.csv"
+      },
+      "weather": "https://daymet.ornl.gov/single-pixel/api/data?lat=42.2697&lon=-71.8428&vars=tmax,tmin,dayl,prcp&start=1999-01-01&end=2023-12-31"
+    }
+  }
+}

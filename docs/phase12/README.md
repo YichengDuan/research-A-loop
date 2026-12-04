@@ -1,0 +1,78 @@
+# Phase 12 · Can winter weather improve estimates of spring green-up?
+
+This observational pilot tests whether winter information improves predictions beyond
+spring heat accumulation. It cannot identify a causal effect of warming. We use observed
+daily weather through each predicted crossing, so this exercise measures retrospective
+reconstruction accuracy. Operational forecasting would need weather forecasts.
+
+## Protocol fixed before agent search
+
+* **Observations.** Use the [public PhenoCam roster](https://phenocam.nau.edu/api/roilists/)
+  and provisional one-day transition files, restricted to 2000–2023. These files change.
+  The [v3 data paper](https://essd.copernicus.org/articles/17/6531/2025/) describes the
+  network. The login-gated versioned download and the public snapshot can differ.
+  Select DB regions starting before 2021 with transition links, 35–50° N and 65–100° W.
+  Exclude Harvard, inspected during format discovery. DB describes the camera region.
+  Some sites are urban. Do not infer species-level budburst.
+* **Target.** Use the rising 25% transition of daily mean green chromatic coordinate.
+  Require a date in days 1–181 inside its reported bounds with width at most 21 days.
+  Keep one qualifying event per region-year, dropping ambiguous multiples. Take the
+  median across available regions at each site-year. This favors clear seasonal signals.
+* **Weather.** At the site pixel use [Daymet V4](https://doi.org/10.3334/ORNLDAAC/2129)
+  daily mean of minimum and maximum temperature, precipitation and day length.
+  Require complete prior days 275–365 and current days 1–181. Daymet omits December 31
+  in leap years. All days are indexed by calendar day of year.
+* **Partition.** Hash two-degree latitude/longitude cells with a fixed salt. Reserve
+  one residue out of five for geographic transfer. Independently reserve 2021–2023.
+  Development uses 502 site-years. The three disjoint tests cover reserved cells through
+  2020 (194), later years in development cells (160), and both shifts (42). Adjacent
+  cells can share weather. Temporal transfer need not imply a previously observed site.
+  Store tests separately. Enforce the embargo by protocol and input selection, without
+  claiming process isolation. Never use test scores to select or revise this campaign.
+* **Selection.** Fit on years through 2017 outside each validation fold. Predict 2018–2020
+  inside that fold. Pool predictions across five folds, average absolute error within
+  each site, then average sites equally. The runner tries 4,096 scrambled Sobol vectors
+  per fit and picks the first minimum. A missing crossing predicts day 182. Two hypotheses
+  may change only the daily response model. Require at least two paired search seeds,
+  a 2% mean improvement, the runtime statistical gate and independent review for promotion.
+  Seed variation measures numerical search stability. It does not give biological replication.
+* **Final comparison.** Lock the retained source before reading test outcomes. Refit each
+  model on all development rows at seed 12000 with the same search budget. Primary contrast
+  is fixed chill versus heat alone on joint transfer. Report the selected model separately.
+  The chill model increases required heat as the fraction of prior days between 0 and 7.2 °C
+  falls. This autumn to early winter window is a limited proxy for dormancy. Include the
+  development median date as a simple reference. Report site-balanced MAE, signed bias
+  and paired differences with descriptive 95% percentile intervals from 2,000 resamples
+  of whole geographic cells (seed 12012). Only six cells contribute to joint transfer.
+  As a sensitivity check add 2 °C to prior-window temperatures with spring weather held
+  fixed. Report modeled date shifts separately from observed errors.
+* **Compute.** Compare identical heat-model searches on two CPU threads and one GPU.
+  Exclude one warm-up per device, alternate order and compare median elapsed time across
+  three runs. Check paired predictions. Timings exclude file reading and agent calls.
+
+## Reproduce
+
+Use Python 3.11+, uv, Git and a separate CUDA PyTorch interpreter. Set TORCH_PYTHON and
+GPU_UUID locally. The live loop uses Codex ACP for hypotheses, Claude Code for implementation
+and a separate Antigravity session for review. Sign in to all three before dispatch.
+
+```bash
+root=$(mktemp -d "$HOME/rlbench12.XXXXXX")
+python3 examples/phenology/bench/prepare.py "$root"
+uv run python scripts/phase12_init.py "$root" --python "$TORCH_PYTHON" --gpu "$GPU_UUID"
+cfg="$root/repo/researchloop.yaml"
+uv run researchloop doctor -c "$cfg"
+uv run researchloop run -c "$cfg"
+```
+
+Follow a live run from another terminal with the same root and configuration.
+
+```bash
+uv run researchloop journal -c "$cfg" --watch -o "$root/JOURNAL.md"
+uv run researchloop report -c "$cfg" -o "$root/report.md"
+CUDA_VISIBLE_DEVICES="$GPU_UUID" "$TORCH_PYTHON" examples/phenology/bench/timing.py "$root/data/dev.json"
+```
+
+Keep the raw cache and manifest. Fresh downloads can change eligibility, dates and counts.
+A reviewer should check timing, independence across sites, model interpretation and evidence
+before promotion. Preserve unresolved concerns and the original pause in the journal.

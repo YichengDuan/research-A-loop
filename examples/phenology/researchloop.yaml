@@ -1,0 +1,83 @@
+version: 1
+project:
+  name: phase12
+  repo: .
+  state_dir: ../state
+  worktree_root: ../worktrees
+research:
+  goal: Improve retrospective prediction of spring canopy green-up dates in eastern North American deciduous broadleaf vegetation. Minimize site-balanced absolute error in days.
+  context: >
+    Investigate whether winter conditions help explain green-up beyond spring heat.
+    Choose your own interpretable hypotheses. Read README.md and model.py. Change and
+    commit only model.py in the assigned worktree. Return empty tunable_params.
+    The frozen runner fits and evaluates models. Never read data, other worktrees or runs.
+    Use only synthetic CPU checks. Review the diff for ecological plausibility, future
+    leakage and measurement validity. Search seeds quantify fitting variability only.
+    Report in English. Keep decisions separate from causal claims.
+  auto_decide_clear: true
+  diversify_before_stop: true
+vars: {python: python3}
+harnesses:
+  codex:
+    type: acp
+    options:
+      command: [codex-acp]
+      session_config: {mode: read-only}
+      harness_sandbox: read-only
+      prefer_message_json: true
+  claude:
+    type: acp
+    options:
+      command: [claude-agent-acp]
+      session_config: {mode: default}
+      effort_config_id: effort
+      env_unset: [CLAUDECODE, "CLAUDE_CODE_*", "CLAUDE_AGENT_SDK_*", ANTHROPIC_BASE_URL]
+  antigravity:
+    type: acp
+    options:
+      command: [agy, acp]
+      session_config: {mode: default}
+      prefer_message_json: true
+roles:
+  coordinator: {harness: codex, timeout_s: 420}
+  engineer:
+    harness: claude
+    model: sonnet
+    timeout_s: 900
+    permissions: {mode: policy, write_scope: worktree, allow_execute: true}
+  reviewer: {harness: antigravity, timeout_s: 480}
+agents: {reuse_coordinator_session: true}
+budget:
+  max_iterations: 2
+  max_gpu_seconds: 900
+  max_wall_seconds: 3600
+  max_agent_calls: 24
+  no_progress_iterations: 2
+  directed_grace: true
+benchmark:
+  command: ["{python}", "-B", "{repo}/bench/run.py"]
+  working_directory: "{worktree}"
+  environment: {PHENO_DEV: "{repo}/../data/dev.json", OMP_NUM_THREADS: "2"}
+  timeout_s: 150
+  resources: {gpus: 1, min_free_vram_mb: 2048, ram_mb: 4096}
+  expected_metrics: [mae_days, bias_days, missed, observations, sites, seed, draws, correctness_passed]
+  frozen_files: [bench/run.py, ../data/dev.json]
+validation:
+  commands:
+    - name: interface
+      command: ["{python}", "-B", "{repo}/bench/check.py"]
+      timeout_s: 60
+metrics:
+  objective: {name: mae_days, direction: minimize, min_improvement_pct: 2.0}
+  constraints:
+    - {metric: correctness_passed, op: "==", value: true}
+  max_peak_vram_mb: 6500
+security:
+  protected_paths: ["bench/", "README.md", "researchloop.yaml", ".gitignore"]
+evidence:
+  policy: adaptive_v1
+  anti_thrash: {reuse_identical: false}
+  fidelity:
+    full_cost_prior: {gpu_s: 10, wall_s: 15}
+  stats: {pairing: always, min_pairs: 2, max_pairs: 4, min_own_pairs_accept: 2, min_df_accept: 1}
+  routing: {mode: always, require_independent: true, confirm_statistical_concerns: true}
