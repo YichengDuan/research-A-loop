@@ -270,6 +270,23 @@ def journal(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOp
         time.sleep(5)
 
 
+@app.command()
+def paper(run_id: Optional[str] = typer.Argument(None), config: str = ConfigOpt,
+          output: Path = typer.Option(..., "-o", "--output", help="New directory for one immutable snapshot and draft."),
+          skill: Optional[Path] = typer.Option(None, envvar="RL_PAPER_SKILL", help="Writing guide or SCI-Skills manuscript directory."),
+          study: Optional[Path] = typer.Option(None, help="JSON with methods and verified references."),
+          prepare_only: bool = typer.Option(False, "--prepare-only", help="Export evidence locally without calling ACP.")) -> None:
+    """Send run evidence to Antigravity for a local manuscript draft. Uses ACP quota."""
+    from researchloop.manuscript import write_paper
+
+    try:
+        result = write_paper(load_config(Path(config)).state_dir / "state.db", run_id, output,
+                             skill=skill, study=study, prepare_only=prepare_only)
+    except (ValueError, OSError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(str(result))
+
+
 # ---------------------------------------------------------------------------- experiments
 @exp_app.command("list")
 def exp_list(run_id: Optional[str] = typer.Option(None, "--run"), config: str = ConfigOpt) -> None:

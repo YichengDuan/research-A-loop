@@ -20,7 +20,7 @@
 - [Why ResearchLoop?](#why-researchloop)
 - [Architecture](#architecture)
 - [Trace Viewer UI (Phase N1)](#trace-viewer-ui-phase-n1)
-- [Iterative Evolution Path (Phase 1 → Phase 10)](#iterative-evolution-path-phase-1--phase-10)
+- [Iterative Evolution Path (Phase 1 → Phase 11)](#iterative-evolution-path-phase-1--phase-11)
 - [Design Boundaries, Applicability & Engineering Details](#design-boundaries-applicability--engineering-details)
 - [Quick Start](#quick-start)
 - [Real Harnesses (ACP & Orca)](#real-harnesses-acp--orca)
@@ -96,7 +96,7 @@ python3 tools/traceview/traceview.py export --db ~/.local/state/researchloop/<pr
 
 ---
 
-## Iterative Evolution Path (Phase 1 → Phase 10)
+## Iterative Evolution Path (Phase 1 → Phase 11)
 
 Every phase lives behind opt-in config flags, keeps its own Architecture Decision Record (ADR), and publishes **both positive and negative experimental results**.
 
@@ -112,6 +112,7 @@ Every phase lives behind opt-in config flags, keeps its own Architecture Decisio
 | **Phase 8** | **Whole-System Benchmark (`rlbench-1`)** | Head-to-head vs **Orca alone** and **autoresearch** using same Codex workers on RTX 3070 Ti (`n=5–6`) | **Did not outperform:** `autoresearch` won on AUC (+14.0, Holm `p=0.006`) with 3–4× fewer tokens and 5–8× faster wall time. Yet ResearchLoop's Reviewer caught a real cross-call CUDA race in `system-offload` (192–199/200 wrong calls) missed by both references and the oracle | [ADR-0008](docs/ADR-0008-whole-system-benchmark.md) · [Results](docs/phase8/RESULTS.md) |
 | **Phase 9** | **`researchloop_v2` + `rlbench-2`** | Adaptive multi-knob coordinator prompt, `param_file` fast-path (0 Engineer calls), `review_in_repo`, `auto_decide_clear`. The strong-effect shortcut was off in the 4 high-confounding GPU tasks (`rlbench-2`) | On RTX 3070 Ti (`n=4`, all 3 arms pinned to `Orca + Codex` for controlled comparison; RTX A2000 not dispatched at 9% weekly Codex quota): beats `orca` (utility **+10.55**, AUC **+33.37**, GPU-s **−64.3 s**); matches `autoresearch` GPU-s (`60.7` vs `60.1`), cuts AUC deficit in half (`−6.73`, Holm `p=0.425` n.s.), holds **0.00** false accepts vs `0.75/run`. **Remaining gap:** cold multi-session wall/token cost and Reviewer `concerns` pausing `stochastic-gpu-train` | [Results](docs/phase9/RESULTS.md) · [rlbench-2](benchmarks/rlbench2/README.md) |
 | **Phase 10** (pilot) | Evidence and budgets | Bounded patience, full first measurement, statistical confirmation and ACP coordinator continuation | Across two tasks, one run per setting, final scores held while combined wall time fell 37% and GPU time fell 18%. A separate exploration hint improved training utility from 77.74 to 83.87 at a cost of 85 extra seconds. All changes are opt-in. | [Configuration](docs/ADR-0009-evidence-efficiency.md) · [Results](docs/phase10/RESULTS.md) |
+| **Phase 11** (pilot) | Open language model training | Agents edit a small decoder trained from scratch on WikiText-103. Follow decisions with `researchloop journal` and draft from a snapshot with `researchloop paper`. | Held-out testing and longer training remain separate. | [Run guide and manuscript export](docs/phase11/README.md) |
 | **Phase N1** *(non-system)* | **Trace Viewer UI** | Stdlib-only read-only web UI + standalone HTML export + metro-map harness flow | 13 isolation/API tests pass; verified on real multi-harness & Phase 9 runs | [N1 Spec](docs/roadmap/N1_trace_viewer.md) |
 
 ---
